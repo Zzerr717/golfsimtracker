@@ -1,0 +1,27 @@
+# Golf Sim Tracker
+
+> Independent deal tracker for home golf simulators, launch monitors and golf tech. Prices are checked on retailer sites and dated. Current check: Dec 24, 2026.
+
+## Main pages
+- [Deal Tracker](https://golfsimtracker.com/): all tracked products with lane, category, retailer and budget filters
+- [Home Simulators & Launch Monitors](https://golfsimtracker.com/simulators/): Lane 1 hub with multi-retailer price comparisons
+- [Range & Golf Tech](https://golfsimtracker.com/range-golf-tech/): Lane 2 hub for portable launch monitors, rangefinders, GPS and practice gear
+- [Best Home Golf Simulators 2026](https://golfsimtracker.com/guides/best-home-golf-simulators-2026/): buying guide
+- [Launch Monitor Deals Comparison](https://golfsimtracker.com/guides/launch-monitor-deals-comparison/): launch monitors ranked by verified discount
+
+## Product price comparisons
+- [SkyTrak ST MAX](https://golfsimtracker.com/products/skytrak-st-max/): best verified price $1,695 at Rain or Shine Golf
+- [Uneekor EYE MINI](https://golfsimtracker.com/products/uneekor-eye-mini/): best verified price $2,499 at Rain or Shine Golf
+- [Uneekor EYE MINI LITE](https://golfsimtracker.com/products/uneekor-eye-mini-lite/): best verified price $1,999 at PlayBetter
+- [Garmin Approach R50](https://golfsimtracker.com/products/garmin-approach-r50/): best verified price $4,499.99 at Rain or Shine Golf
+- [Bushnell Launch Pro (Circle B Edition)](https://golfsimtracker.com/products/bushnell-launch-pro/): best verified price $2,396.99 at Amazon
+- [Foresight Sports GC3](https://golfsimtracker.com/products/foresight-gc3/): best verified price $3,999 at PlayBetter
+- [FlightScope Mevo Gen2](https://golfsimtracker.com/products/flightscope-mevo-gen2/): best verified price $1,149 at Rain or Shine Golf
+- [Rapsodo MLM2PRO](https://golfsimtracker.com/products/rapsodo-mlm2pro/): best verified price $549.98 at Amazon
+- [Bushnell Pro X3+ LINK](https://golfsimtracker.com/products/bushnell-pro-x3-plus-link/): best verified price $499.99 at Bushnell Golf
+- [Garmin Approach S70](https://golfsimtracker.com/products/garmin-approach-s70/): best verified price $579.95 at Amazon
+
+## About
+- [About](https://golfsimtracker.com/about/)
+- [Affiliate Disclosure](https://golfsimtracker.com/affiliate-disclosure/)
+- [Privacy](https://golfsimtracker.com/privacy/)
