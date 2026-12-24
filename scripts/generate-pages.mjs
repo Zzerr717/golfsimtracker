@@ -143,7 +143,7 @@ ${body}
         </div>
       </div>
       <div class="footer-disclosure">
-        <p><strong>Affiliate transparency:</strong> ${esc(A.disclosureShort)} Right now every retailer link on this site is a direct, untracked link; affiliate tracking will be added only after each program approves the site. Our prices and picks are not influenced by commissions. See the <a href="${prefix}affiliate-disclosure/">affiliate disclosure</a>.</p>
+        <p><strong>Affiliate transparency:</strong> ${esc(A.disclosureShort)} Amazon links on this site are affiliate links that use our Amazon Associates tracking ID. Links to other retailers are direct, untracked links until each program approves the site. Our prices and picks are not influenced by commissions. See the <a href="${prefix}affiliate-disclosure/">affiliate disclosure</a>.</p>
         <p>As an Amazon Associate, Golf Sim Tracker earns from qualifying purchases.</p>
         <p>&copy; 2026 Golf Sim Tracker &middot; golfsimtracker.com &middot; Prices checked ${CHECKED}</p>
       </div>
@@ -505,7 +505,7 @@ function guideDeals() {
   const faqs = [
     { q: "Which launch monitor has the biggest discount right now?", a: (() => { const p = ranked[0]; const d = bestDrop(p); return d ? `By percentage off the retailer's regular price, the ${p.name} leads at ${pct(d)}% off (${money(d.price)} vs ${money(d.was)}) as checked ${CHECKED}.` : "No verified drops right now."; })() },
     { q: "How often are prices checked?", a: `Every price on this page was checked on ${CHECKED}. The check date is shown at the top of each page.` },
-    { q: "Are these affiliate links?", a: "Not yet. Every retailer link is currently a direct, untracked link. Affiliate tracking will be added only after each program approves the site, and it will not change the price you pay." }
+    { q: "Are these affiliate links?", a: "Amazon links are affiliate links. Links to other retailers are direct, untracked links until each affiliate program approves the site. Affiliate links never change the price you pay." }
   ];
   const body = `    <section class="page-hero"><div class="wrap">
       ${crumbs(prefix, [["", "Launch Monitor Deals Comparison"]])}
@@ -560,7 +560,7 @@ function staticPages() {
     description: "How Golf Sim Tracker uses retailer links and affiliate programs.",
     content: `<p>${esc(A.disclosureShort)}</p>
       <h2>Current status</h2>
-      <p>As of ${CHECKED}, every outbound retailer link on Golf Sim Tracker is a <strong>direct, untracked link</strong>. We have not yet activated affiliate tracking for any retailer. When a program approves the site, links to that retailer may become affiliate links. This page will be updated when that happens.</p>
+      <p>Amazon links on Golf Sim Tracker are <strong>affiliate links</strong>: they include our Amazon Associates tracking ID (<code>golfsimtracker-20</code>). Links to other retailers are <strong>direct, untracked links</strong> for now. When a program approves the site, links to that retailer may become affiliate links. This page will be updated when that happens.</p>
       <h2>Programs we plan to use</h2>
       <div class="table-wrap"><table class="stack"><thead><tr><th>Retailer</th><th>Program / network</th><th>Status</th></tr></thead><tbody>
       ${Object.values(A.programs).map((p) => `<tr><td data-label="Retailer">${esc(retailers[p.retailer].name)}</td><td data-label="Program">${esc(p.network)}</td><td data-label="Status">${p.status === "active" ? "Active" : "Not active yet"}</td></tr>`).join("")}

@@ -1,6 +1,6 @@
 /* Golf Sim Tracker — affiliate configuration.
- * Every program defaults to "pending", so outbound links use the clean direct
- * retailer URL from data/products.js. When a program approves the site, set
+ * Programs with status "pending" use the clean direct
+ * retailer URL from data/products.js. Amazon Associates is active with tracking ID golfsimtracker-20. When a program approves the site, set
  * status: "active" and fill in the fields its link format needs. The link
  * builder in assets/js/site.js (and scripts/generate-pages.mjs) only rewrites a
  * URL when status is "active" AND the required fields are filled.
@@ -16,12 +16,14 @@
     programs: {
       amazon: {
         retailer: "amazon", name: "Amazon Associates", network: "Amazon Associates",
-        status: "pending", format: "amazon", trackingId: "",
+        status: "active", format: "amazon", trackingId: "golfsimtracker-20",
         notes: "Existing Amazon Associates account can add golfsimtracker.com and a new tracking ID. Sports category listed at 3% in 2026 rate tables; 24-hour cookie."
       },
+      // CJ Affiliate account: CID 8154211. Promotional property golfsimtracker.com: PID 101969246.
       sig: {
-        retailer: "sig", name: "Shop Indoor Golf (The Indoor Golf Shop)", network: "CJ Affiliate or Affiliatly",
-        status: "pending", format: "param", param: "aff", value: "",
+        retailer: "sig", name: "Shop Indoor Golf (The Indoor Golf Shop)", network: "CJ Affiliate",
+        status: "pending", format: "wrap", prefix: "",
+        cj: { cid: "8154211", pid: "101969246", advertiserId: "7146008", applicationStatus: "pending" },
         notes: "CJ: 0-7.5%, 30-day cookie. Affiliatly: 0-10%, 30-day cookie. Partners may join only one. If approved through CJ, switch format to \"wrap\" with the CJ deep-link prefix."
       },
       pb: {
