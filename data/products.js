@@ -1,5 +1,5 @@
 /* Golf Sim Tracker — verified product & retailer pricing data.
- * Prices checked Dec 24, 2026 (ET). Every price and URL below was read from the
+ * Prices checked Dec 25, 2026 (ET). Every price and URL below was read from the
  * retailer's own page or store listing during the launch research pass.
  * Fields:
  *   price      current price in USD (for "from" prices, the lowest listed price)
@@ -10,8 +10,8 @@
  *   lanes      which hubs show the product: "sim" (Lane 1) and/or "range" (Lane 2)
  */
 (function (root) {
-  const CHECKED = "2026-12-24";
-  const CHECKED_LABEL = "Dec 24, 2026";
+  const CHECKED = "2026-12-25";
+  const CHECKED_LABEL = "Dec 25, 2026";
 
   const retailers = {
     ros: { id: "ros", name: "Rain or Shine Golf", short: "Rain or Shine", home: "https://rainorshinegolf.com/" },
@@ -128,8 +128,8 @@
       ],
       offers: [
         o("bushnell", 2495, 2999.99, "https://www.bushnellgolf.com/products/launch-pro"),
-        o("pb", 2495, 2999.99, "https://www.playbetter.com/products/bushnell-launch-pro-launch-monitor", { note: "PlayBetter: \"$500 off Bushnell Launch Pro\" while promo inventory lasts." }),
-        o("amazon", 2396.99, null, "https://www.amazon.com/dp/B0CL2LM6Z2", { note: "Listing title: Bushnell Golf Launch Pro Ball Data Launch Monitor." }),
+        o("pb", 2495, 2999.99, "https://www.playbetter.com/products/bushnell-launch-pro-launch-monitor", { stock: "out", note: "Out of stock. PlayBetter: \"$500 off Bushnell Launch Pro\" while promo inventory lasts." }),
+        o("amazon", 2397.01, null, "https://www.amazon.com/dp/B0CL2LM6Z2", { note: "Listing title: Bushnell Golf Launch Pro Ball Data Launch Monitor." }),
         o("ros", 2999, null, "https://rainorshinegolf.com/products/bushnell-launch-pro-launch-monitor"),
         o("sig", 2999.99, 3499.99, "https://shopindoorgolf.com/products/bushnell-launch-pro", { stock: "eol", note: "Out of Stock - End of Life (older version)." })
       ]
@@ -407,7 +407,7 @@
       offers: [
         o("pb", 549.99, 649.99, "https://www.playbetter.com/products/garmin-approach-s70-gps-golf-smartwatch", { note: "42mm White, in stock. The 47mm Black is $599.99 (was $699.99)." }),
         o("sig", 549.99, 649.99, "https://shopindoorgolf.com/products/garmin-approach-s70-golf-watch", { note: "42mm Grey or White, in stock. The 47mm Black is $599.99 (was $699.99)." }),
-        o("amazon", 586.52, 699.99, "https://www.amazon.com/dp/B0BYFBRMWP", { note: "47mm Black, in stock, sold by Amazon.com." })
+        o("amazon", 594.84, 699.99, "https://www.amazon.com/dp/B0BYFBRMWP", { note: "47mm Black, in stock, ships from Amazon, sold by SJ TIME INC." })
       ]
     },
     {

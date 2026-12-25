@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "cadence": "Twice weekly (Tuesdays & Fridays)",
   "products": {
     "skytrak-st-max": [
@@ -55,6 +55,12 @@
       {
         "date": "2026-12-24",
         "price": 2396.99,
+        "retailer": "amazon",
+        "was": null
+      },
+      {
+        "date": "2026-12-25",
+        "price": 2397.01,
         "retailer": "amazon",
         "was": null
       }
@@ -332,6 +338,12 @@
       },
       {
         "date": "2026-12-24",
+        "price": 549.99,
+        "retailer": "pb",
+        "was": 649.99
+      },
+      {
+        "date": "2026-12-25",
         "price": 549.99,
         "retailer": "pb",
         "was": 649.99
