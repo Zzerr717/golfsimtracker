@@ -1,27 +1,67 @@
 # Golf Sim Tracker
+> Verified home golf simulator, launch monitor, and golf tech deal tracker across 6 retailers. Prices checked Dec 24, 2026 EST.
 
-> Independent deal tracker for home golf simulators, launch monitors and golf tech. Prices are checked on retailer sites and dated. Current check: Dec 24, 2026.
+## Main Hubs & Tools
+- [Deal Tracker](https://golfsimtracker.com/): All 46 tracked products with filters and Top 3 Verified Drops
+- [Home Simulators & Launch Monitors](https://golfsimtracker.com/simulators/): Launch monitors, studio packages, enclosures, mats, and projectors
+- [Range & Golf Tech](https://golfsimtracker.com/range-golf-tech/): Portable launch monitors, rangefinders, GPS watches, and practice bundles
+- [Head-to-Head Comparisons](https://golfsimtracker.com/compare/): 5 flagship launch monitor & rangefinder matchups
+- [Room Size & Space Fit Calculator](https://golfsimtracker.com/tools/room-size-calculator/): Interactive garage/basement dimension matcher
+- [True 3-Year Cost Calculator](https://golfsimtracker.com/tools/total-cost-calculator/): Hardware + software subscription estimator
 
-## Main pages
-- [Deal Tracker](https://golfsimtracker.com/): all tracked products with lane, category, retailer and budget filters
-- [Home Simulators & Launch Monitors](https://golfsimtracker.com/simulators/): Lane 1 hub with multi-retailer price comparisons
-- [Range & Golf Tech](https://golfsimtracker.com/range-golf-tech/): Lane 2 hub for portable launch monitors, rangefinders, GPS and practice gear
-- [Best Home Golf Simulators 2026](https://golfsimtracker.com/guides/best-home-golf-simulators-2026/): buying guide
-- [Launch Monitor Deals Comparison](https://golfsimtracker.com/guides/launch-monitor-deals-comparison/): launch monitors ranked by verified discount
+## Guides
+- [Best Home Golf Simulators 2026](https://golfsimtracker.com/guides/best-home-golf-simulators-2026/)
+- [Launch Monitor Deals Comparison](https://golfsimtracker.com/guides/launch-monitor-deals-comparison/)
 
-## Product price comparisons
+## All 46 Product Price Comparisons
 - [SkyTrak ST MAX](https://golfsimtracker.com/products/skytrak-st-max/): best verified price $1,695 at Rain or Shine Golf
+- [SkyTrak Plus (ST+)](https://golfsimtracker.com/products/skytrak-plus/): best verified price $1,995 at Rain or Shine Golf
 - [Uneekor EYE MINI](https://golfsimtracker.com/products/uneekor-eye-mini/): best verified price $2,499 at Rain or Shine Golf
 - [Uneekor EYE MINI LITE](https://golfsimtracker.com/products/uneekor-eye-mini-lite/): best verified price $1,999 at PlayBetter
+- [Uneekor EYE MINI CORE](https://golfsimtracker.com/products/uneekor-eye-mini-core/): best verified price $999 at Carl's Place
 - [Garmin Approach R50](https://golfsimtracker.com/products/garmin-approach-r50/): best verified price $4,499.99 at Rain or Shine Golf
 - [Bushnell Launch Pro (Circle B Edition)](https://golfsimtracker.com/products/bushnell-launch-pro/): best verified price $2,396.99 at Amazon
 - [Foresight Sports GC3](https://golfsimtracker.com/products/foresight-gc3/): best verified price $3,999 at PlayBetter
 - [FlightScope Mevo Gen2](https://golfsimtracker.com/products/flightscope-mevo-gen2/): best verified price $1,149 at Rain or Shine Golf
+- [FlightScope Mevo+](https://golfsimtracker.com/products/flightscope-mevo-plus/): best verified price $1,099 at Shop Indoor Golf
+- [Garmin Approach R10](https://golfsimtracker.com/products/garmin-approach-r10/): best verified price $499.99 at Rain or Shine Golf
 - [Rapsodo MLM2PRO](https://golfsimtracker.com/products/rapsodo-mlm2pro/): best verified price $549.98 at Amazon
+- [Rapsodo MLM2XPRO (2026 Model)](https://golfsimtracker.com/products/rapsodo-mlm2xpro/): best verified price $899.99 at PlayBetter
+- [Garmin Approach R50 SIG DIY Golf Simulator Studio Package](https://golfsimtracker.com/products/garmin-r50-sig-diy-studio-package/): best verified price $4,974.99 at Shop Indoor Golf
+- [Garmin Approach R50 PlayBetter SimStudio Essentials Package](https://golfsimtracker.com/products/garmin-r50-playbetter-simstudio-essentials/): best verified price $6,494.99 at PlayBetter
+- [Garmin Approach R50 SwingBay](https://golfsimtracker.com/products/garmin-r50-swingbay/): best verified price from $7,998.99 at Rain or Shine Golf
+- [Garmin Approach R10 SIG DIY Golf Simulator Studio Package](https://golfsimtracker.com/products/garmin-r10-sig-diy-studio-package/): best verified price $1,449.98 at Shop Indoor Golf
+- [Rapsodo MLM2PRO SIG DIY Golf Simulator Studio Package](https://golfsimtracker.com/products/rapsodo-mlm2pro-sig-diy-studio-package/): best verified price $1,499.98 at Shop Indoor Golf
+- [Bushnell Launch Pro SIG DIY Golf Simulator Studio Package](https://golfsimtracker.com/products/bushnell-launch-pro-sig-diy-studio-package/): best verified price $3,049.98 at Shop Indoor Golf
+- [EYE MINI Lite Home Golf Simulator Package](https://golfsimtracker.com/products/eye-mini-lite-home-package-carls/): best verified price from $6,855.90 at Carl's Place
+- [SkyTrak ST Max SwingBay](https://golfsimtracker.com/products/skytrak-st-max-swingbay/): best verified price from $5,349 at Rain or Shine Golf
+- [Carl's DIY Golf Enclosure Kit with Impact Screen](https://golfsimtracker.com/products/carls-diy-enclosure-kit/): best verified price from $999.95 at Carl's Place
+- [Carl's Pro Golf Simulator Enclosure Kit with Impact Screen](https://golfsimtracker.com/products/carls-pro-enclosure-kit/): best verified price from $3,409.95 at Carl's Place
+- [SIG10 Golf Simulator Enclosure](https://golfsimtracker.com/products/sig10-enclosure/): best verified price $1,499.99 at Shop Indoor Golf
+- [SIG8 Golf Simulator Enclosure](https://golfsimtracker.com/products/sig8-enclosure/): best verified price $1,349.99 at Shop Indoor Golf
+- [SIG12 Golf Simulator Enclosure](https://golfsimtracker.com/products/sig12-enclosure/): best verified price $1,874.99 at Shop Indoor Golf
+- [SIGPRO Premium Golf Simulator Impact Screen](https://golfsimtracker.com/products/sigpro-premium-impact-screen/): best verified price $419.99 at Shop Indoor Golf
+- [Carl's Place Premium Sim Screen](https://golfsimtracker.com/products/carls-premium-impact-screen/): best verified price $439.95 at Rain or Shine Golf
+- [Carl's HotShot Golf Mat System](https://golfsimtracker.com/products/carls-hotshot-mat-system/): best verified price from $499.95 at Carl's Place
+- [SIGPRO 3D 5'x5' Golf Mat](https://golfsimtracker.com/products/sigpro-3d-5x5-mat/): best verified price $529.99 at Shop Indoor Golf
+- [SIGPRO Softy 4' x 7' Golf Mat](https://golfsimtracker.com/products/sigpro-softy-4x7-mat/): best verified price $999.99 at Shop Indoor Golf
+- [PlayBetter SimStudio 5x5 Golf Hitting Mat](https://golfsimtracker.com/products/playbetter-simstudio-5x5-mat/): best verified price $599.99 at PlayBetter
+- [BenQ AK700ST 4K Short Throw Laser Projector](https://golfsimtracker.com/products/benq-ak700st/): best verified price $2,777.42 at Amazon
+- [BenQ TK710STi 4K Golf Simulator Projector](https://golfsimtracker.com/products/benq-tk710sti/): best verified price $2,199 at PlayBetter
+- [BenQ AH700ST Golf Simulator Projector](https://golfsimtracker.com/products/benq-ah700st/): best verified price $2,299 at Rain or Shine Golf
 - [Bushnell Pro X3+ LINK](https://golfsimtracker.com/products/bushnell-pro-x3-plus-link/): best verified price $499.99 at Bushnell Golf
+- [Bushnell Tour V7 Shift](https://golfsimtracker.com/products/bushnell-tour-v7-shift/): best verified price $324.99 at PlayBetter
+- [Bushnell Tour V6 Shift](https://golfsimtracker.com/products/bushnell-tour-v6-shift/): best verified price $399.99 at Amazon
+- [Garmin Approach Z30](https://golfsimtracker.com/products/garmin-approach-z30/): best verified price $399.99 at PlayBetter
+- [Garmin Approach Z82](https://golfsimtracker.com/products/garmin-approach-z82/): best verified price $499.99 at PlayBetter
 - [Garmin Approach S70](https://golfsimtracker.com/products/garmin-approach-s70/): best verified price $579.95 at Amazon
+- [Bushnell iON Elite Golf GPS Watch](https://golfsimtracker.com/products/bushnell-ion-elite/): best verified price $149.99 at PlayBetter
+- [Bushnell Phantom 3 Handheld Golf GPS](https://golfsimtracker.com/products/bushnell-phantom-3/): best verified price $139.99 at PlayBetter
+- [Garmin Approach G82](https://golfsimtracker.com/products/garmin-approach-g82/): best verified price $499.99 at Shop Indoor Golf
+- [Rapsodo MLM2PRO Golf Net Practice Bundle](https://golfsimtracker.com/products/rapsodo-mlm2pro-net-bundle/): best verified price $599.99 at Shop Indoor Golf
+- [Rapsodo MLM2PRO Practice Bundle](https://golfsimtracker.com/products/rapsodo-mlm2pro-practice-bundle/): best verified price from $1,599 at Rain or Shine Golf
 
-## About
-- [About](https://golfsimtracker.com/about/)
+## About & Compliance
+- [About & Verification Methodology](https://golfsimtracker.com/about/)
 - [Affiliate Disclosure](https://golfsimtracker.com/affiliate-disclosure/)
-- [Privacy](https://golfsimtracker.com/privacy/)
+- [Privacy Policy](https://golfsimtracker.com/privacy/)

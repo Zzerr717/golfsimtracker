@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>True 3-Year Golf Simulator Cost &amp; Subscription Calculator | Golf Sim Tracker</title>
+  <meta name="description" content="Calculate upfront hardware and 3-year software subscription costs for your home golf simulator using verified retailer prices.">
+  <link rel="canonical" href="https://golfsimtracker.com/tools/total-cost-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Golf Sim Tracker">
+  <meta property="og:title" content="True 3-Year Golf Simulator Cost &amp; Subscription Calculator | Golf Sim Tracker">
+  <meta property="og:description" content="Calculate upfront hardware and 3-year software subscription costs for your home golf simulator using verified retailer prices.">
+  <meta property="og:url" content="https://golfsimtracker.com/tools/total-cost-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0F3D2E">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"True 3-Year Golf Simulator Cost & Subscription Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://golfsimtracker.com/tools/total-cost-calculator/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://golfsimtracker.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://golfsimtracker.com/tools/"},{"@type":"ListItem","position":3,"name":"3-Year Cost Calculator","item":"https://golfsimtracker.com/tools/total-cost-calculator/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why calculate 3-year total cost instead of just hardware price?","acceptedAnswer":{"@type":"Answer","text":"Many launch monitors have annual software subscriptions for course play or third-party simulator integration (such as GSPro, Garmin Golf, Uneekor Pro, or Foresight Gold). Adding 3 years of software reveals the true ownership cost."}},{"@type":"Question","name":"Where do the hardware prices in this calculator come from?","acceptedAnswer":{"@type":"Answer","text":"Every launch monitor, enclosure, hitting mat, and projector price is pulled directly from our verified Dec 24, 2026 retailer database in data/products.js."}},{"@type":"Question","name":"Are software subscription amounts exact?","acceptedAnswer":{"@type":"Answer","text":"Software tier options are user-adjustable typical annual estimates (for example, GSPro ~$250/yr) because software pricing and included trials vary by bundle. You can also select Custom Annual Estimate to enter your exact figure."}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="34" height="34"><span>Golf Sim <em>Tracker</em></span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul><li><a href="../../">Deal Tracker</a></li><li><a href="../../simulators/">Home Simulators</a></li><li><a href="../../range-golf-tech/">Range & Golf Tech</a></li><li><a href="../../compare/">Compare</a></li><li><a href="../../tools/" aria-current="page">Tools</a></li><li><a href="../../guides/best-home-golf-simulators-2026/">Guides</a></li><li><a href="../../about/">About</a></li></ul>
+      </nav>
+    </div>
+  </header>
+  <div class="ftc-bar" role="note" aria-label="Affiliate disclosure">
+    <div class="wrap">
+      <p><strong>Affiliate disclosure:</strong> Golf Sim Tracker may earn a commission from qualifying purchases at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. <a href="../../affiliate-disclosure/">Full disclosure</a> &middot; <a href="../../about/#methodology">How we verify prices</a></p>
+    </div>
+  </div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a> &rsaquo; <a href="../../tools/">Tools</a> &rsaquo; <span aria-current="page">True 3-Year Cost Calculator</span></nav>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Real Verified Hardware Prices + Software Math</span>
+        <h1>True 3-Year Golf Simulator Cost &amp; Subscription Calculator</h1>
+        <p>Combine verified launch monitor, enclosure, mat, and projector prices with annual software subscriptions to see your real upfront and 3-year total investment.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="calc-grid" id="total-cost-calc">
+          <div class="calc-panel">
+            <h2 style="font-size:1.2rem;margin-bottom:14px">1. Select Your Build Components</h2>
+            <div class="calc-control">
+              <label for="tc-lm" style="display:block;font-weight:700;margin-bottom:6px">Launch Monitor</label>
+              <select id="tc-lm"></select>
+            </div>
+            <div class="calc-control">
+              <label for="tc-enc" style="display:block;font-weight:700;margin-bottom:6px">Enclosure &amp; Impact Screen</label>
+              <select id="tc-enc"></select>
+            </div>
+            <div class="calc-control">
+              <label for="tc-mat" style="display:block;font-weight:700;margin-bottom:6px">Hitting Mat</label>
+              <select id="tc-mat"></select>
+            </div>
+            <div class="calc-control">
+              <label for="tc-proj" style="display:block;font-weight:700;margin-bottom:6px">Short-Throw Projector</label>
+              <select id="tc-proj"></select>
+            </div>
+            <div class="calc-control">
+              <label for="tc-soft" style="display:block;font-weight:700;margin-bottom:6px">Software Subscription Tier (User-Adjustable Estimate)</label>
+              <select id="tc-soft">
+                <option value="0">Free / Included Range Software ($0/yr)</option>
+                <option value="100">Basic / Garmin Golf or SkyTrak Entry (~$100/yr)</option>
+                <option value="200">Manufacturer Mid-Tier / Uneekor Pro (~$200/yr)</option>
+                <option value="250" selected>GSPro Standalone Estimate (~$250/yr)</option>
+                <option value="500">Manufacturer Gold / Full Third-Party Tier (~$500/yr)</option>
+                <option value="custom">Custom Annual Software Estimate...</option>
+              </select>
+            </div>
+            <div class="calc-control">
+              <label for="tc-soft-custom" style="display:block;font-weight:700;margin-bottom:6px">Custom Annual Software ($/yr)</label>
+              <input id="tc-soft-custom" type="number" min="0" step="25" value="250" disabled>
+              <p class="note-small">Software tiers are editable typical annual estimates; confirm current software fees and any included first-year trials on the retailer's page.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="cost-kpis" aria-live="polite">
+              <div class="cost-kpi"><span>Upfront Hardware</span><strong id="tc-upfront">—</strong></div>
+              <div class="cost-kpi"><span>Est. Annual Software</span><strong id="tc-annual">—</strong></div>
+              <div class="cost-kpi is-total"><span>True 3-Year Total</span><strong id="tc-3yr">—</strong></div>
+            </div>
+
+            <div class="card-box">
+              <h2 style="font-size:1.18rem;margin-bottom:10px">Selected Build Breakdown</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Component</th><th>Selected Product</th><th class="num">Verified Cost</th></tr></thead>
+                  <tbody id="tc-breakdown"></tbody>
+                </table>
+              </div>
+              <p class="note-small" style="margin-top:10px">Hardware prices reflect the lowest verified in-stock retailer price checked Dec 24, 2026 EST. Click any component above to compare all retailers and check price history.</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="section prose">
+          <h2>Total Cost Calculator FAQs</h2>
+          <div class="faq"><details><summary>Why calculate 3-year total cost instead of just hardware price?</summary><p>Many launch monitors have annual software subscriptions for course play or third-party simulator integration (such as GSPro, Garmin Golf, Uneekor Pro, or Foresight Gold). Adding 3 years of software reveals the true ownership cost.</p></details><details><summary>Where do the hardware prices in this calculator come from?</summary><p>Every launch monitor, enclosure, hitting mat, and projector price is pulled directly from our verified Dec 24, 2026 retailer database in data/products.js.</p></details><details><summary>Are software subscription amounts exact?</summary><p>Software tier options are user-adjustable typical annual estimates (for example, GSPro ~$250/yr) because software pricing and included trials vary by bundle. You can also select Custom Annual Estimate to enter your exact figure.</p></details></div>
+          <p class="note-small" style="margin-top:14px">Need to verify room dimensions first? Open the <a href="../room-size-calculator/">Room Size &amp; Space Fit Calculator</a>.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Golf Sim Tracker</h2>
+          <p>Independent price tracking for home golf simulators, launch monitors and golf tech. Prices are checked on retailer pages and dated. Prices and availability change often, so confirm live pricing on the retailer's page before purchasing.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="../../">Deal Tracker</a></li>
+            <li><a href="../../simulators/">Home Simulators &amp; Launch Monitors</a></li>
+            <li><a href="../../range-golf-tech/">Range &amp; Golf Tech</a></li>
+            <li><a href="../../compare/">Head-to-Head Comparisons</a></li>
+            <li><a href="../../guides/best-home-golf-simulators-2026/">Best Home Golf Simulators 2026</a></li>
+            <li><a href="../../guides/launch-monitor-deals-comparison/">Launch Monitor Deals Comparison</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Calculators</h2>
+          <ul>
+            <li><a href="../../tools/">All Golf Sim Tools</a></li>
+            <li><a href="../../tools/room-size-calculator/">Room Size &amp; Space Fit Calculator</a></li>
+            <li><a href="../../tools/total-cost-calculator/">True 3-Year Cost Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Site &amp; Compliance</h2>
+          <ul>
+            <li><a href="../../about/">About &amp; Verification Methodology</a></li>
+            <li><a href="../../affiliate-disclosure/">Affiliate Disclosure</a></li>
+            <li><a href="../../privacy/">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-disclosure">
+        <p><strong>Affiliate transparency:</strong> Golf Sim Tracker may earn a commission from qualifying purchases made through retailer links, at no extra cost to you. Amazon links on this site use our Amazon Associates tracking ID. Non-Amazon retailer links route through clean site redirects and remain direct until each program approves the site. Our prices and rankings are never influenced by commissions. See the <a href="../../affiliate-disclosure/">affiliate disclosure</a>.</p>
+        <p>As an Amazon Associate I earn from qualifying purchases.</p>
+        <p>&copy; 2026 Golf Sim Tracker &middot; golfsimtracker.com &middot; Prices checked Dec 24, 2026 EST</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../../data/products.js" defer></script>
+  <script src="../../data/affiliates.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

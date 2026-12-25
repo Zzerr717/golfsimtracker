@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-24",
+  "cadence": "Twice weekly (Tuesdays & Fridays)",
+  "products": {
+    "skytrak-st-max": [
+      {
+        "date": "2026-12-24",
+        "price": 1695,
+        "retailer": "ros",
+        "was": 2995
+      }
+    ],
+    "skytrak-plus": [
+      {
+        "date": "2026-12-24",
+        "price": 1995,
+        "retailer": "ros",
+        "was": 2995
+      }
+    ],
+    "uneekor-eye-mini": [
+      {
+        "date": "2026-12-24",
+        "price": 2499,
+        "retailer": "ros",
+        "was": 4500
+      }
+    ],
+    "uneekor-eye-mini-lite": [
+      {
+        "date": "2026-12-24",
+        "price": 1999,
+        "retailer": "pb",
+        "was": 2750
+      }
+    ],
+    "uneekor-eye-mini-core": [
+      {
+        "date": "2026-12-24",
+        "price": 999,
+        "retailer": "carls",
+        "was": null
+      }
+    ],
+    "garmin-approach-r50": [
+      {
+        "date": "2026-12-24",
+        "price": 4499.99,
+        "retailer": "ros",
+        "was": 4999.99
+      }
+    ],
+    "bushnell-launch-pro": [
+      {
+        "date": "2026-12-24",
+        "price": 2396.99,
+        "retailer": "amazon",
+        "was": null
+      }
+    ],
+    "foresight-gc3": [
+      {
+        "date": "2026-12-24",
+        "price": 3999,
+        "retailer": "pb",
+        "was": 6999
+      }
+    ],
+    "flightscope-mevo-gen2": [
+      {
+        "date": "2026-12-24",
+        "price": 1149,
+        "retailer": "ros",
+        "was": 1299
+      }
+    ],
+    "flightscope-mevo-plus": [
+      {
+        "date": "2026-12-24",
+        "price": 1099,
+        "retailer": "sig",
+        "was": null
+      }
+    ],
+    "garmin-approach-r10": [
+      {
+        "date": "2026-12-24",
+        "price": 499.99,
+        "retailer": "ros",
+        "was": null
+      }
+    ],
+    "rapsodo-mlm2pro": [
+      {
+        "date": "2026-12-24",
+        "price": 549.98,
+        "retailer": "amazon",
+        "was": null
+      }
+    ],
+    "rapsodo-mlm2xpro": [
+      {
+        "date": "2026-12-24",
+        "price": 899.99,
+        "retailer": "pb",
+        "was": null
+      }
+    ],
+    "garmin-r50-sig-diy-studio-package": [
+      {
+        "date": "2026-12-24",
+        "price": 4974.99,
+        "retailer": "sig",
+        "was": 6559.97
+      }
+    ],
+    "garmin-r50-playbetter-simstudio-essentials": [
+      {
+        "date": "2026-12-24",
+        "price": 6494.99,
+        "retailer": "pb",
+        "was": 8494.99
+      }
+    ],
+    "garmin-r50-swingbay": [
+      {
+        "date": "2026-12-24",
+        "price": 7998.99,
+        "retailer": "ros",
+        "was": 10525
+      }
+    ],
+    "garmin-r10-sig-diy-studio-package": [
+      {
+        "date": "2026-12-24",
+        "price": 1449.98,
+        "retailer": "sig",
+        "was": 3299.97
+      }
+    ],
+    "rapsodo-mlm2pro-sig-diy-studio-package": [
+      {
+        "date": "2026-12-24",
+        "price": 1499.98,
+        "retailer": "sig",
+        "was": 3349.97
+      }
+    ],
+    "bushnell-launch-pro-sig-diy-studio-package": [
+      {
+        "date": "2026-12-24",
+        "price": 3049.98,
+        "retailer": "sig",
+        "was": 5799.97
+      }
+    ],
+    "eye-mini-lite-home-package-carls": [
+      {
+        "date": "2026-12-24",
+        "price": 6855.9,
+        "retailer": "carls",
+        "was": null
+      }
+    ],
+    "skytrak-st-max-swingbay": [
+      {
+        "date": "2026-12-24",
+        "price": 5349,
+        "retailer": "ros",
+        "was": null
+      }
+    ],
+    "carls-diy-enclosure-kit": [
+      {
+        "date": "2026-12-24",
+        "price": 999.95,
+        "retailer": "carls",
+        "was": null
+      }
+    ],
+    "carls-pro-enclosure-kit": [
+      {
+        "date": "2026-12-24",
+        "price": 3409.95,
+        "retailer": "carls",
+        "was": null
+      }
+    ],
+    "sig10-enclosure": [
+      {
+        "date": "2026-12-24",
+        "price": 1499.99,
+        "retailer": "sig",
+        "was": 1999.99
+      }
+    ],
+    "sig8-enclosure": [
+      {
+        "date": "2026-12-24",
+        "price": 1349.99,
+        "retailer": "sig",
+        "was": 1799.99
+      }
+    ],
+    "sig12-enclosure": [
+      {
+        "date": "2026-12-24",
+        "price": 1874.99,
+        "retailer": "sig",
+        "was": 2499.99
+      }
+    ],
+    "sigpro-premium-impact-screen": [
+      {
+        "date": "2026-12-24",
+        "price": 419.99,
+        "retailer": "sig",
+        "was": 979.99
+      }
+    ],
+    "carls-premium-impact-screen": [
+      {
+        "date": "2026-12-24",
+        "price": 439.95,
+        "retailer": "ros",
+        "was": null
+      }
+    ],
+    "carls-hotshot-mat-system": [
+      {
+        "date": "2026-12-24",
+        "price": 499.95,
+        "retailer": "carls",
+        "was": null
+      }
+    ],
+    "sigpro-3d-5x5-mat": [
+      {
+        "date": "2026-12-24",
+        "price": 529.99,
+        "retailer": "sig",
+        "was": null
+      }
+    ],
+    "sigpro-softy-4x7-mat": [
+      {
+        "date": "2026-12-24",
+        "price": 999.99,
+        "retailer": "sig",
+        "was": null
+      }
+    ],
+    "playbetter-simstudio-5x5-mat": [
+      {
+        "date": "2026-12-24",
+        "price": 599.99,
+        "retailer": "pb",
+        "was": null
+      }
+    ],
+    "benq-ak700st": [
+      {
+        "date": "2026-12-24",
+        "price": 2777.42,
+        "retailer": "amazon",
+        "was": null
+      }
+    ],
+    "benq-tk710sti": [
+      {
+        "date": "2026-12-24",
+        "price": 2199,
+        "retailer": "pb",
+        "was": null
+      }
+    ],
+    "benq-ah700st": [
+      {
+        "date": "2026-12-24",
+        "price": 2299,
+        "retailer": "ros",
+        "was": 2499
+      }
+    ],
+    "bushnell-pro-x3-plus-link": [
+      {
+        "date": "2026-12-24",
+        "price": 499.99,
+        "retailer": "bushnell",
+        "was": 599.99
+      }
+    ],
+    "bushnell-tour-v7-shift": [
+      {
+        "date": "2026-12-24",
+        "price": 324.99,
+        "retailer": "pb",
+        "was": 399.99
+      }
+    ],
+    "bushnell-tour-v6-shift": [
+      {
+        "date": "2026-12-24",
+        "price": 399.99,
+        "retailer": "amazon",
+        "was": null
+      }
+    ],
+    "garmin-approach-z30": [
+      {
+        "date": "2026-12-24",
+        "price": 399.99,
+        "retailer": "pb",
+        "was": 449.99
+      }
+    ],
+    "garmin-approach-z82": [
+      {
+        "date": "2026-12-24",
+        "price": 499.99,
+        "retailer": "pb",
+        "was": 609.99
+      }
+    ],
+    "garmin-approach-s70": [
+      {
+        "date": "2026-12-24",
+        "price": 579.95,
+        "retailer": "amazon",
+        "was": null
+      }
+    ],
+    "bushnell-ion-elite": [
+      {
+        "date": "2026-12-24",
+        "price": 149.99,
+        "retailer": "pb",
+        "was": 229.99
+      }
+    ],
+    "bushnell-phantom-3": [
+      {
+        "date": "2026-12-24",
+        "price": 139.99,
+        "retailer": "pb",
+        "was": 199.99
+      }
+    ],
+    "garmin-approach-g82": [
+      {
+        "date": "2026-12-24",
+        "price": 499.99,
+        "retailer": "sig",
+        "was": 599.99
+      }
+    ],
+    "rapsodo-mlm2pro-net-bundle": [
+      {
+        "date": "2026-12-24",
+        "price": 599.99,
+        "retailer": "sig",
+        "was": 949.98
+      }
+    ],
+    "rapsodo-mlm2pro-practice-bundle": [
+      {
+        "date": "2026-12-24",
+        "price": 1599,
+        "retailer": "ros",
+        "was": 2049
+      }
+    ]
+  }
+}
