@@ -16,6 +16,7 @@
 /go/carls/skytrak-st-max https://shop.carlofet.com/skytrak-max-launch-monitor-and-golf-simulator 302
 /go/carls/uneekor-eye-mini-core https://shop.carlofet.com/uneekor-eye-mini-core 302
 /go/carls/uneekor-eye-mini-lite https://shop.carlofet.com/uneekor-eye-mini-lite 302
+/go/pb/arccos-gen-4-smart-sensors https://www.playbetter.com/products/arccos-gen-4-smart-sensors 302
 /go/pb/benq-ak700st https://www.playbetter.com/products/benq-ak700st-golf-simulator-projector 302
 /go/pb/benq-tk710sti https://www.playbetter.com/products/benq-tk710sti-golf-simulator-projector 302
 /go/pb/bushnell-ion-elite https://www.playbetter.com/products/bushnell-ion-elite-golf-gps-watch 302
@@ -27,13 +28,17 @@
 /go/pb/foresight-gc3 https://www.playbetter.com/products/foresight-gc3-golf-launch-monitor-simulator-with-link-enabled-technology 302
 /go/pb/garmin-approach-r10 https://www.playbetter.com/products/garmin-approach-r10-portable-launch-monitor-simulator 302
 /go/pb/garmin-approach-r50 https://www.playbetter.com/products/garmin-approach-r50-golf-launch-monitor-simulator 302
+/go/pb/garmin-approach-s44 https://www.playbetter.com/products/garmin-approach-s44-golf-gps-watch 302
+/go/pb/garmin-approach-s50 https://www.playbetter.com/products/garmin-approach-s50-golf-gps-watch 302
 /go/pb/garmin-approach-s70 https://www.playbetter.com/products/garmin-approach-s70-gps-golf-smartwatch 302
+/go/pb/garmin-approach-s72 https://www.playbetter.com/products/garmin-approach-s72-golf-gps-smartwatch 302
 /go/pb/garmin-approach-z30 https://www.playbetter.com/products/garmin-approach-z30-golf-laser-rangefinder 302
 /go/pb/garmin-approach-z82 https://www.playbetter.com/products/garmin-approach-z82-golf-gps-laser-rangefinder 302
 /go/pb/garmin-r50-playbetter-simstudio-essentials https://www.playbetter.com/products/garmin-approach-r50-home-golf-simulator-essentials-studio-package 302
 /go/pb/playbetter-simstudio-5x5-mat https://www.playbetter.com/products/playbetter-simstudio-golf-hitting-mat 302
 /go/pb/rapsodo-mlm2pro https://www.playbetter.com/products/rapsodo-mlm-2-pro-golf-launch-monitor-simulator 302
 /go/pb/rapsodo-mlm2xpro https://www.playbetter.com/products/rapsodo-mlm2xpro-golf-launch-monitor-simulator 302
+/go/pb/shot-scope-v5 https://www.playbetter.com/products/shot-scope-v5-golf-gps-watch 302
 /go/pb/skytrak-st-max https://www.playbetter.com/products/skytrak-st-max-golf-launch-monitor-simulator 302
 /go/pb/uneekor-eye-mini https://www.playbetter.com/products/uneekor-eye-mini-launch-monitor 302
 /go/pb/uneekor-eye-mini-lite https://www.playbetter.com/products/uneekor-eye-mini-lite-golf-launch-monitor 302
@@ -48,6 +53,7 @@
 /go/ros/foresight-gc3 https://rainorshinegolf.com/products/foresight-gc3-launch-monitor 302
 /go/ros/garmin-approach-r10 https://rainorshinegolf.com/products/garmin-r10-golf-launch-monitor 302
 /go/ros/garmin-approach-r50 https://rainorshinegolf.com/products/garmin-r50-launch-monitor-and-golf-simulator 302
+/go/ros/garmin-approach-s12 https://rainorshinegolf.com/products/garmin-approach-s12-golf-watch-black 302
 /go/ros/garmin-r50-swingbay https://rainorshinegolf.com/collections/golf-simulator-packages 302
 /go/ros/rapsodo-mlm2pro https://rainorshinegolf.com/products/rapsodo-mlm2pro-launch-monitor-simulator 302
 /go/ros/rapsodo-mlm2pro-practice-bundle https://rainorshinegolf.com/collections/golf-simulator-packages 302
@@ -57,6 +63,7 @@
 /go/ros/uneekor-eye-mini https://rainorshinegolf.com/products/uneekor-eye-mini-launch-monitor 302
 /go/ros/uneekor-eye-mini-lite https://rainorshinegolf.com/products/uneekor-eye-mini-lite 302
 /go/sig/benq-ak700st https://shopindoorgolf.com/products/benq-ak700st-4k-laser-golf-simulator-projector 302
+/go/sig/bushnell-ion-elite https://shopindoorgolf.com/products/bushnell-ion-elite-gps-golf-watch 302
 /go/sig/bushnell-launch-pro-sig-diy-studio-package https://shopindoorgolf.com/products/bushnell-launch-pro-sig-diy-golf-simulator-studio-package 302
 /go/sig/bushnell-pro-x3-plus-link https://shopindoorgolf.com/products/bushnell-pro-x3-link-laser-rangefinder 302
 /go/sig/flightscope-mevo-gen2 https://shopindoorgolf.com/products/flightscope-mevo-gen-2-launch-monitor 302
@@ -80,3 +87,4 @@
 /go/sig/sigpro-softy-4x7-mat https://shopindoorgolf.com/products/sigpro-4-x-7-golf-mat 302
 /go/sig/skytrak-st-max https://shopindoorgolf.com/products/skytrak-plus-launch-monitor 302
 /go/sig/uneekor-eye-mini-lite https://shopindoorgolf.com/products/uneekor-eye-mini-lite-launch-monitor 302
+/go/sig/voice-caddie-a2 https://shopindoorgolf.com/products/a2-hybrid-golf-gps-watch 302

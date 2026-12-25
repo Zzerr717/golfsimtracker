@@ -329,6 +329,12 @@
         "price": 579.95,
         "retailer": "amazon",
         "was": null
+      },
+      {
+        "date": "2026-12-24",
+        "price": 549.99,
+        "retailer": "pb",
+        "was": 649.99
       }
     ],
     "bushnell-ion-elite": [
@@ -369,6 +375,70 @@
         "price": 1599,
         "retailer": "ros",
         "was": 2049
+      }
+    ],
+    "garmin-approach-s12": [
+      {
+        "date": "2026-12-24",
+        "price": 149.98,
+        "retailer": "amazon",
+        "was": 199.99
+      }
+    ],
+    "garmin-approach-s44": [
+      {
+        "date": "2026-12-24",
+        "price": 249.99,
+        "retailer": "pb",
+        "was": 299.99
+      }
+    ],
+    "garmin-approach-s50": [
+      {
+        "date": "2026-12-24",
+        "price": 349.99,
+        "retailer": "pb",
+        "was": 399.99
+      }
+    ],
+    "garmin-approach-s72": [
+      {
+        "date": "2026-12-24",
+        "price": 799.99,
+        "retailer": "pb",
+        "was": null
+      }
+    ],
+    "shot-scope-v5": [
+      {
+        "date": "2026-12-24",
+        "price": 209.99,
+        "retailer": "pb",
+        "was": 249.99
+      }
+    ],
+    "arccos-gen-4-smart-sensors": [
+      {
+        "date": "2026-12-24",
+        "price": 174.99,
+        "retailer": "pb",
+        "was": 249.99
+      }
+    ],
+    "skycaddie-lx5": [
+      {
+        "date": "2026-12-24",
+        "price": 199.95,
+        "retailer": "amazon",
+        "was": null
+      }
+    ],
+    "voice-caddie-a2": [
+      {
+        "date": "2026-12-24",
+        "price": 249.99,
+        "retailer": "sig",
+        "was": 299.99
       }
     ]
   }

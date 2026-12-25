@@ -160,7 +160,17 @@ const PRODUCT_SPECS = {
   "rapsodo-mlm2pro": { tech: "Dual Optical Cameras + Doppler Radar", space: "~16–20 ft indoor depth (behind ball)", use: "Indoor & Outdoor (portable)", sub: "Rapsodo Premium Membership required after included trial for spin/sim" },
   "rapsodo-mlm2xpro": { tech: "Dual Optical Cameras + Doppler Radar", space: "~16–20 ft indoor depth (behind ball)", use: "Indoor & Outdoor (portable)", sub: "Check retailer bundle for included membership period" },
   "bushnell-pro-x3-plus-link": { tech: "Laser Rangefinder + Slope/Elements + LINK", space: "On-course / Range", use: "Outdoor Course & Range", sub: "No subscription required (pairs with Foresight / Bushnell app)" },
-  "garmin-approach-z30": { tech: "Laser Rangefinder + Range Relay", space: "On-course / Range", use: "Outdoor Course & Range", sub: "No subscription required (syncs with Garmin Approach watches/app)" }
+  "garmin-approach-z30": { tech: "Laser Rangefinder + Range Relay", space: "On-course / Range", use: "Outdoor Course & Range", sub: "No subscription required (syncs with Garmin Approach watches/app)" },
+  "garmin-approach-s70": { tech: "AMOLED golf GPS smartwatch", space: "Worn on the wrist", use: "On-course / Everyday wear", sub: "Green contour data requires a Garmin Golf membership (from $9.99/mo per Shop Indoor Golf)" },
+  "bushnell-ion-elite": { tech: "Color touchscreen golf GPS watch with slope", space: "Worn on the wrist", use: "On-course", sub: "Bushnell manual: no membership fees" },
+  "garmin-approach-s12": { tech: "Golf GPS watch (value tier)", space: "Worn on the wrist", use: "On-course", sub: "No subscription listed; CT10 shot-tracking sensors sold separately" },
+  "garmin-approach-s44": { tech: "AMOLED golf GPS smartwatch", space: "Worn on the wrist", use: "On-course / Everyday wear", sub: "PlaysLike Distance needs a Garmin Golf membership ($9.99/mo or $99.99/yr per PlayBetter)" },
+  "garmin-approach-s50": { tech: "AMOLED golf GPS smartwatch with PlaysLike", space: "Worn on the wrist", use: "On-course / Everyday wear", sub: "Touch Targeting needs a Garmin Golf membership (PlayBetter)" },
+  "garmin-approach-s72": { tech: "Titanium golf GPS smartwatch with swing & putting metrics", space: "Worn on the wrist", use: "On-course / Everyday wear", sub: "Aerial imagery and green reading need a Garmin Golf membership (Amazon listing)" },
+  "shot-scope-v5": { tech: "Golf GPS watch + 16 shot tracking tags", space: "Worn on the wrist; tags attach to grips", use: "On-course", sub: "No subscription fees (PlayBetter)" },
+  "arccos-gen-4-smart-sensors": { tech: "Automatic shot-tracking club sensors (15 + putter sensor)", space: "Screws into club grips", use: "On-course / Range", sub: "1st year Arccos app membership included (new members); membership required after" },
+  "skycaddie-lx5": { tech: "AMOLED touchscreen golf GPS watch", space: "Worn on the wrist", use: "On-course", sub: "3-year prepaid worldwide map membership included (Amazon listing)" },
+  "voice-caddie-a2": { tech: "Color touchscreen golf GPS watch with green undulation", space: "Worn on the wrist", use: "On-course", sub: "See retailer listing for membership details" }
 };
 
 function getSpecs(p) {
@@ -170,6 +180,7 @@ function getSpecs(p) {
   if (p.category === "mat") return { tech: "Commercial-Grade Hitting Mat", space: "Fits standard simulator bay footprints", use: "Indoor & Outdoor Practice", sub: "No subscription required" };
   if (p.category === "projector") return { tech: "Short-Throw Golf Sim Projector", space: "Short-throw ratio for ceiling/floor mount above hitting zone", use: "Indoor Simulator Bay", sub: "No subscription required" };
   if (p.category === "rangefinder") return { tech: "Laser Golf Rangefinder", space: "On-course / Driving Range", use: "Outdoor Golf", sub: "No subscription required" };
+  if (p.category === "wearable") return { tech: "Wearable golf tech (GPS watch / shot tracker)", space: "Worn on the wrist or attached to clubs", use: "On-course / Driving Range", sub: "See verified retailer notes for subscription and membership details" };
   if (p.category === "gps") return { tech: "Golf GPS Watch / Handheld", space: "On-course / Driving Range", use: "Outdoor Golf", sub: "Core course maps included (check optional app tiers)" };
   return { tech: "Golf Practice Bundle", space: "Indoor or Backyard Practice", use: "Indoor & Outdoor", sub: "Check retailer listing for included software" };
 }
@@ -330,7 +341,7 @@ const NAV = [
   ["range-golf-tech/", "Range & Golf Tech"],
   ["compare/", "Compare"],
   ["tools/", "Tools"],
-  ["guides/best-home-golf-simulators-2026/", "Guides"],
+  ["guides/", "Guides"],
   ["about/", "About"]
 ];
 
@@ -401,6 +412,11 @@ ${body}
             <li><a href="${prefix}compare/">Head-to-Head Comparisons</a></li>
             <li><a href="${prefix}guides/best-home-golf-simulators-2026/">Best Home Golf Simulators 2026</a></li>
             <li><a href="${prefix}guides/launch-monitor-deals-comparison/">Launch Monitor Deals Comparison</a></li>
+            <li><a href="${prefix}guides/best-garage-golf-simulator-setups-2027/">Garage Simulator Setups by Budget</a></li>
+            <li><a href="${prefix}guides/best-basement-golf-simulator-low-ceilings/">Basement &amp; Low-Ceiling Simulators</a></li>
+            <li><a href="${prefix}guides/best-golf-gps-watches-wearable-tech-2027/">Best Golf GPS Watches &amp; Wearables</a></li>
+            <li><a href="${prefix}range-golf-tech/#cat-wearable">Wearable Golf Tech Deals</a></li>
+            <li><a href="${prefix}guides/">All Buying Guides</a></li>
           </ul>
         </div>
         <div>
@@ -686,6 +702,7 @@ function homePage() {
           <a class="btn btn-ghost" href="tools/room-size-calculator/">Room Size Fit Calculator</a>
           <a class="btn btn-ghost" href="tools/total-cost-calculator/">3-Year Cost Calculator</a>
           <a class="btn btn-ghost" href="compare/">Head-to-Head Comparisons</a>
+          <a class="btn btn-ghost" href="range-golf-tech/#cat-wearable">Wearable Golf Tech</a>
         </div>
         <div class="hero-stats">
           <div class="stat"><b>${products.length}</b><span>Dedicated product pages</span></div>
@@ -816,13 +833,18 @@ function homePage() {
           <a class="guide-card" href="tools/total-cost-calculator/"><b>True 3-Year Cost &amp; Subscription Calculator</b><br><span>Combine real hardware prices with estimated annual software subscriptions to see your true 3-year total.</span></a>
           <a class="guide-card" href="guides/best-home-golf-simulators-2026/"><b>Best Home Golf Simulators 2026</b><br><span>Price-first buying guide across budget, mid-range, and premium launch monitors and studio packages.</span></a>
           <a class="guide-card" href="guides/launch-monitor-deals-comparison/"><b>Launch Monitor Deals Comparison</b><br><span>Every tracked launch monitor ranked side by side by verified percentage and dollar discount.</span></a>
+          <a class="guide-card" href="guides/best-garage-golf-simulator-setups-2027/"><b>Best Garage Golf Simulator Setups by Budget (2027)</b><br><span>Under $3K, $5K and $10K garage builds with verified prices and ceiling/width callouts.</span></a>
+          <a class="guide-card" href="guides/best-basement-golf-simulator-low-ceilings/"><b>Best Basement &amp; Low-Ceiling Simulator Setups</b><br><span>8ft–9ft ceiling guide: radar vs. camera launch monitors, compact enclosures and short-throw projectors.</span></a>
+          <a class="guide-card" href="guides/best-golf-gps-watches-wearable-tech-2027/"><b>Best Golf GPS Watches &amp; Wearable Golf Tech (2027)</b><br><span>GPS watches and wearable shot trackers compared with verified prices, battery and subscription notes.</span></a>
+          <a class="guide-card" href="range-golf-tech/#cat-wearable"><b>Wearable Golf Tech Deals: GPS Watches &amp; Shot Trackers</b><br><span>Shop the wearable golf tech lineup on the Range &amp; Golf Tech tab, sorted by verified price.</span></a>
+          <a class="guide-card" href="guides/"><b>All Buying Guides</b><br><span>Every Golf Sim Tracker guide in one place.</span></a>
         </div>
       </div>
     </section>`;
 
   write("index.html", layout({
     title: "Golf Sim Tracker | Home Golf Simulator & Launch Monitor Deals",
-    description: `Verified home golf simulator, launch monitor, and golf tech prices across 6 retailers. Compare 46 products, room fit, 3-year costs, and price history. Checked ${CHECKED}.`,
+    description: `Verified home golf simulator, launch monitor, and golf tech prices across 6 retailers. Compare ${products.length} products, room fit, 3-year costs, and price history. Checked ${CHECKED}.`,
     canonical: "/", prefix, current: "", body,
     jsonld: [
       { "@context": "https://schema.org", "@type": "WebSite", name: "Golf Sim Tracker", url: SITE + "/", description: "Independent deal tracker for home golf simulators, launch monitors, and golf tech." },
@@ -843,6 +865,8 @@ function hubPage({ dir, lane, title, h1, description, intro, cats, prefix = "../
       </div>
     </section>`;
   }).join("\n");
+  const wearableCount = list.filter((p) => p.category === "wearable").length;
+  const wearableCallout = lane === "range" ? `<section class="section section-tight" id="wearable-golf-tech"><div class="wrap"><div class="callout"><p><strong>Wearable Golf Tech (GPS Watches &amp; Shot Trackers):</strong> ${wearableCount} tracked golf GPS watches and wearable shot-tracking sensors. <a href="#cat-wearable">Jump to wearable golf tech &darr;</a> &middot; <a href="${prefix}guides/best-golf-gps-watches-wearable-tech-2027/">Read the 2027 Golf GPS Watch &amp; Wearable Tech buyer's guide &rarr;</a></p></div></div></section>` : `<section class="section section-tight"><div class="wrap"><div class="callout"><p><strong>Planning a winter build?</strong> <a href="${prefix}guides/best-garage-golf-simulator-setups-2027/">Garage simulator setups by budget</a> &middot; <a href="${prefix}guides/best-basement-golf-simulator-low-ceilings/">Basement &amp; low-ceiling setups</a> &middot; <a href="${prefix}guides/">All guides</a></p></div></div></section>`;
   const tiles = cats.filter((c) => list.some((p) => p.category === c)).map((c) => `<a class="tile" href="#cat-${c}"><b>${esc(categories[c])}</b><span>${list.filter((p) => p.category === c).length} products</span></a>`).join("");
   const body = `    <section class="page-hero">
       <div class="wrap">
@@ -858,6 +882,7 @@ function hubPage({ dir, lane, title, h1, description, intro, cats, prefix = "../
       </div>
     </section>
     <section class="section section-tight"><div class="wrap"><div class="tiles">${tiles}</div></div></section>
+    ${wearableCallout}
 ${sections}`;
   write(`${dir}/index.html`, layout({
     title, description, canonical: `/${dir}/`, prefix, current: `${dir}/`, body,
@@ -1247,6 +1272,7 @@ function toolsPages() {
           <h2>Room Size Planning FAQs</h2>
           ${faqBlock(roomFaqs)}
           <p class="note-small" style="margin-top:14px">Next step: estimate your hardware + software budget with our <a href="../total-cost-calculator/">True 3-Year Cost Calculator</a>.</p>
+          <p class="note-small">Related guides: <a href="../../guides/best-basement-golf-simulator-low-ceilings/">Basement &amp; Low-Ceiling Golf Simulator Setups (8ft–9ft)</a> &middot; <a href="../../guides/best-garage-golf-simulator-setups-2027/">Garage Golf Simulator Setups by Budget</a> &middot; <a href="../../guides/">All guides</a></p>
         </section>
       </div>
     </section>`;
@@ -1340,6 +1366,7 @@ function toolsPages() {
           <h2>Total Cost Calculator FAQs</h2>
           ${faqBlock(costFaqs)}
           <p class="note-small" style="margin-top:14px">Need to verify room dimensions first? Open the <a href="../room-size-calculator/">Room Size &amp; Space Fit Calculator</a>.</p>
+          <p class="note-small">Related guides: <a href="../../guides/best-garage-golf-simulator-setups-2027/">Garage Golf Simulator Setups by Budget (Under $3K, $5K &amp; $10K)</a> &middot; <a href="../../guides/best-basement-golf-simulator-low-ceilings/">Basement &amp; Low-Ceiling Setups</a> &middot; <a href="../../guides/">All guides</a></p>
         </section>
       </div>
     </section>`;
@@ -1452,6 +1479,133 @@ function simplePage({ dir, title, h1, description, content, current }) {
     title, description, canonical: `/${dir}/`, prefix, current, body,
     jsonld: [breadcrumbLd([[`${dir}/`, h1]])]
   }), { canonical: `/${dir}/` });
+}
+
+// ---------- GST-5: winter simulator guides, guides hub & wearable golf tech ----------
+const GUIDES = [
+  { slug: "best-home-golf-simulators-2026", title: "Best Home Golf Simulators 2026", blurb: "Price-first buying guide across budget, mid-range, and premium launch monitors and studio packages.", group: "sim" },
+  { slug: "launch-monitor-deals-comparison", title: "Launch Monitor Deals Comparison", blurb: "Every tracked launch monitor ranked side by side by verified percentage and dollar discount.", group: "sim" },
+  { slug: "best-garage-golf-simulator-setups-2027", title: "Best Garage Golf Simulator Setups by Budget (2027)", blurb: "Under $3K, $5K and $10K garage builds using verified catalog prices, with ceiling and width callouts.", group: "sim" },
+  { slug: "best-basement-golf-simulator-low-ceilings", title: "Best Basement & Low-Ceiling Golf Simulator Setups (8ft–9ft)", blurb: "Radar vs. photometric camera launch monitors for tight rooms, clearance math, short-throw projectors and compact enclosures.", group: "sim" },
+  { slug: "best-golf-gps-watches-wearable-tech-2027", title: "Best Golf GPS Watches & Wearable Golf Tech (2027)", blurb: "Tracked GPS watches, wearable shot-tracking sensors and wrist tech compared with verified prices, subscription and battery notes.", group: "range" }
+];
+const guideCards = (prefix, exclude = "") => GUIDES.filter((g) => g.slug !== exclude).map((g) => '<a class="guide-card" href="' + prefix + 'guides/' + g.slug + '/"><b>' + esc(g.title) + '</b><br><span>' + esc(g.blurb) + '</span></a>').join("\n          ");
+
+function priceRow(p, prefix, extra = "") {
+  const b = bestOffer(p);
+  const d = bestDrop(p);
+  return '<tr><td data-label="Product"><a href="' + productHref(p, prefix) + '">' + esc(p.name) + '</a>' + (extra ? '<div class="note-small">' + extra + '</div>' : "") + '</td><td class="num" data-label="Best price">' + (b && b.from ? "From " : "") + money(b ? b.price : null) + '</td><td data-label="Retailer">' + (b ? esc(rname(b.retailer)) : "—") + '</td><td class="num" data-label="Regular / list">' + (b && b.was ? money(b.was) : "—") + '</td><td class="num" data-label="Deal">' + (b ? out(b.retailer, p.slug, b.url, "Check at " + esc(rshort(b.retailer)), "btn btn-cta btn-sm") : "—") + (d && b && pct(b) ? ' <span class="badge badge-drop">' + pct(b) + '% off</span>' : "") + '</td></tr>';
+}
+const priceTableHead = '<thead><tr><th>Product</th><th class="num">Best verified price</th><th>Retailer</th><th class="num">Regular / list</th><th class="num">Check price</th></tr></thead>';
+const P = (slug) => bySlug[slug];
+const bp = (slug) => bestOffer(P(slug));
+const link = (slug, prefix, label) => '<a href="' + productHref(P(slug), prefix) + '">' + esc(label || P(slug).name) + '</a>';
+const sumPrices = (slugs) => slugs.reduce((n, s) => n + (bp(s) ? bp(s).price : 0), 0);
+const moreGuides = (prefix, slug) => '    <section class="section" aria-labelledby="more-guides-h"><div class="wrap">\n      <div class="section-head"><h2 id="more-guides-h">More guides</h2><p><a href="' + prefix + 'guides/">All guides &rarr;</a></p></div>\n      <div class="guide-cards">\n          ' + guideCards(prefix, slug) + '\n      </div>\n    </div></section>';
+const priceNote = () => '<p class="note-small" style="margin-top:14px">Prices verified ' + CHECKED + ' EST. Confirm live pricing on the retailer\'s page before purchasing. As an Amazon Associate I earn from qualifying purchases.</p>';
+const articleLdFor = (headline, slug) => ({ "@context": "https://schema.org", "@type": "Article", headline, dateModified: CHECKED_ISO, datePublished: CHECKED_ISO, author: { "@type": "Organization", name: "Golf Sim Tracker" }, publisher: { "@type": "Organization", name: "Golf Sim Tracker" }, image: SITE + "/og-card.png", mainEntityOfPage: SITE + "/guides/" + slug + "/" });
+
+function guidesHub() {
+  const prefix = "../";
+  const card = (g) => '<a class="guide-card" href="' + g.slug + '/"><b>' + esc(g.title) + '</b><br><span>' + esc(g.blurb) + '</span></a>';
+  const body = '    <section class="page-hero"><div class="wrap">\n      ' + crumbs(prefix, [["", "Guides"]]) + '\n      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Prices Checked ' + CHECKED + ' EST</span>\n      <h1>Golf Simulator &amp; Golf Tech Buying Guides</h1>\n      <p>Winter home simulator planning guides and wearable golf tech price tracking, built from prices verified on retailer sites.</p>\n    </div></section>\n    <section class="section"><div class="wrap">\n      <div class="section-head"><h2>Home simulator guides</h2></div>\n      <div class="guide-cards">\n          ' + GUIDES.filter((g) => g.group === "sim").map(card).join("\n          ") + '\n      </div>\n      <div class="section-head" style="margin-top:28px"><h2>Wearable &amp; range golf tech guides</h2></div>\n      <div class="guide-cards">\n          ' + GUIDES.filter((g) => g.group === "range").map(card).join("\n          ") + '\n          <a class="guide-card" href="' + prefix + 'range-golf-tech/#cat-wearable"><b>Wearable Golf Tech Deals</b><br><span>Every tracked GPS watch and shot tracker with side-by-side retailer prices.</span></a>\n      </div>\n      <div class="section-head" style="margin-top:28px"><h2>Planning calculators</h2></div>\n      <div class="guide-cards">\n          <a class="guide-card" href="' + prefix + 'tools/room-size-calculator/"><b>Room Size &amp; Space Fit Calculator</b><br><span>Check ceiling height, width and depth against camera and radar launch monitors and enclosures.</span></a>\n          <a class="guide-card" href="' + prefix + 'tools/total-cost-calculator/"><b>True 3-Year Cost Calculator</b><br><span>Hardware plus software subscriptions over three years.</span></a>\n      </div>\n    </div></section>';
+  write("guides/index.html", layout({
+    title: "Golf Simulator & Golf Tech Buying Guides | Golf Sim Tracker",
+    description: "Buying guides for garage and basement golf simulators, launch monitor deals, and golf GPS watches and wearable golf tech. Prices checked " + CHECKED + ".",
+    canonical: "/guides/", prefix, current: "guides/", body,
+    jsonld: [breadcrumbLd([["guides/", "Guides"]]), {
+      "@context": "https://schema.org", "@type": "ItemList", name: "Golf Sim Tracker guides",
+      itemListElement: GUIDES.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.title, url: SITE + "/guides/" + g.slug + "/" }))
+    }]
+  }), { canonical: "/guides/" });
+}
+
+function guideGarage() {
+  const prefix = "../../";
+  const slug = "best-garage-golf-simulator-setups-2027";
+  const under3k = ["garmin-r10-sig-diy-studio-package", "rapsodo-mlm2pro-sig-diy-studio-package"];
+  const diyUnder3k = ["garmin-approach-r10", "carls-diy-enclosure-kit", "carls-hotshot-mat-system"];
+  const mid5k = ["garmin-r50-sig-diy-studio-package", "skytrak-st-max-swingbay", "bushnell-launch-pro-sig-diy-studio-package"];
+  const up10k = ["garmin-r50-playbetter-simstudio-essentials", "eye-mini-lite-home-package-carls", "garmin-r50-swingbay"];
+  const all = [...under3k, ...mid5k, ...up10k].map(P);
+  const faqs = [
+    { q: "How much does a garage golf simulator cost?", a: "Using prices checked " + CHECKED + ", tracked studio packages start at " + money(bp("garmin-r10-sig-diy-studio-package").price) + " for the Garmin Approach R10 SIG DIY Golf Simulator Studio Package. A build-it-yourself combination of the Garmin Approach R10 (" + money(bp("garmin-approach-r10").price) + "), Carl's DIY Golf Enclosure Kit (from " + money(bp("carls-diy-enclosure-kit").price) + ") and Carl's HotShot mat system (from " + money(bp("carls-hotshot-mat-system").price) + ") totals about " + money(sumPrices(diyUnder3k)) + " before a projector. Premium R50 packages such as the Garmin Approach R50 SwingBay are " + money(bp("garmin-r50-swingbay").price) + "." },
+    { q: "What ceiling height does a garage golf simulator need?", a: "Most golfers need at least 9 ft of ceiling height for comfortable full driver swings, and 9.5–10 ft for taller players. Garages between 8.5 and 8.9 ft often work for irons and compact swings, while under 8.5 ft is generally too tight for full indoor swings. Garage door tracks, openers and lights hang below the ceiling, so measure to the lowest obstruction." },
+    { q: "How wide should a garage be for a golf simulator?", a: "A single-handed setup with offset hitting can fit in 10–12 ft of width, while comfortable center hitting for both right- and left-handed players usually needs at least 13–14 ft. Our Room Size & Space Fit Calculator checks your width against each tracked enclosure." },
+    { q: "Do I need a projector for a garage simulator?", a: "Only if you want the course image on an impact screen. Tracked BenQ golf simulator projectors start at " + money(bp("benq-tk710sti").price) + " for the BenQ TK710STi. Some launch monitors, such as the Garmin Approach R50 with its built-in touchscreen, can show data without a projector." }
+  ];
+  const rows = (list, extra) => list.map((s) => priceRow(P(s), prefix, extra ? extra(s) : "")).join("\n        ");
+  const body = '    <section class="page-hero"><div class="wrap">\n      ' + crumbs(prefix, [["guides/", "Guides"], ["", "Best Garage Golf Simulator Setups by Budget (2027)"]]) + '\n      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Prices Checked ' + CHECKED + ' EST</span>\n      <h1>Best Garage Golf Simulator Setups by Budget: Under $3K, $5K &amp; $10K (2027)</h1>\n      <p>Winter is peak season for garage simulator builds. Here are garage setups grouped by budget, using prices we verified on retailer sites, plus the ceiling and width checks to make before you buy.</p>\n      <div class="hero-actions">\n        <a class="btn btn-gold" href="' + prefix + 'tools/room-size-calculator/">Check My Garage Size</a>\n        <a class="btn btn-ghost" href="' + prefix + 'tools/total-cost-calculator/">Estimate 3-Year Cost</a>\n      </div>\n    </div></section>\n    <section class="section"><div class="wrap prose">\n      <h2>Measure the garage before you shop</h2>\n      <ul class="notes">\n        <li><strong>Ceiling:</strong> at least 9 ft for comfortable full driver swings (9.5–10 ft for taller players). Measure to the lowest garage door track, opener or light fixture.</li>\n        <li><strong>Width:</strong> 10–12 ft can work for one-handed offset hitting; 13–14 ft is the comfortable target when both right- and left-handed golfers will play from the center.</li>\n        <li><strong>Depth:</strong> side-mounted photometric/camera launch monitors typically need ~12–14 ft of total depth; rear-mounted radar units sit 6–8 ft behind the ball and typically need ~16–20 ft.</li>\n        <li><strong>Enclosures:</strong> our calculator uses minimums of 8.5 ft ceiling and 9 ft width for the SIG8 and Carl\'s DIY enclosure kit, 9 ft ceiling and 11.5 ft width for the SIG10, and 9.5 ft ceiling and 13 ft width for the SIG12.</li>\n      </ul>\n      <p>Run your exact numbers through the <a href="' + prefix + 'tools/room-size-calculator/">Room Size &amp; Space Fit Calculator</a>. If your garage ceiling is under 9 ft, read our <a href="' + prefix + 'guides/best-basement-golf-simulator-low-ceilings/">basement &amp; low-ceiling simulator guide</a>.</p>\n\n      <h2>Under $3,000: starter garage simulator packages</h2>\n      <div class="table-wrap"><table class="stack">' + priceTableHead + '<tbody>\n        ' + rows(under3k) + '\n        ' + priceRow(P("garmin-approach-r10"), prefix, "Launch monitor only") + '\n        ' + priceRow(P("rapsodo-mlm2pro"), prefix, "Launch monitor only") + '\n      </tbody></table></div>\n      <p>The <a href="' + prefix + 'products/garmin-r10-sig-diy-studio-package/">Garmin Approach R10 SIG DIY Studio Package</a> is ' + money(bp("garmin-r10-sig-diy-studio-package").price) + ' (compare-at ' + money(bp("garmin-r10-sig-diy-studio-package").was) + '), and the <a href="' + prefix + 'products/rapsodo-mlm2pro-sig-diy-studio-package/">Rapsodo MLM2PRO SIG DIY Studio Package</a> is ' + money(bp("rapsodo-mlm2pro-sig-diy-studio-package").price) + ' (compare-at ' + money(bp("rapsodo-mlm2pro-sig-diy-studio-package").was) + '). Both are built around rear-mounted portable units, so plan on roughly 16–20 ft of garage depth.</p>\n      <p><strong>Build-your-own under $3K:</strong> ' + link("garmin-approach-r10", prefix) + ' (' + money(bp("garmin-approach-r10").price) + ') + ' + link("carls-diy-enclosure-kit", prefix) + ' (from ' + money(bp("carls-diy-enclosure-kit").price) + ') + ' + link("carls-hotshot-mat-system", prefix) + ' (from ' + money(bp("carls-hotshot-mat-system").price) + ') = about <strong>' + money(sumPrices(diyUnder3k)) + '</strong> before a projector or hitting net. Prefer a side-mounted camera unit? The ' + link("uneekor-eye-mini-core", prefix) + ' is ' + money(bp("uneekor-eye-mini-core").price) + ' at Carl\'s Place and needs less depth (~12–14 ft).</p>\n\n      <h2>Around $5,000: camera-based garage studios</h2>\n      <div class="table-wrap"><table class="stack">' + priceTableHead + '<tbody>\n        ' + rows(mid5k) + '\n        ' + priceRow(P("skytrak-st-max"), prefix, "Launch monitor only") + '\n        ' + priceRow(P("uneekor-eye-mini-lite"), prefix, "Launch monitor only") + '\n      </tbody></table></div>\n      <p>The <a href="' + prefix + 'products/garmin-r50-sig-diy-studio-package/">Garmin Approach R50 SIG DIY Studio Package</a> is ' + money(bp("garmin-r50-sig-diy-studio-package").price) + ' (compare-at ' + money(bp("garmin-r50-sig-diy-studio-package").was) + '); Shop Indoor Golf notes the hitting mat is optional, from $549.99. The <a href="' + prefix + 'products/skytrak-st-max-swingbay/">SkyTrak ST Max SwingBay</a> is from ' + money(bp("skytrak-st-max-swingbay").price) + ', and the <a href="' + prefix + 'products/bushnell-launch-pro-sig-diy-studio-package/">Bushnell Launch Pro SIG DIY Studio Package</a> is ' + money(bp("bushnell-launch-pro-sig-diy-studio-package").price) + '. Side-mounted units such as the ' + link("skytrak-st-max", prefix) + ' (' + money(bp("skytrak-st-max").price) + ') suit shallower garages. See <a href="' + prefix + 'compare/skytrak-st-max-vs-uneekor-eye-mini-lite/">SkyTrak ST MAX vs. Uneekor EYE MINI LITE</a>.</p>\n\n      <h2>$7,000–$10,000: premium garage studios</h2>\n      <div class="table-wrap"><table class="stack">' + priceTableHead + '<tbody>\n        ' + rows(up10k) + '\n        ' + priceRow(P("benq-ak700st"), prefix, "4K short-throw laser projector") + '\n      </tbody></table></div>\n      <p>The <a href="' + prefix + 'products/garmin-r50-playbetter-simstudio-essentials/">Garmin Approach R50 PlayBetter SimStudio Essentials Package</a> (' + money(bp("garmin-r50-playbetter-simstudio-essentials").price) + ') includes an impact screen, enclosure, hitting mat and projector. The <a href="' + prefix + 'products/eye-mini-lite-home-package-carls/">EYE MINI Lite Home Golf Simulator Package</a> is ' + money(bp("eye-mini-lite-home-package-carls").price) + ', and the <a href="' + prefix + 'products/garmin-r50-swingbay/">Garmin Approach R50 SwingBay</a> is ' + money(bp("garmin-r50-swingbay").price) + ' (was ' + money(bp("garmin-r50-swingbay").was) + ').</p>\n\n      <h2>Projectors, screens &amp; mats to finish the bay</h2>\n      <div class="table-wrap"><table class="stack">' + priceTableHead + '<tbody>\n        ' + rows(["benq-tk710sti", "benq-ah700st", "benq-ak700st", "sigpro-premium-impact-screen", "sigpro-3d-5x5-mat", "sigpro-softy-4x7-mat"]) + '\n      </tbody></table></div>\n\n      <h2>Budget the software too</h2>\n      <p>Subscriptions can change the real cost. For example, PlayBetter lists the Rapsodo Premium Membership at $199.99 annually after a free 21-day trial, and Shop Indoor Golf lists SkyTrak memberships from $99.99/yr. Use the <a href="' + prefix + 'tools/total-cost-calculator/">True 3-Year Cost Calculator</a> to add hardware and software together. More options are in our <a href="' + prefix + 'guides/best-home-golf-simulators-2026/">Best Home Golf Simulators 2026</a> guide and the <a href="' + prefix + 'simulators/">Home Simulators hub</a>.</p>\n\n      <h2>Garage golf simulator FAQs</h2>\n      ' + faqBlock(faqs) + '\n      ' + priceNote() + '\n    </div></section>\n' + moreGuides(prefix, slug);
+  write("guides/" + slug + "/index.html", layout({
+    title: "Best Garage Golf Simulator Setups by Budget: Under $3K, $5K & $10K (2027) | Golf Sim Tracker",
+    description: "Best garage golf simulator setups by budget for 2027: under $3K, $5K and $10K builds with verified prices, ceiling and width callouts, and links to our room size and cost calculators. Checked " + CHECKED + ".",
+    canonical: "/guides/" + slug + "/", prefix, current: "guides/", body, ogType: "article",
+    jsonld: [articleLdFor("Best Garage Golf Simulator Setups by Budget: Under $3K, $5K & $10K (2027)", slug), itemListLd("Garage golf simulator setups by budget", all, "/simulators/"), faqLd(faqs), breadcrumbLd([["guides/", "Guides"], ["guides/" + slug + "/", "Best Garage Golf Simulator Setups by Budget (2027)"]])]
+  }), { canonical: "/guides/" + slug + "/" });
+}
+
+function guideBasement() {
+  const prefix = "../../";
+  const slug = "best-basement-golf-simulator-low-ceilings";
+  const camera = ["uneekor-eye-mini-core", "skytrak-st-max", "uneekor-eye-mini-lite", "bushnell-launch-pro", "uneekor-eye-mini", "foresight-gc3", "garmin-approach-r50"];
+  const radar = ["garmin-approach-r10", "rapsodo-mlm2pro", "flightscope-mevo-plus", "flightscope-mevo-gen2", "rapsodo-mlm2xpro"];
+  const enclosures = ["sig8-enclosure", "carls-diy-enclosure-kit", "sigpro-premium-impact-screen", "carls-premium-impact-screen", "sig10-enclosure"];
+  const projectors = ["benq-tk710sti", "benq-ah700st", "benq-ak700st"];
+  const all = [...camera, ...radar, ...enclosures, ...projectors].map(P);
+  const faqs = [
+    { q: "Can I build a golf simulator in a basement with an 8 ft ceiling?", a: "It is tight. Our Room Size & Space Fit Calculator treats ceilings under 8.5 ft as generally too tight for full indoor swings, and 8.5–8.9 ft as workable for irons and compact swings for many golfers. Measure from the floor to the lowest duct, beam, pipe or light, not to the drywall." },
+    { q: "Is a radar or camera launch monitor better for a low-ceiling basement?", a: "Ceiling height affects every full swing the same way, but room depth differs. Side-mounted photometric/camera launch monitors (SkyTrak, Uneekor EYE MINI models, Garmin R50, Bushnell Launch Pro, Foresight GC3) typically need ~12–14 ft of total depth, while rear-mounted radar units (Garmin R10, Rapsodo MLM2PRO, FlightScope Mevo) typically need ~16–20 ft. In a shallow basement, a side-mounted camera unit usually fits better." },
+    { q: "Which enclosure fits a low-ceiling room?", a: "Our calculator lists the SIG8 Golf Simulator Enclosure (compact ~8 ft 4 in wide frame) and Carl's DIY Golf Enclosure Kit (configurable sizes) with minimums of 8.5 ft ceiling and 9 ft width. Impact screens alone, such as the SIGPRO Premium and Carl's Place Premium screens, are listed with an 8 ft ceiling minimum when hung on a custom frame." },
+    { q: "Why use a short-throw projector in a basement?", a: "A short-throw projector can be mounted closer to the impact screen, which helps keep it out of the swing path and reduces shadows in a compact room. All three BenQ projectors we track are listed by retailers as short-throw golf simulator projectors." }
+  ];
+  const rows = (list, extra) => list.map((s) => priceRow(P(s), prefix, extra ? extra(s) : "")).join("\n        ");
+  const camNote = (s) => esc(getSpecs(P(s)).tech) + " &middot; " + esc(getSpecs(P(s)).space);
+  const body = '    <section class="page-hero"><div class="wrap">\n      ' + crumbs(prefix, [["guides/", "Guides"], ["", "Best Basement & Low-Ceiling Golf Simulator Setups (8ft–9ft)"]]) + '\n      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Prices Checked ' + CHECKED + ' EST</span>\n      <h1>Best Basement &amp; Low-Ceiling Golf Simulator Setups (8ft–9ft Guide)</h1>\n      <p>Basements are a popular winter simulator space, but ceiling height and depth decide what fits. This guide compares radar and photometric camera launch monitors for tight rooms, walks through the clearance math, and lists compact enclosures and short-throw projectors from our tracked catalog.</p>\n      <div class="hero-actions">\n        <a class="btn btn-gold" href="' + prefix + 'tools/room-size-calculator/">Check My Basement Size</a>\n        <a class="btn btn-ghost" href="' + prefix + 'tools/total-cost-calculator/">Estimate 3-Year Cost</a>\n      </div>\n    </div></section>\n    <section class="section"><div class="wrap prose">\n      <h2>Ceiling clearance math for 8 ft to 9 ft rooms</h2>\n      <div class="table-wrap"><table class="stack"><thead><tr><th>Measured ceiling (to lowest obstruction)</th><th>What our calculator says</th></tr></thead><tbody>\n        <tr><td data-label="Ceiling">Under 8.5 ft</td><td data-label="Guidance">Generally too tight for full indoor swings.</td></tr>\n        <tr><td data-label="Ceiling">8.5–8.9 ft</td><td data-label="Guidance">Often works for irons and compact swings; tall golfers or drivers may feel tight.</td></tr>\n        <tr><td data-label="Ceiling">9 ft and up</td><td data-label="Guidance">Comfortable full driver swings for most golfers; 9.5–10 ft for taller players.</td></tr>\n      </tbody></table></div>\n      <p>Measure to the lowest point: basement ducts, beams, pipes and light fixtures all reduce usable height. Then enter your ceiling, width and depth in the <a href="' + prefix + 'tools/room-size-calculator/">Room Size &amp; Space Fit Calculator</a> to see which tracked launch monitors and enclosures fit.</p>\n\n      <h2>Radar vs. photometric camera launch monitors in tight rooms</h2>\n      <p>The launch monitor does not change how much ceiling your swing needs, but it changes how much <em>depth</em> the room needs:</p>\n      <ul class="notes">\n        <li><strong>Side-mounted photometric/camera units</strong> sit beside the ball and typically need ~12–14 ft of total depth. That makes them the usual choice for shallow basements.</li>\n        <li><strong>Rear-mounted radar units</strong> sit 6–8 ft behind the ball and typically need ~16–20 ft of total depth, so they suit longer basement rooms.</li>\n      </ul>\n      <h3>Side-mounted camera launch monitors (~12–14 ft depth)</h3>\n      <div class="table-wrap"><table class="stack">' + priceTableHead + '<tbody>\n        ' + rows(camera, camNote) + '\n      </tbody></table></div>\n      <h3>Rear-mounted radar launch monitors (~16–20 ft depth)</h3>\n      <div class="table-wrap"><table class="stack">' + priceTableHead + '<tbody>\n        ' + rows(radar, camNote) + '\n      </tbody></table></div>\n      <p>The lowest-priced side-mounted option we track is the ' + link("uneekor-eye-mini-core", prefix) + ' at ' + money(bp("uneekor-eye-mini-core").price) + ' (Carl\'s Place). Compare popular pairings in <a href="' + prefix + 'compare/skytrak-st-max-vs-uneekor-eye-mini-lite/">SkyTrak ST MAX vs. Uneekor EYE MINI LITE</a> and <a href="' + prefix + 'compare/rapsodo-mlm2pro-vs-garmin-approach-r10/">Rapsodo MLM2PRO vs. Garmin R10</a>.</p>\n\n      <h2>Width: leave room for the follow-through</h2>\n      <p>A single-handed setup with offset hitting can fit in 10–12 ft of width, while comfortable center hitting for both right- and left-handed players usually needs at least 13–14 ft. In a narrow basement, plan the hitting position for the golfer who plays most.</p>\n\n      <h2>Compact enclosures &amp; impact screens for low ceilings</h2>\n      <div class="table-wrap"><table class="stack">' + priceTableHead + '<tbody>\n        ' + rows(enclosures) + '\n      </tbody></table></div>\n      <p>Calculator minimums: ' + link("sig8-enclosure", prefix) + ' (compact ~8 ft 4 in wide frame) and ' + link("carls-diy-enclosure-kit", prefix) + ' (configurable sizes, 8x8 to 9x15+) need 8.5 ft ceiling and 9 ft width; the impact screens alone are listed with an 8 ft ceiling and 8.5 ft width minimum on a custom frame; the ' + link("sig10-enclosure", prefix) + ' needs 9 ft ceiling and 11.5 ft width.</p>\n\n      <h2>Short-throw projectors for basement bays</h2>\n      <div class="table-wrap"><table class="stack">' + priceTableHead + '<tbody>\n        ' + rows(projectors) + '\n      </tbody></table></div>\n      <p>Shop Indoor Golf lists the ' + link("benq-ah700st", prefix) + ' as 1080p, 4,000 lumens, and PlayBetter lists the ' + link("benq-ak700st", prefix) + ' as a 4,000-lumen 4K short-throw laser golf simulator projector. Check the throw ratio and mounting position against your screen size before ordering.</p>\n\n      <h2>Basement build budgets</h2>\n      <p>For complete builds grouped by budget, see <a href="' + prefix + 'guides/best-garage-golf-simulator-setups-2027/">Best Garage Golf Simulator Setups by Budget</a> (the same packages work in a basement) and estimate subscriptions with the <a href="' + prefix + 'tools/total-cost-calculator/">True 3-Year Cost Calculator</a>. Browse every unit on the <a href="' + prefix + 'simulators/">Home Simulators &amp; Launch Monitors</a> hub.</p>\n\n      <h2>Basement &amp; low-ceiling simulator FAQs</h2>\n      ' + faqBlock(faqs) + '\n      ' + priceNote() + '\n    </div></section>\n' + moreGuides(prefix, slug);
+  write("guides/" + slug + "/index.html", layout({
+    title: "Best Basement & Low-Ceiling Golf Simulator Setups (8ft–9ft Guide) | Golf Sim Tracker",
+    description: "Basement and low-ceiling golf simulator guide for 8–9 ft ceilings: radar vs. photometric camera launch monitors, clearance math, compact enclosures and short-throw projectors with verified prices. Checked " + CHECKED + ".",
+    canonical: "/guides/" + slug + "/", prefix, current: "guides/", body, ogType: "article",
+    jsonld: [articleLdFor("Best Basement & Low-Ceiling Golf Simulator Setups (8ft–9ft Guide)", slug), itemListLd("Basement and low-ceiling golf simulator gear", all, "/simulators/"), faqLd(faqs), breadcrumbLd([["guides/", "Guides"], ["guides/" + slug + "/", "Best Basement & Low-Ceiling Golf Simulator Setups (8ft–9ft)"]])]
+  }), { canonical: "/guides/" + slug + "/" });
+}
+
+const WEARABLE_NOTES = {
+  "garmin-approach-s12": { type: "GPS watch", battery: "Up to 30 hrs GPS mode (Amazon)", sub: "No subscription listed; CT10 shot tracking sensors sold separately" },
+  "bushnell-ion-elite": { type: "GPS watch (slope)", battery: "See retailer listing", sub: "Bushnell manual: no membership fees" },
+  "skycaddie-lx5": { type: "GPS watch (AMOLED)", battery: "Up to two rounds (Amazon)", sub: "3-year prepaid worldwide map membership included" },
+  "shot-scope-v5": { type: "GPS watch + shot tracking tags", battery: "2+ rounds GPS mode (PlayBetter)", sub: "No subscription fees (PlayBetter)" },
+  "garmin-approach-s44": { type: "GPS smartwatch (AMOLED)", battery: "Up to 15 hrs GPS / 10 days smartwatch (PlayBetter)", sub: "PlaysLike needs Garmin Golf membership ($9.99/mo or $99.99/yr)" },
+  "voice-caddie-a2": { type: "GPS watch (touchscreen)", battery: "10 hrs golf mode / 9–10 days watch mode", sub: "See retailer listing" },
+  "garmin-approach-s50": { type: "GPS smartwatch (AMOLED)", battery: "Up to 15 hrs GPS / 10 days smartwatch (PlayBetter)", sub: "Touch Targeting needs Garmin Golf membership" },
+  "garmin-approach-s70": { type: "GPS smartwatch (AMOLED)", battery: "Up to 20 hrs GPS / 16 days smartwatch (Amazon)", sub: "Green contour data needs Garmin Golf membership" },
+  "garmin-approach-s72": { type: "GPS smartwatch (titanium)", battery: "47mm: up to 20 hrs golf / 16 days smartwatch (Amazon)", sub: "Aerial imagery & green reading need Garmin Golf membership" },
+  "arccos-gen-4-smart-sensors": { type: "Club sensors (shot tracker)", battery: "Up to 2 years, non-replaceable (PlayBetter)", sub: "1st year app membership included (new members); required after" }
+};
+
+function guideWearable() {
+  const prefix = "../../";
+  const slug = "best-golf-gps-watches-wearable-tech-2027";
+  const list = products.filter((p) => p.category === "wearable").sort((a, b) => (bp(a.slug)?.price ?? 1e9) - (bp(b.slug)?.price ?? 1e9));
+  const rows = list.map((p) => {
+    const n = WEARABLE_NOTES[p.slug] || {};
+    const b = bestOffer(p);
+    const d = bestDrop(p);
+    return '<tr><td data-label="Product"><a href="' + productHref(p, prefix) + '">' + esc(p.name) + '</a></td><td data-label="Type">' + esc(n.type || "Wearable golf tech") + '</td><td class="num" data-label="Best price">' + money(b ? b.price : null) + (d && b && pct(b) ? ' <span class="badge badge-drop">' + pct(b) + '% off</span>' : "") + '</td><td data-label="Retailer">' + (b ? esc(rname(b.retailer)) : "—") + '</td><td data-label="Battery">' + esc(n.battery || "—") + '</td><td data-label="Subscription">' + esc(n.sub || "—") + '</td><td class="num" data-label="Deal">' + (b ? out(b.retailer, p.slug, b.url, "Check at " + esc(rshort(b.retailer)), "btn btn-cta btn-sm") : "—") + '</td></tr>';
+  }).join("\n        ");
+  const cheapest = list[0];
+  const faqs = [
+    { q: "What is the best budget golf GPS watch?", a: "Among the wearable golf tech we track on " + CHECKED + ", the lowest verified prices were the " + cheapest.name + " at " + money(bp(cheapest.slug).price) + " and the Bushnell iON Elite at " + money(bp("bushnell-ion-elite").price) + ". The SkyCaddie LX5 was " + money(bp("skycaddie-lx5").price) + " on Amazon and includes a 3-year prepaid map membership." },
+    { q: "Do golf GPS watches need a subscription?", a: "It depends on the model. PlayBetter says the Shot Scope V5 has no subscription fees, ever, and Bushnell's manual says the iON Elite needs no membership fees. Some Garmin features are tied to a Garmin Golf membership: PlayBetter lists it at $9.99/mo or $99.99/year and says PlaysLike Distance on the Approach S44 requires it." },
+    { q: "How do wearable shot trackers like Arccos and Shot Scope work?", a: "Arccos Gen 4 Smart Sensors screw into each club (15 sensors plus a putter sensor) and track shots automatically through the Arccos app on a phone or Apple Watch. The Shot Scope V5 watch comes with 16 shot tracking tags and records shots on the watch. Both give club-distance and performance data after the round." },
+    { q: "Are golf GPS watches good winter gifts?", a: "Golf GPS watches and shot trackers are popular holiday and off-season gifts because they work on any course once the season starts. Prices change often, so check the dated prices on each product page and confirm live pricing with the retailer." }
+  ];
+  const body = '    <section class="page-hero"><div class="wrap">\n      ' + crumbs(prefix, [["guides/", "Guides"], ["", "Best Golf GPS Watches & Wearable Golf Tech (2027)"]]) + '\n      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Prices Checked ' + CHECKED + ' EST</span>\n      <h1>Best Golf GPS Watches &amp; Wearable Golf Tech (2027 Buyer\'s Guide &amp; Price Tracker)</h1>\n      <p>Compare ' + list.length + ' tracked golf GPS watches, wearable shot-tracking sensors and wrist golf tech with verified retailer prices, battery life and subscription notes. Every price below was checked on the retailer\'s own page or listing on ' + CHECKED + '.</p>\n      <div class="hero-actions">\n        <a class="btn btn-gold" href="' + prefix + 'range-golf-tech/#cat-wearable">Browse Wearable Golf Tech Deals</a>\n        <a class="btn btn-ghost" href="' + prefix + 'range-golf-tech/">Range &amp; Golf Tech Hub</a>\n      </div>\n    </div></section>\n    <section class="section"><div class="wrap prose">\n      <h2>Golf GPS watches &amp; wearable shot trackers compared</h2>\n      <div class="table-wrap"><table class="stack"><thead><tr><th>Product</th><th>Type</th><th class="num">Best verified price</th><th>Retailer</th><th>Battery</th><th>Subscription</th><th class="num">Check price</th></tr></thead><tbody>\n        ' + rows + '\n      </tbody></table></div>\n      <p class="note-small">Sorted by lowest verified in-stock price. Some listings vary by size or color; see each product page for variant notes.</p>\n\n      <h2>Budget golf GPS watches: under $250</h2>\n      <p>The ' + link("garmin-approach-s12", prefix) + ' is ' + money(bp("garmin-approach-s12").price) + ' on Amazon (list ' + money(bp("garmin-approach-s12").was) + '), with 42,000+ preloaded courses and up to 30 hours of GPS battery. The ' + link("bushnell-ion-elite", prefix) + ' is ' + money(bp("bushnell-ion-elite").price) + ' (compare-at ' + money(bp("bushnell-ion-elite").was) + ') and adds Bushnell slope-compensated distances. The ' + link("skycaddie-lx5", prefix) + ' is ' + money(bp("skycaddie-lx5").price) + ' on Amazon with a 3-year prepaid worldwide map membership. The ' + link("shot-scope-v5", prefix) + ' is ' + money(bp("shot-scope-v5").price) + ' (was ' + money(bp("shot-scope-v5").was) + ') at PlayBetter and includes 16 shot tracking tags with no subscription fees. The ' + link("garmin-approach-s44", prefix) + ' and ' + link("voice-caddie-a2", prefix) + ' are both ' + money(bp("garmin-approach-s44").price) + '.</p>\n\n      <h2>Premium golf GPS smartwatches</h2>\n      <p>The ' + link("garmin-approach-s50", prefix) + ' is ' + money(bp("garmin-approach-s50").price) + ' (was ' + money(bp("garmin-approach-s50").was) + ') with PlaysLike distances. The ' + link("garmin-approach-s70", prefix) + ' starts at ' + money(bp("garmin-approach-s70").price) + ' for the 42mm models at PlayBetter and Shop Indoor Golf. The ' + link("garmin-approach-s72", prefix) + ', which PlayBetter calls Garmin\'s most advanced golf watch, is ' + money(bp("garmin-approach-s72").price) + ' and adds swing and putting metrics.</p>\n\n      <h2>Wearable shot-tracking sensors</h2>\n      <p>' + link("arccos-gen-4-smart-sensors", prefix) + ' are ' + money(bp("arccos-gen-4-smart-sensors").price) + ' (compare-at ' + money(bp("arccos-gen-4-smart-sensors").was) + ') at PlayBetter and on Amazon, with the first year of the Arccos app included for new members; a membership is required after the first year. PlayBetter lists sensor battery life at up to 2 years. The Shot Scope V5 pairs a GPS watch with clip-on tags, so it covers both yardages and automatic shot tracking in one purchase.</p>\n\n      <h2>Pair with a rangefinder or practice indoors this winter</h2>\n      <p>Many golfers pair a watch with a laser. See our <a href="' + prefix + 'compare/bushnell-pro-x3-plus-link-vs-garmin-approach-z30/">Bushnell Pro X3+ LINK vs. Garmin Approach Z30</a> comparison and the <a href="' + prefix + 'range-golf-tech/">Range &amp; Golf Tech hub</a>. If you are practicing indoors until spring, our <a href="' + prefix + 'guides/best-garage-golf-simulator-setups-2027/">garage simulator setups by budget</a> and <a href="' + prefix + 'guides/best-basement-golf-simulator-low-ceilings/">basement &amp; low-ceiling guide</a> cover winter simulator builds.</p>\n\n      <h2>Golf GPS watch &amp; wearable tech FAQs</h2>\n      ' + faqBlock(faqs) + '\n      ' + priceNote() + '\n    </div></section>\n' + moreGuides(prefix, slug);
+  write("guides/" + slug + "/index.html", layout({
+    title: "Best Golf GPS Watches & Wearable Golf Tech (2027 Buyer's Guide & Price Tracker) | Golf Sim Tracker",
+    description: "Best golf GPS watches and wearable golf tech for 2027: Garmin Approach, Bushnell, Shot Scope, Arccos, SkyCaddie and Voice Caddie compared with verified prices, battery and subscription notes. Checked " + CHECKED + ".",
+    canonical: "/guides/" + slug + "/", prefix, current: "guides/", body, ogType: "article",
+    jsonld: [articleLdFor("Best Golf GPS Watches & Wearable Golf Tech (2027 Buyer's Guide & Price Tracker)", slug), itemListLd("Golf GPS watches and wearable golf tech", list, "/range-golf-tech/"), faqLd(faqs), breadcrumbLd([["guides/", "Guides"], ["guides/" + slug + "/", "Best Golf GPS Watches & Wearable Golf Tech (2027)"]])]
+  }), { canonical: "/guides/" + slug + "/" });
 }
 
 function staticPages() {
@@ -1569,6 +1723,11 @@ ${uniqueUrls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${CHECKED_ISO}</l
 ## Guides
 - [Best Home Golf Simulators 2026](${SITE}/guides/best-home-golf-simulators-2026/)
 - [Launch Monitor Deals Comparison](${SITE}/guides/launch-monitor-deals-comparison/)
+- [All Buying Guides](${SITE}/guides/)
+- [Best Garage Golf Simulator Setups by Budget (2027)](${SITE}/guides/best-garage-golf-simulator-setups-2027/)
+- [Best Basement & Low-Ceiling Golf Simulator Setups (8ft–9ft)](${SITE}/guides/best-basement-golf-simulator-low-ceilings/)
+- [Best Golf GPS Watches & Wearable Golf Tech (2027)](${SITE}/guides/best-golf-gps-watches-wearable-tech-2027/)
+- [Wearable Golf Tech deals](${SITE}/range-golf-tech/#cat-wearable)
 
 ## All ${products.length} Product Price Comparisons
 ${products.map((p) => { const b = bestOffer(p); return `- [${p.name}](${SITE}/products/${p.slug}/): best verified price ${b ? (b.from ? "from " : "") + money(b.price) + " at " + rname(b.retailer) : "n/a"}`; }).join("\n")}
@@ -1592,11 +1751,11 @@ hubPage({
 });
 hubPage({
   dir: "range-golf-tech", lane: "range",
-  title: "Golf Rangefinder, GPS Watch & Portable Launch Monitor Deals | Golf Sim Tracker",
+  title: "Golf GPS Watch, Wearable Golf Tech, Rangefinder & Portable Launch Monitor Deals | Golf Sim Tracker",
   h1: "Range & Golf Tech",
   description: `Deals on laser rangefinders, golf GPS watches, portable launch monitors and practice gear. Checked ${CHECKED}.`,
-  intro: "Spring and summer golf tech: portable launch monitors, laser rangefinders, GPS watches and handhelds, and practice bundles.",
-  cats: ["portable-lm", "launch-monitor", "rangefinder", "gps", "practice"]
+  intro: "Golf tech for every season: wearable golf tech (GPS watches and shot trackers), portable launch monitors, laser rangefinders, GPS handhelds, and practice bundles.",
+  cats: ["wearable", "portable-lm", "launch-monitor", "rangefinder", "gps", "practice"]
 });
 products.forEach(productPage);
 compareHub();
@@ -1604,8 +1763,12 @@ COMPARISONS.forEach(comparePage);
 toolsPages();
 guideBest();
 guideDeals();
+guidesHub();
+guideGarage();
+guideBasement();
+guideWearable();
 staticPages();
 seoFiles();
 
 const offerCount = products.reduce((n, p) => n + p.offers.length, 0);
-console.log(`Generated ${written.length} files (${indexableUrls.length} indexable HTML pages): ${products.length} product pages, ${COMPARISONS.length} comparison pages, 2 calculators, ${redirects.size} /go/ redirects, ${offerCount} retailer offers.`);
+console.log(`Generated ${written.length} files (${indexableUrls.length} indexable HTML pages): ${products.length} product pages, ${COMPARISONS.length} comparison pages, 2 calculators, ${GUIDES.length} guides + guides hub, ${redirects.size} /go/ redirects, ${offerCount} retailer offers.`);

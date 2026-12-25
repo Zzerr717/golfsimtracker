@@ -2,7 +2,7 @@
 > Verified home golf simulator, launch monitor, and golf tech deal tracker across 6 retailers. Prices checked Dec 24, 2026 EST.
 
 ## Main Hubs & Tools
-- [Deal Tracker](https://golfsimtracker.com/): All 46 tracked products with filters and Top 3 Verified Drops
+- [Deal Tracker](https://golfsimtracker.com/): All 54 tracked products with filters and Top 3 Verified Drops
 - [Home Simulators & Launch Monitors](https://golfsimtracker.com/simulators/): Launch monitors, studio packages, enclosures, mats, and projectors
 - [Range & Golf Tech](https://golfsimtracker.com/range-golf-tech/): Portable launch monitors, rangefinders, GPS watches, and practice bundles
 - [Head-to-Head Comparisons](https://golfsimtracker.com/compare/): 5 flagship launch monitor & rangefinder matchups
@@ -12,8 +12,13 @@
 ## Guides
 - [Best Home Golf Simulators 2026](https://golfsimtracker.com/guides/best-home-golf-simulators-2026/)
 - [Launch Monitor Deals Comparison](https://golfsimtracker.com/guides/launch-monitor-deals-comparison/)
+- [All Buying Guides](https://golfsimtracker.com/guides/)
+- [Best Garage Golf Simulator Setups by Budget (2027)](https://golfsimtracker.com/guides/best-garage-golf-simulator-setups-2027/)
+- [Best Basement & Low-Ceiling Golf Simulator Setups (8ft–9ft)](https://golfsimtracker.com/guides/best-basement-golf-simulator-low-ceilings/)
+- [Best Golf GPS Watches & Wearable Golf Tech (2027)](https://golfsimtracker.com/guides/best-golf-gps-watches-wearable-tech-2027/)
+- [Wearable Golf Tech deals](https://golfsimtracker.com/range-golf-tech/#cat-wearable)
 
-## All 46 Product Price Comparisons
+## All 54 Product Price Comparisons
 - [SkyTrak ST MAX](https://golfsimtracker.com/products/skytrak-st-max/): best verified price $1,695 at Rain or Shine Golf
 - [SkyTrak Plus (ST+)](https://golfsimtracker.com/products/skytrak-plus/): best verified price $1,995 at Rain or Shine Golf
 - [Uneekor EYE MINI](https://golfsimtracker.com/products/uneekor-eye-mini/): best verified price $2,499 at Rain or Shine Golf
@@ -54,10 +59,18 @@
 - [Bushnell Tour V6 Shift](https://golfsimtracker.com/products/bushnell-tour-v6-shift/): best verified price $399.99 at Amazon
 - [Garmin Approach Z30](https://golfsimtracker.com/products/garmin-approach-z30/): best verified price $399.99 at PlayBetter
 - [Garmin Approach Z82](https://golfsimtracker.com/products/garmin-approach-z82/): best verified price $499.99 at PlayBetter
-- [Garmin Approach S70](https://golfsimtracker.com/products/garmin-approach-s70/): best verified price $579.95 at Amazon
+- [Garmin Approach S70](https://golfsimtracker.com/products/garmin-approach-s70/): best verified price $549.99 at PlayBetter
 - [Bushnell iON Elite Golf GPS Watch](https://golfsimtracker.com/products/bushnell-ion-elite/): best verified price $149.99 at PlayBetter
 - [Bushnell Phantom 3 Handheld Golf GPS](https://golfsimtracker.com/products/bushnell-phantom-3/): best verified price $139.99 at PlayBetter
 - [Garmin Approach G82](https://golfsimtracker.com/products/garmin-approach-g82/): best verified price $499.99 at Shop Indoor Golf
+- [Garmin Approach S12](https://golfsimtracker.com/products/garmin-approach-s12/): best verified price $149.98 at Amazon
+- [Garmin Approach S44](https://golfsimtracker.com/products/garmin-approach-s44/): best verified price $249.99 at PlayBetter
+- [Garmin Approach S50](https://golfsimtracker.com/products/garmin-approach-s50/): best verified price $349.99 at PlayBetter
+- [Garmin Approach S72](https://golfsimtracker.com/products/garmin-approach-s72/): best verified price $799.99 at PlayBetter
+- [Shot Scope V5 Golf GPS Watch](https://golfsimtracker.com/products/shot-scope-v5/): best verified price $209.99 at PlayBetter
+- [Arccos Gen 4 Smart Sensors](https://golfsimtracker.com/products/arccos-gen-4-smart-sensors/): best verified price $174.99 at PlayBetter
+- [SkyCaddie LX5 Golf GPS Watch](https://golfsimtracker.com/products/skycaddie-lx5/): best verified price $199.95 at Amazon
+- [Voice Caddie A2 Hybrid Golf GPS Watch](https://golfsimtracker.com/products/voice-caddie-a2/): best verified price $249.99 at Shop Indoor Golf
 - [Rapsodo MLM2PRO Golf Net Practice Bundle](https://golfsimtracker.com/products/rapsodo-mlm2pro-net-bundle/): best verified price $599.99 at Shop Indoor Golf
 - [Rapsodo MLM2PRO Practice Bundle](https://golfsimtracker.com/products/rapsodo-mlm2pro-practice-bundle/): best verified price from $1,599 at Rain or Shine Golf
 

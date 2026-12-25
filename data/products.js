@@ -30,7 +30,8 @@
     "projector": "Projectors",
     "portable-lm": "Portable Launch Monitors",
     "rangefinder": "Laser Rangefinders",
-    "gps": "Golf GPS & Watches",
+    "wearable": "Wearable Golf Tech (GPS Watches & Shot Trackers)",
+    "gps": "Golf GPS Handhelds",
     "practice": "Practice Gear"
   };
 
@@ -397,23 +398,26 @@
       offers: [o("pb", 499.99, 609.99, "https://www.playbetter.com/products/garmin-approach-z82-golf-gps-laser-rangefinder", { source: "listing" })]
     },
     {
-      slug: "garmin-approach-s70", name: "Garmin Approach S70", brand: "Garmin", lanes: ["range"], category: "gps", detail: true, flagship: true,
-      summary: "Garmin's AMOLED golf GPS smartwatch, $599.99 (was $699.99) at PlayBetter and Shop Indoor Golf.",
+      slug: "garmin-approach-s70", name: "Garmin Approach S70", brand: "Garmin", lanes: ["range"], category: "wearable", detail: true, flagship: true,
+      summary: "Garmin's AMOLED golf GPS smartwatch. The 42mm models are $549.99 (was $649.99) at PlayBetter and Shop Indoor Golf; the 47mm is $599.99 (was $699.99).",
       notes: [
         "Shop Indoor Golf lists: AMOLED touchscreen, PlaysLike distances, automatic shot detection, 43,000+ CourseView maps.",
         "Green Contour Data requires a Garmin Golf membership, listed from $9.99 per month (Shop Indoor Golf)."
       ],
       offers: [
-        o("pb", 599.99, 699.99, "https://www.playbetter.com/products/garmin-approach-s70-gps-golf-smartwatch"),
-        o("sig", 599.99, 699.99, "https://shopindoorgolf.com/products/garmin-approach-s70-golf-watch"),
-        o("amazon", 579.95, null, "https://www.amazon.com/dp/B0DK3W3ZWX", { note: "Amazon listing is a 42mm White \"Fitness Bundle\"." })
+        o("pb", 549.99, 649.99, "https://www.playbetter.com/products/garmin-approach-s70-gps-golf-smartwatch", { note: "42mm White, in stock. The 47mm Black is $599.99 (was $699.99)." }),
+        o("sig", 549.99, 649.99, "https://shopindoorgolf.com/products/garmin-approach-s70-golf-watch", { note: "42mm Grey or White, in stock. The 47mm Black is $599.99 (was $699.99)." }),
+        o("amazon", 586.52, 699.99, "https://www.amazon.com/dp/B0BYFBRMWP", { note: "47mm Black, in stock, sold by Amazon.com." })
       ]
     },
     {
-      slug: "bushnell-ion-elite", name: "Bushnell iON Elite Golf GPS Watch", brand: "Bushnell", lanes: ["range"], category: "gps", detail: false,
-      summary: "Bushnell GPS watch, $149.99 (compare-at $229.99) at PlayBetter.",
+      slug: "bushnell-ion-elite", name: "Bushnell iON Elite Golf GPS Watch", brand: "Bushnell", lanes: ["range"], category: "wearable", detail: false,
+      summary: "Bushnell color-touchscreen GPS watch with slope-compensated distances, $149.99 (compare-at $219.99) at PlayBetter and Shop Indoor Golf.",
       notes: [],
-      offers: [o("pb", 149.99, 229.99, "https://www.playbetter.com/products/bushnell-ion-elite-golf-gps-watch", { source: "listing" })]
+      offers: [
+        o("pb", 149.99, 219.99, "https://www.playbetter.com/products/bushnell-ion-elite-golf-gps-watch", { note: "White in stock; Black listed as unavailable when checked." }),
+        o("sig", 149.99, 219.99, "https://shopindoorgolf.com/products/bushnell-ion-elite-gps-golf-watch", { source: "listing" })
+      ]
     },
     {
       slug: "bushnell-phantom-3", name: "Bushnell Phantom 3 Handheld Golf GPS", brand: "Bushnell", lanes: ["range"], category: "gps", detail: false,
@@ -426,6 +430,109 @@
       summary: "Garmin handheld golf GPS and launch monitor, $499.99 (compare-at $599.99) at Shop Indoor Golf.",
       notes: [],
       offers: [o("sig", 499.99, 599.99, "https://shopindoorgolf.com/products/garmin-approach-g82-golf-gps-launch-monitor", { source: "listing" })]
+    },
+    {
+      slug: "garmin-approach-s12", name: "Garmin Approach S12", brand: "Garmin", lanes: ["range"], category: "wearable", detail: false,
+      summary: "Garmin's value-tier golf GPS watch with 42,000+ preloaded courses. $149.98 on Amazon (list $199.99) and $149.99 (was $199.99) at Rain or Shine Golf.",
+      notes: [
+        "Amazon listing: up to 30 hours of battery life in GPS mode; front, back and middle of green distances plus hazards and doglegs; scorekeeping on the watch.",
+        "Amazon listing: automatic shot tracking needs compatible Approach CT10 club tracking sensors (sold separately).",
+        "Rain or Shine describes the S12 as the value-tier golf GPS watch in the Garmin lineup."
+      ],
+      offers: [
+        o("amazon", 149.98, 199.99, "https://www.amazon.com/dp/B08X1L2CDK", { note: "Black, 010-02472-00, in stock, sold by Amazon.com." }),
+        o("ros", 149.99, 199.99, "https://rainorshinegolf.com/products/garmin-approach-s12-golf-watch-black")
+      ]
+    },
+    {
+      slug: "garmin-approach-s44", name: "Garmin Approach S44", brand: "Garmin", lanes: ["range"], category: "wearable", detail: false,
+      summary: "Garmin AMOLED golf GPS smartwatch, $249.99 (was $299.99) at PlayBetter and on Amazon.",
+      notes: [
+        "PlayBetter: up to 10 days in smartwatch mode and up to 15 hours in GPS mode; 1.2-inch AMOLED touchscreen; 5 ATM water rating.",
+        "PlayBetter FAQ: PlaysLike Distance is not included with the S44 and needs a Garmin Golf membership ($9.99/mo or $99.99/year), which also adds Enhanced CourseView maps, green contours and Touch Targeting.",
+        "Amazon listing: pairs with optional Approach CT1 or CT10 club trackers (sold separately) for shot tracking."
+      ],
+      offers: [
+        o("pb", 249.99, 299.99, "https://www.playbetter.com/products/garmin-approach-s44-golf-gps-watch"),
+        o("amazon", 249.99, 299.99, "https://www.amazon.com/dp/B0DRZ1WN36", { note: "43mm Black, in stock, sold by Amazon.com." })
+      ]
+    },
+    {
+      slug: "garmin-approach-s50", name: "Garmin Approach S50", brand: "Garmin", lanes: ["range"], category: "wearable", detail: false,
+      summary: "Garmin AMOLED golf GPS smartwatch with PlaysLike distances, $349.99 (was $399.99) at PlayBetter and on Amazon.",
+      notes: [
+        "Amazon listing: 1.2-inch color AMOLED, 43,000+ preloaded courses, PlaysLike Distance adjusted for elevation, hazard view.",
+        "PlayBetter: up to 10 days in smartwatch mode and 15 hours in GPS mode; wrist heart rate, Garmin Pay and music storage.",
+        "Amazon listing: pairs with optional Approach CT1 or CT10 club trackers (sold separately) for shot tracking."
+      ],
+      offers: [
+        o("pb", 349.99, 399.99, "https://www.playbetter.com/products/garmin-approach-s50-golf-gps-watch"),
+        o("amazon", 349.99, 399.99, "https://www.amazon.com/dp/B0DRZ1QFY5", { note: "43mm Black, in stock, sold by Amazon.com." })
+      ]
+    },
+    {
+      slug: "garmin-approach-s72", name: "Garmin Approach S72", brand: "Garmin", lanes: ["range"], category: "wearable", detail: false,
+      summary: "Garmin's titanium golf smartwatch with swing and putting metrics, $799.99 at PlayBetter and on Amazon.",
+      notes: [
+        "PlayBetter calls the S72 \"Garmin's most advanced golf watch ever\" and lists GPS for 43,000+ courses, swing and putting metrics, golf biometric tracking and Virtual Caddie.",
+        "Amazon listing: 47mm battery up to 16 days in smartwatch mode and 20 hours in golf activity mode; aerial imagery and green reading require a Garmin Golf membership.",
+        "PlayBetter: 43mm battery up to 10 days smartwatch mode and 15 hours golf mode."
+      ],
+      offers: [
+        o("pb", 799.99, null, "https://www.playbetter.com/products/garmin-approach-s72-golf-gps-smartwatch", { note: "43mm Soft Gold/Blush Pink and 47mm Silver/Citron in stock; two other colors listed as unavailable." }),
+        o("amazon", 799.99, null, "https://www.amazon.com/dp/B0HM3TTD8R", { note: "47mm Fog Gray/Citron, in stock, sold by Amazon.com." })
+      ]
+    },
+    {
+      slug: "shot-scope-v5", name: "Shot Scope V5 Golf GPS Watch", brand: "Shot Scope", lanes: ["range"], category: "wearable", detail: false,
+      summary: "Shot Scope GPS watch with automatic shot tracking and 16 included tracking tags, $209.99 (was $249.99) at PlayBetter.",
+      notes: [
+        "PlayBetter: no subscription fees, ever; 36,000+ preloaded courses; simple 4-button navigation with hazards, layups and hole maps.",
+        "PlayBetter box contents: Shot Scope V5 watch, 16 x 2nd Generation Shot Tracking Tags, USB charger.",
+        "PlayBetter specs: battery life 2+ rounds of golf in GPS mode; 1.2-inch daylight-readable MIP display; 50 g.",
+        "Gray in stock when checked; Black listed as unavailable."
+      ],
+      offers: [
+        o("pb", 209.99, 249.99, "https://www.playbetter.com/products/shot-scope-v5-golf-gps-watch", { note: "Gray, in stock." })
+      ]
+    },
+    {
+      slug: "arccos-gen-4-smart-sensors", name: "Arccos Gen 4 Smart Sensors", brand: "Arccos", lanes: ["range"], category: "wearable", detail: false,
+      summary: "Arccos automatic shot-tracking sensors (15 sensors + 1 putter sensor) with a free first year of the Arccos app, $174.99 (compare-at $249.99) at PlayBetter and on Amazon.",
+      notes: [
+        "PlayBetter: includes 15 smart sensors, a smart putter sensor, and a free 1-year app membership (new members only).",
+        "PlayBetter specs: battery up to 2 years (non-replaceable); works with iOS and Android; renewal program gives 5 free replacement sensors per year.",
+        "Amazon listing: free first year's membership for new users only; membership required after the first year.",
+        "PlayBetter: Smoke in stock at $174.99; Green listed at $149.99 but unavailable when checked."
+      ],
+      offers: [
+        o("pb", 174.99, 249.99, "https://www.playbetter.com/products/arccos-gen-4-smart-sensors", { note: "Smoke, in stock." }),
+        o("amazon", 174.99, 249.99, "https://www.amazon.com/dp/B0DSVQ6BNR", { note: "In stock, sold by Amazon.com. Amazon shows $249.99 as the typical price." })
+      ]
+    },
+    {
+      slug: "skycaddie-lx5", name: "SkyCaddie LX5 Golf GPS Watch", brand: "SkyCaddie", lanes: ["range"], category: "wearable", detail: false,
+      summary: "SkyCaddie AMOLED touchscreen golf GPS watch with a 3-year prepaid course map membership, $199.95 on Amazon.",
+      notes: [
+        "Amazon listing: includes a 3 Year Prepaid Worldwide Membership to over 35,000 ground verified course maps.",
+        "Amazon listing: 1.39-inch color touchscreen, IntelliGreen greens, zoom and pan, battery up to two rounds.",
+        "PlayBetter lists the LX5 at $199.95 but unavailable when checked; the ceramic-bezel LX5C was $249.95 (was $299.95) and in stock."
+      ],
+      offers: [
+        o("amazon", 199.95, null, "https://www.amazon.com/dp/B084HKH1DC", { note: "Black, Small. Amazon showed \"Only 7 left in stock\" when checked." })
+      ]
+    },
+    {
+      slug: "voice-caddie-a2", name: "Voice Caddie A2 Hybrid Golf GPS Watch", brand: "Voice Caddie", lanes: ["range"], category: "wearable", detail: false,
+      summary: "Voice Caddie color touchscreen golf GPS watch with green undulation data, $249.99 (was $299.99) at Shop Indoor Golf.",
+      notes: [
+        "Shop Indoor Golf: Voice Caddie rates the A2 at 10 hours in golf mode and 9 to 10 days in watch mode.",
+        "Shop Indoor Golf comparison table: 40,000 preloaded courses, 10-hour GPS battery, IPX7 water rating.",
+        "Shop Indoor Golf: body 47 x 47 x 13.9 mm, 31.6 g without band, USB charging."
+      ],
+      offers: [
+        o("sig", 249.99, 299.99, "https://shopindoorgolf.com/products/a2-hybrid-golf-gps-watch")
+      ]
     },
     {
       slug: "rapsodo-mlm2pro-net-bundle", name: "Rapsodo MLM2PRO Golf Net Practice Bundle", brand: "Rapsodo", lanes: ["range"], category: "practice", detail: false,
