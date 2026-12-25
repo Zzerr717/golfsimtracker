@@ -345,6 +345,15 @@ const NAV = [
   ["about/", "About"]
 ];
 
+// Subtle reader-supported note placed right after the hero, before the first affiliate link.
+function placeDisclosure(body, prefix) {
+  const note = `
+    <p class="disclosure-note wrap" role="note" aria-label="Affiliate disclosure">Reader-supported: we may earn a commission from qualifying purchases at no extra cost to you. <a href="${prefix}affiliate-disclosure/">Disclosure</a></p>`;
+  const m = body.match(/^\s*<section class="(?:page-)?hero"[\s\S]*?<\/section>/);
+  if (!m) return note + "\n" + body;
+  return body.slice(0, m[0].length) + note + body.slice(m[0].length);
+}
+
 function layout({ title, description, canonical, prefix, current, body, jsonld = [], ogType = "website", extraFooter = "" }) {
   const nav = NAV.map(([href, label]) => {
     const cur = current === href ? ' aria-current="page"' : "";
@@ -387,13 +396,8 @@ function layout({ title, description, canonical, prefix, current, body, jsonld =
       </nav>
     </div>
   </header>
-  <div class="ftc-bar" role="note" aria-label="Affiliate disclosure">
-    <div class="wrap">
-      <p><strong>Affiliate disclosure:</strong> Golf Sim Tracker may earn a commission from qualifying purchases at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. <a href="${prefix}affiliate-disclosure/">Full disclosure</a> &middot; <a href="${prefix}about/#methodology">How we verify prices</a></p>
-    </div>
-  </div>
   <main id="main">
-${body}
+${placeDisclosure(body, prefix)}
   </main>
   ${extraFooter}
   <footer class="site-footer">

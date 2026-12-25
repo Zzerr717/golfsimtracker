@@ -53,12 +53,10 @@ p { margin: 0 0 1em; }
 .site-nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
 .site-nav a[aria-current="page"] { background: rgba(227,179,65,.18); color: #fff; box-shadow: inset 0 -2px 0 var(--gold); }
 
-/* FTC / Amazon Above-the-Fold Disclosure Bar */
-.ftc-bar { background: #EEF3F0; border-bottom: 1px solid var(--line); font-size: .82rem; color: var(--muted); padding: 8px 0; }
-.ftc-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.ftc-bar p { margin: 0; line-height: 1.4; }
-.ftc-bar strong { color: var(--ink); }
-.ftc-bar a { color: var(--green-2); font-weight: 600; }
+/* Subtle reader-supported disclosure caption (after the hero, before the first affiliate link) */
+.disclosure-note { margin-top: 14px; margin-bottom: -12px; padding: 0; background: none; border: 0; font-size: .78rem; line-height: 1.45; color: var(--muted); }
+.disclosure-note a { color: var(--muted); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.disclosure-note a:hover { color: var(--ink); }
 
 /* Hero */
 .hero { background: linear-gradient(160deg, var(--green-3), var(--green) 60%, var(--green-2)); color: #fff; padding: 26px 0 24px; }
