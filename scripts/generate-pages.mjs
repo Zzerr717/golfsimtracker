@@ -355,7 +355,11 @@ function layout({ title, description, canonical, prefix, current, body, jsonld =
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE}${canonical}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://golfsimtracker.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://golfsimtracker.com/og-card.png">
   <meta name="theme-color" content="#0F3D2E">
   <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${prefix}assets/css/styles.css">
