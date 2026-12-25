@@ -208,7 +208,7 @@
       ]
     },
     {
-      slug: "garmin-r50-sig-diy-studio-package", name: "Garmin Approach R50 SIG DIY Golf Simulator Studio Package", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/15.4x9.10wR50.jpg?v=1748458383", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "garmin-r50-sig-diy-studio-package", name: "Garmin Approach R50 SIG DIY Golf Simulator Studio Package", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/r50-sig10-5x5.jpg?v=1757706229", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Shop Indoor Golf's DIY studio package built around the R50.",
       notes: ["Shop Indoor Golf: \"Holiday Sale Save $1,000 on R50 packages\". Hitting mat is optional, from $549.99."],
       offers: [o("sig", 4974.99, 6559.97, "https://shopindoorgolf.com/products/garmin-approach-r50-sig-diy-golf-simulator-studio-package")]
@@ -226,19 +226,19 @@
       offers: [o("ros", 7998.99, 10525, "https://rainorshinegolf.com/collections/golf-simulator-packages", { from: true, source: "listing" })]
     },
     {
-      slug: "garmin-r10-sig-diy-studio-package", name: "Garmin Approach R10 SIG DIY Golf Simulator Studio Package", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/15.4x9.10wR10.jpg?v=1748458406", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "garmin-r10-sig-diy-studio-package", name: "Garmin Approach R10 SIG DIY Golf Simulator Studio Package", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/Garmin_Approach_R10_SIG12_5x5_Gallery2_1_b9a742b6-6144-4ac8-ae49-918ff22dc072.jpg?v=1794435141", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Shop Indoor Golf's DIY studio package built around the R10.",
       notes: [],
       offers: [o("sig", 1449.98, 3299.97, "https://shopindoorgolf.com/products/garmin-approach-r10-sig-diy-golf-simulator-studio-package", { source: "listing" })]
     },
     {
-      slug: "rapsodo-mlm2pro-sig-diy-studio-package", name: "Rapsodo MLM2PRO SIG DIY Golf Simulator Studio Package", brand: "Rapsodo", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/10.10x8.4wMLM.jpg?v=1748458269", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "rapsodo-mlm2pro-sig-diy-studio-package", name: "Rapsodo MLM2PRO SIG DIY Golf Simulator Studio Package", brand: "Rapsodo", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/mlm2pro-sig10-5x5.jpg?v=1773672361", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Shop Indoor Golf's DIY studio package built around the MLM2PRO.",
       notes: [],
       offers: [o("sig", 1499.98, 3349.97, "https://shopindoorgolf.com/products/rapsodo-mlm2pro-sig-diy-golf-simulator-studio-package", { source: "listing" })]
     },
     {
-      slug: "bushnell-launch-pro-sig-diy-studio-package", name: "Bushnell Launch Pro SIG DIY Golf Simulator Studio Package", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/14.2x8.4wFSX-EDIT_ca0e7c53-f91b-4f6b-8e64-1d698391bdea.jpg?v=1748458328", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "bushnell-launch-pro-sig-diy-studio-package", name: "Bushnell Launch Pro SIG DIY Golf Simulator Studio Package", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/BushnellLaunchProSIG10GolfSimulatorPackageWith5x5Mat.jpg?v=1718234967", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Shop Indoor Golf's DIY studio package built around the Bushnell Launch Pro.",
       notes: [],
       offers: [o("sig", 3049.98, 5799.97, "https://shopindoorgolf.com/products/bushnell-launch-pro-sig-diy-golf-simulator-studio-package", { source: "listing" })]
@@ -274,25 +274,25 @@
       ]
     },
     {
-      slug: "sig10-enclosure", name: "SIG10 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/products/SIG10-Enclosure.jpg?v=1763148679", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "sig10-enclosure", name: "SIG10 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/SIG10golfsimulatorenclosurefromtheindoorgolfshop.jpg?v=1763148679", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Shop Indoor Golf's SIG10 enclosure, $1,499.99 (was $1,999.99).",
       notes: [],
       offers: [o("sig", 1499.99, 1999.99, "https://shopindoorgolf.com/products/sig10-golf-simulator-enclosure")]
     },
     {
-      slug: "sig8-enclosure", name: "SIG8 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/products/sig8-enclosure.jpg?v=1701292330", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "sig8-enclosure", name: "SIG8 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/sig8-enclosure-st-max.jpg?v=1792718512", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Shop Indoor Golf's SIG8 enclosure, $1,349.99 (was $1,799.99).",
       notes: [],
       offers: [o("sig", 1349.99, 1799.99, "https://shopindoorgolf.com/products/sig8-golf-simulator-enclosure", { source: "listing" })]
     },
     {
-      slug: "sig12-enclosure", name: "SIG12 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/products/sig12-enclosure.jpg?v=1701293702", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "sig12-enclosure", name: "SIG12 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/eye-xo2-sig12-subfloor-leveling-kit.jpg?v=1787692256", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Shop Indoor Golf's SIG12 enclosure, $1,874.99 (was $2,499.99).",
       notes: [],
       offers: [o("sig", 1874.99, 2499.99, "https://shopindoorgolf.com/products/sig12-golf-simulator-enclosure", { source: "listing" })]
     },
     {
-      slug: "sigpro-premium-impact-screen", name: "SIGPRO Premium Golf Simulator Impact Screen", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/products/premium-screen-material_1.jpg?v=1763149403", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "sigpro-premium-impact-screen", name: "SIGPRO Premium Golf Simulator Impact Screen", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/SIG10GolfSimulatorEnclosureWith4x10SoftyHittingMat.jpg?v=1763148679", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Shop Indoor Golf impact screen, $419.99 (compare-at $979.99).",
       notes: [],
       offers: [o("sig", 419.99, 979.99, "https://shopindoorgolf.com/products/golf-simulator-screen-premium", { source: "listing" })]
@@ -319,7 +319,7 @@
       offers: [o("sig", 529.99, null, "https://shopindoorgolf.com/products/sig-3d-golf-mat", { source: "listing" })]
     },
     {
-      slug: "sigpro-softy-4x7-mat", name: "SIGPRO Softy 4' x 7' Golf Mat", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/softy-4x7_1.jpg?v=1793194805", lanes: ["sim"], category: "mat", detail: false,
+      slug: "sigpro-softy-4x7-mat", name: "SIGPRO Softy 4' x 7' Golf Mat", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/softy-4x7-st-max-sig10.jpg?v=1793194805", lanes: ["sim"], category: "mat", detail: false,
       summary: "Shop Indoor Golf Softy hitting mat, $999.99.",
       notes: [],
       offers: [o("sig", 999.99, null, "https://shopindoorgolf.com/products/sigpro-4-x-7-golf-mat", { source: "listing" })]
@@ -523,7 +523,7 @@
       ]
     },
     {
-      slug: "voice-caddie-a2", name: "Voice Caddie A2 Hybrid Golf GPS Watch", brand: "Voice Caddie", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/1_7353ff20-b86b-4f1b-8d18-d92ca37830c6.jpg?v=1728333281", lanes: ["range"], category: "wearable", detail: false,
+      slug: "voice-caddie-a2", name: "Voice Caddie A2 Hybrid Golf GPS Watch", brand: "Voice Caddie", image: "https://cdn.shopify.com/s/files/1/0636/1887/5586/files/01_A2_front_main.jpg?v=1760131753", lanes: ["range"], category: "wearable", detail: false,
       summary: "Voice Caddie color touchscreen golf GPS watch with green undulation data, $249.99 (was $299.99) at Shop Indoor Golf.",
       notes: [
         "Shop Indoor Golf: Voice Caddie rates the A2 at 10 hours in golf mode and 9 to 10 days in watch mode.",

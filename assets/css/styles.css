@@ -311,9 +311,9 @@ th.num, td.num { text-align: right; white-space: nowrap; }
 }
 
 /* Product photography (cards + product page hero) */
-.product-photo { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #F6F7F5; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; padding: 10px; }
+.product-photo { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; padding: 8px; }
 .product-photo > a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-.product-photo img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.product-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .product-photo .photo-fallback { display: none; }
 .product-photo.is-fallback .photo-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: var(--green-3); }
 .product-photo.is-fallback .photo-fallback img { width: 40px; height: 40px; mix-blend-mode: normal; }
