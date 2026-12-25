@@ -366,11 +366,15 @@
   }
 
   // 6. True 3-Year Total Cost & Subscription Calculator (/tools/total-cost-calculator/)
+  // The <option> lists and initial totals are pre-rendered in the static HTML, so the
+  // dropdowns are usable even before this script runs (e.g. iOS Safari on a slow link).
+  // This block refreshes the options from the live product data when available and
+  // recomputes totals on load and on every change/input.
   var costCalc = document.getElementById("total-cost-calc");
-  if (costCalc && window.GST_DATA) {
-    var D2 = window.GST_DATA;
+  if (costCalc) {
+    var D2 = window.GST_DATA && window.GST_DATA.products ? window.GST_DATA : null;
     var bySlug = {};
-    D2.products.forEach(function (p) { bySlug[p.slug] = p; });
+    if (D2) D2.products.forEach(function (p) { bySlug[p.slug] = p; });
 
     var selLm = document.getElementById("tc-lm");
     var selEnc = document.getElementById("tc-enc");
@@ -384,60 +388,84 @@
     var outThreeYr = document.getElementById("tc-3yr");
     var outBreakdown = document.getElementById("tc-breakdown");
 
+    function escHtml(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
     function populateSelect(sel, cats, defaultSlug, skipLabel) {
-      var opts = '<option value="">' + skipLabel + ' ($0)</option>';
+      if (!sel || !D2) return; // keep the pre-rendered options
+      var current = sel.options.length ? sel.value : defaultSlug;
+      var opts = '<option value="" data-price="0">' + escHtml(skipLabel) + ' ($0)</option>';
+      var values = [""];
       D2.products.filter(function (p) { return cats.indexOf(p.category) !== -1; }).forEach(function (p) {
         var b = getBestOffer(p);
         if (!b) return;
-        var selected = p.slug === defaultSlug ? " selected" : "";
-        opts += '<option value="' + p.slug + '"' + selected + '>' + p.name + ' — ' + (b.from ? "From " : "") + formatMoney(b.price) + '</option>';
+        values.push(p.slug);
+        opts += '<option value="' + escHtml(p.slug) + '" data-price="' + b.price + '"' + (b.from ? ' data-from="1"' : "") + '>' + escHtml(p.name) + ' &mdash; ' + (b.from ? "From " : "") + formatMoney(b.price) + '</option>';
       });
+      if (values.length < 2) return; // nothing usable in data; keep pre-rendered options
       sel.innerHTML = opts;
+      sel.value = values.indexOf(current) !== -1 ? current : (values.indexOf(defaultSlug) !== -1 ? defaultSlug : "");
     }
 
-    populateSelect(selLm, ["launch-monitor", "portable-lm"], "skytrak-st-max", "Already Own / Skip Launch Monitor");
-    populateSelect(selEnc, ["enclosure"], "carls-diy-enclosure-kit", "Already Own / Use Practice Net");
-    populateSelect(selMat, ["mat"], "carls-hotshot-mat-system", "Already Own / Skip Hitting Mat");
-    populateSelect(selProj, ["projector"], "benq-tk710sti", "No Projector (Use TV / Tablet / Monitor)");
+    populateSelect(selLm, ["launch-monitor", "portable-lm"], "skytrak-st-max", "None / Skip Launch Monitor (already own)");
+    populateSelect(selEnc, ["enclosure"], "carls-diy-enclosure-kit", "None / Skip Enclosure (already own or practice net)");
+    populateSelect(selMat, ["mat"], "carls-hotshot-mat-system", "None / Skip Hitting Mat (already own)");
+    populateSelect(selProj, ["projector"], "benq-tk710sti", "None / Skip Projector (use TV, tablet or monitor)");
+
+    function selectedItem(sel) {
+      if (!sel) return null;
+      var slug = sel.value;
+      if (!slug) return null;
+      var opt = sel.options[sel.selectedIndex];
+      var p = bySlug[slug];
+      var b = p ? getBestOffer(p) : null;
+      if (b) return { slug: slug, name: p.name, price: b.price, from: !!b.from };
+      // Fallback: price embedded on the pre-rendered <option>
+      var dp = opt ? parseFloat(opt.getAttribute("data-price")) : NaN;
+      if (!isFinite(dp)) return null;
+      var label = opt ? opt.textContent.replace(/\s+[\u2014-]\s+(From\s+)?\$[\d,.]+\s*$/, "") : slug;
+      return { slug: slug, name: label, price: dp, from: !!(opt && opt.getAttribute("data-from")) };
+    }
 
     function updateCost() {
       var items = [
-        { label: "Launch Monitor", slug: selLm.value },
-        { label: "Enclosure / Screen", slug: selEnc.value },
-        { label: "Hitting Mat", slug: selMat.value },
-        { label: "Projector", slug: selProj.value }
+        { label: "Launch Monitor", sel: selLm },
+        { label: "Enclosure / Screen", sel: selEnc },
+        { label: "Hitting Mat", sel: selMat },
+        { label: "Projector", sel: selProj }
       ];
 
       var upfront = 0;
       var rows = [];
       items.forEach(function (it) {
-        if (!it.slug || !bySlug[it.slug]) {
+        var s = selectedItem(it.sel);
+        if (!s) {
           rows.push('<tr><td>' + it.label + '</td><td>Skipped / Already own</td><td class="num">$0</td></tr>');
           return;
         }
-        var p = bySlug[it.slug];
-        var b = getBestOffer(p);
-        var price = b ? b.price : 0;
-        upfront += price;
-        rows.push('<tr><td>' + it.label + '</td><td><a href="../../products/' + p.slug + '/">' + p.name + '</a></td><td class="num">' + (b && b.from ? "From " : "") + formatMoney(price) + '</td></tr>');
+        upfront += s.price;
+        rows.push('<tr><td>' + it.label + '</td><td><a href="../../products/' + escHtml(s.slug) + '/">' + escHtml(s.name) + '</a></td><td class="num">' + (s.from ? "From " : "") + formatMoney(s.price) + '</td></tr>');
       });
 
-      var annualSoft = selSoft.value === "custom" ? Math.max(0, parseFloat(customSoft.value) || 0) : parseFloat(selSoft.value) || 0;
-      if (customSoft) customSoft.disabled = selSoft.value !== "custom";
+      var annualSoft = 0;
+      if (selSoft) annualSoft = selSoft.value === "custom" ? Math.max(0, parseFloat(customSoft && customSoft.value) || 0) : parseFloat(selSoft.value) || 0;
+      if (customSoft && selSoft) customSoft.disabled = selSoft.value !== "custom";
       var threeYrSoft = annualSoft * 3;
       var threeYrTotal = upfront + threeYrSoft;
 
       rows.push('<tr><td>Software (3 Years)</td><td>Estimated annual subscription (' + formatMoney(annualSoft) + '/yr &times; 3)</td><td class="num">' + formatMoney(threeYrSoft) + '</td></tr>');
 
-      outUpfront.textContent = formatMoney(upfront);
-      outAnnual.textContent = formatMoney(annualSoft) + "/yr";
-      outThreeYr.textContent = formatMoney(threeYrTotal);
-      outBreakdown.innerHTML = rows.join("");
+      if (outUpfront) outUpfront.textContent = formatMoney(upfront);
+      if (outAnnual) outAnnual.textContent = formatMoney(annualSoft) + "/yr";
+      if (outThreeYr) outThreeYr.textContent = formatMoney(threeYrTotal);
+      if (outBreakdown) outBreakdown.innerHTML = rows.join("");
     }
 
     [selLm, selEnc, selMat, selProj, selSoft, customSoft].forEach(function (el) {
-      if (el) el.addEventListener("change", updateCost);
-      if (el) el.addEventListener("input", updateCost);
+      if (!el) return;
+      el.addEventListener("change", updateCost);
+      el.addEventListener("input", updateCost);
     });
     updateCost();
   }

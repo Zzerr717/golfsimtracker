@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import crypto from "node:crypto";
 /* Golf Sim Tracker — v2 static page generator (zero runtime build).
  * Usage: node scripts/generate-pages.mjs
  * Reads data/products.js, data/affiliates.js, and data/price-history.json,
@@ -22,6 +23,13 @@ function loadData(file) {
   return ctx;
 }
 
+const assetVer = (rel) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, rel))).digest("hex").slice(0, 10);
+const ASSET_V = {
+  css: assetVer("assets/css/styles.css"),
+  js: assetVer("assets/js/site.js"),
+  products: assetVer("data/products.js"),
+  affiliates: assetVer("data/affiliates.js")
+};
 const D = loadData("data/products.js").GST_DATA;
 const A = loadData("data/affiliates.js").GST_AFFILIATES;
 const { products, retailers, categories } = D;
@@ -48,6 +56,22 @@ const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
 const rname = (id) => retailers[id]?.name || id;
 const rshort = (id) => retailers[id]?.short || rname(id);
 const productHref = (p, prefix) => `${prefix}products/${p.slug}/`;
+// Product photography (non-Amazon specialty retailer / manufacturer CDNs only).
+const AMAZON_IMG = /amazon\.|media-amazon|ssl-images-amazon|images-amazon/i;
+const productImage = (p) => (p && p.image && /^https:\/\//.test(p.image) && !AMAZON_IMG.test(p.image)) ? p.image : null;
+const IMG_FALLBACK = "this.onerror=null;this.parentNode.classList.add('is-fallback');this.remove();";
+function productPhoto(p, prefix, { hero = false, eager = false } = {}) {
+  const img = productImage(p);
+  const cls = hero ? "product-photo product-photo-hero" : "product-photo";
+  if (!img) {
+    return `<div class="${cls} is-fallback" role="img" aria-label="${esc(p.name)}"><span class="photo-fallback"><img src="${prefix}assets/logo.svg" alt="" width="40" height="40" loading="lazy"><b>${esc(p.brand || "Golf Sim Tracker")}</b><small>${esc(categories[p.category] || "")}</small></span></div>`;
+  }
+  const href = hero ? null : productHref(p, prefix);
+  const tag = `<img src="${esc(img)}" alt="${esc(p.imageAlt || p.name)}" width="600" height="450" loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""} onerror="${IMG_FALLBACK}">`;
+  const inner = href ? `<a href="${href}" tabindex="-1" aria-hidden="true">${tag}</a>` : tag;
+  return `<div class="${cls}">${inner}<span class="photo-fallback" aria-hidden="true"><img src="${prefix}assets/logo.svg" alt="" width="40" height="40" loading="lazy"><b>${esc(p.brand || "Golf Sim Tracker")}</b></span></div>`;
+}
+
 const laneLabel = (p) => p.lanes.includes("sim") && p.lanes.includes("range") ? "Simulators + Range" : p.lanes.includes("sim") ? "Home Simulators" : "Range & Golf Tech";
 
 function sortOffers(p) {
@@ -382,7 +406,7 @@ function layout({ title, description, canonical, prefix, current, body, jsonld =
   <meta name="twitter:image" content="https://golfsimtracker.com/og-card.png">
   <meta name="theme-color" content="#0F3D2E">
   <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/css/styles.css">
+  <link rel="stylesheet" href="${prefix}assets/css/styles.css?v=${ASSET_V.css}">
   ${ld}
 </head>
 <body>
@@ -447,9 +471,9 @@ ${placeDisclosure(body, prefix)}
       </div>
     </div>
   </footer>
-  <script src="${prefix}data/products.js" defer></script>
-  <script src="${prefix}data/affiliates.js" defer></script>
-  <script src="${prefix}assets/js/site.js" defer></script>
+  <script src="${prefix}data/products.js?v=${ASSET_V.products}" defer></script>
+  <script src="${prefix}data/affiliates.js?v=${ASSET_V.affiliates}" defer></script>
+  <script src="${prefix}assets/js/site.js?v=${ASSET_V.js}" defer></script>
 </body>
 </html>
 `;
@@ -615,6 +639,7 @@ function dealCard(p, prefix) {
   const search = [p.name, p.brand, categories[p.category], ...p.offers.map((o) => rname(o.retailer))].join(" ");
   const dropBadge = drop ? `<span class="badge badge-drop">${pct(drop)}% off &middot; save ${money(savings(drop))}</span>` : "";
   return `<article class="deal" data-lanes="${p.lanes.join(" ")}" data-spaces="${productSpaces(p)}" data-category="${p.category}" data-retailers="${[...new Set(p.offers.filter(available).map((o) => o.retailer))].join(" ")}" data-price="${best ? best.price : ""}" data-pct="${drop ? pct(drop) : 0}" data-savings="${drop ? savings(drop) : 0}" data-name="${esc(p.name)}" data-search="${esc(search)}">
+      ${productPhoto(p, prefix)}
       <div class="deal-top">
         <div class="deal-meta"><span class="cat">${esc(categories[p.category])}</span>${dropBadge}</div>
         <h3><a href="${href}">${esc(p.name)}</a></h3>
@@ -647,7 +672,8 @@ function comparisonTable(p, prefix) {
   }).join("");
   return `<article class="comp" id="${p.slug}">
       <div class="comp-head">
-        <div>
+        ${productPhoto(p, prefix)}
+        <div class="comp-head-copy">
           <h3><a href="${href}">${esc(p.name)}</a></h3>
           <p class="note-small" style="margin:2px 0 0">${esc(p.summary)}</p>
         </div>
@@ -929,6 +955,7 @@ function productPage(p) {
     description: p.summary,
     url: `${SITE}/products/${p.slug}/`
   };
+  if (productImage(p)) ld.image = productImage(p);
   if (avail.length) {
     ld.offers = {
       "@type": "AggregateOffer",
@@ -967,8 +994,13 @@ function productPage(p) {
       <div class="wrap">
         ${crumbs(prefix, [[laneDir, laneName], ["", p.name]])}
         <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Prices Verified ${CHECKED} EST &middot; ${esc(categories[p.category])}</span>
-        <h1>${esc(p.name)} Price Comparison &amp; Deals</h1>
-        <p>${esc(p.summary)}</p>
+        <div class="product-hero-grid">
+          <div class="product-hero-copy">
+            <h1>${esc(p.name)} Price Comparison &amp; Deals</h1>
+            <p>${esc(p.summary)}</p>
+          </div>
+          ${productPhoto(p, prefix, { hero: true, eager: true })}
+        </div>
       </div>
     </section>
 
@@ -1170,6 +1202,23 @@ function comparePage(c) {
   }), { canonical: `/compare/${c.slug}/` });
 }
 
+// Pre-rendered <option> lists for the 3-Year Cost Calculator so the dropdowns are
+// populated in the static HTML (works on iOS Safari even before/without JS).
+function costOptions(cats, defaultSlug, skipLabel) {
+  const list = products.filter((p) => cats.includes(p.category) && bestOffer(p));
+  const opts = [`<option value="" data-price="0">${esc(skipLabel)} ($0)</option>`];
+  for (const p of list) {
+    const b = bestOffer(p);
+    opts.push(`<option value="${esc(p.slug)}" data-price="${b.price}"${b.from ? ' data-from="1"' : ""}${p.slug === defaultSlug ? " selected" : ""}>${esc(p.name)} &mdash; ${b.from ? "From " : ""}${money(b.price)}</option>`);
+  }
+  return opts.join("");
+}
+function costDefault(slug) {
+  const p = bySlug[slug];
+  const b = p && bestOffer(p);
+  return b ? { p, b, price: b.price } : null;
+}
+
 function toolsPages() {
   // 1. /tools/ hub
   const hubBody = `    <section class="page-hero">
@@ -1299,6 +1348,19 @@ function toolsPages() {
     { q: "Are software subscription amounts exact?", a: "Software tier options are user-adjustable typical annual estimates (for example, GSPro ~$250/yr) because software pricing and included trials vary by bundle. You can also select Custom Annual Estimate to enter your exact figure." }
   ];
 
+  const costDefaults = [
+    ["Launch Monitor", costDefault("skytrak-st-max")],
+    ["Enclosure / Screen", costDefault("carls-diy-enclosure-kit")],
+    ["Hitting Mat", costDefault("carls-hotshot-mat-system")],
+    ["Projector", costDefault("benq-tk710sti")]
+  ];
+  const costUpfront = costDefaults.reduce((t, [, d]) => t + (d ? d.price : 0), 0);
+  const costAnnual = 250;
+  const costRows = costDefaults.map(([label, d]) => d
+    ? `<tr><td>${label}</td><td><a href="../../products/${d.p.slug}/">${esc(d.p.name)}</a></td><td class="num">${d.b.from ? "From " : ""}${money(d.price)}</td></tr>`
+    : `<tr><td>${label}</td><td>Skipped / Already own</td><td class="num">$0</td></tr>`).join("")
+    + `<tr><td>Software (3 Years)</td><td>Estimated annual subscription (${money(costAnnual)}/yr &times; 3)</td><td class="num">${money(costAnnual * 3)}</td></tr>`;
+
   const costBody = `    <section class="page-hero">
       <div class="wrap">
         ${crumbs("../../", [["tools/", "Tools"], ["", "True 3-Year Cost Calculator"]])}
@@ -1314,19 +1376,19 @@ function toolsPages() {
             <h2 style="font-size:1.2rem;margin-bottom:14px">1. Select Your Build Components</h2>
             <div class="calc-control">
               <label for="tc-lm" style="display:block;font-weight:700;margin-bottom:6px">Launch Monitor</label>
-              <select id="tc-lm"></select>
+              <select id="tc-lm">${costOptions(["launch-monitor", "portable-lm"], "skytrak-st-max", "None / Skip Launch Monitor (already own)")}</select>
             </div>
             <div class="calc-control">
               <label for="tc-enc" style="display:block;font-weight:700;margin-bottom:6px">Enclosure &amp; Impact Screen</label>
-              <select id="tc-enc"></select>
+              <select id="tc-enc">${costOptions(["enclosure"], "carls-diy-enclosure-kit", "None / Skip Enclosure (already own or practice net)")}</select>
             </div>
             <div class="calc-control">
               <label for="tc-mat" style="display:block;font-weight:700;margin-bottom:6px">Hitting Mat</label>
-              <select id="tc-mat"></select>
+              <select id="tc-mat">${costOptions(["mat"], "carls-hotshot-mat-system", "None / Skip Hitting Mat (already own)")}</select>
             </div>
             <div class="calc-control">
               <label for="tc-proj" style="display:block;font-weight:700;margin-bottom:6px">Short-Throw Projector</label>
-              <select id="tc-proj"></select>
+              <select id="tc-proj">${costOptions(["projector"], "benq-tk710sti", "None / Skip Projector (use TV, tablet or monitor)")}</select>
             </div>
             <div class="calc-control">
               <label for="tc-soft" style="display:block;font-weight:700;margin-bottom:6px">Software Subscription Tier (User-Adjustable Estimate)</label>
@@ -1348,9 +1410,9 @@ function toolsPages() {
 
           <div>
             <div class="cost-kpis" aria-live="polite">
-              <div class="cost-kpi"><span>Upfront Hardware</span><strong id="tc-upfront">—</strong></div>
-              <div class="cost-kpi"><span>Est. Annual Software</span><strong id="tc-annual">—</strong></div>
-              <div class="cost-kpi is-total"><span>True 3-Year Total</span><strong id="tc-3yr">—</strong></div>
+              <div class="cost-kpi"><span>Upfront Hardware</span><strong id="tc-upfront">${money(costUpfront)}</strong></div>
+              <div class="cost-kpi"><span>Est. Annual Software</span><strong id="tc-annual">${money(costAnnual)}/yr</strong></div>
+              <div class="cost-kpi is-total"><span>True 3-Year Total</span><strong id="tc-3yr">${money(costUpfront + costAnnual * 3)}</strong></div>
             </div>
 
             <div class="card-box">
@@ -1358,7 +1420,7 @@ function toolsPages() {
               <div class="table-wrap">
                 <table>
                   <thead><tr><th>Component</th><th>Selected Product</th><th class="num">Verified Cost</th></tr></thead>
-                  <tbody id="tc-breakdown"></tbody>
+                  <tbody id="tc-breakdown">${costRows}</tbody>
                 </table>
               </div>
               <p class="note-small" style="margin-top:10px">Hardware prices reflect the lowest verified in-stock retailer price checked ${CHECKED} EST. Click any component above to compare all retailers and check price history.</p>

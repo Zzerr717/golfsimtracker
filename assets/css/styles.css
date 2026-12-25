@@ -309,3 +309,29 @@ th.num, td.num { text-align: right; white-space: nowrap; }
   .mobile-deal-bar .mdb-price { font-weight: 800; font-size: 1.15rem; color: var(--green-3); line-height: 1.1; }
   .mobile-deal-bar .mdb-ret { font-size: .78rem; color: var(--muted); }
 }
+
+/* Product photography (cards + product page hero) */
+.product-photo { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #F6F7F5; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; padding: 10px; }
+.product-photo > a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.product-photo img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.product-photo .photo-fallback { display: none; }
+.product-photo.is-fallback .photo-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: var(--green-3); }
+.product-photo.is-fallback .photo-fallback img { width: 40px; height: 40px; mix-blend-mode: normal; }
+.product-photo .photo-fallback b { font-size: .95rem; }
+.product-photo .photo-fallback small { font-size: .75rem; color: var(--muted); }
+.deal .product-photo { margin: -4px 0 2px; }
+.product-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: center; }
+.product-hero-copy h1 { margin-top: 6px; }
+.product-photo-hero { background: #fff; border-color: rgba(255,255,255,.35); box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 12px; aspect-ratio: 4 / 3; }
+@media (max-width: 760px) {
+  .product-hero-grid { grid-template-columns: 1fr; gap: 14px; }
+  .product-photo-hero { width: 100%; max-width: 420px; aspect-ratio: 16 / 10; }
+}
+.comp-head { align-items: center; }
+.comp-head .product-photo { width: 132px; flex: 0 0 132px; padding: 6px; border-radius: 8px; }
+.comp-head .comp-head-copy { flex: 1 1 260px; min-width: 0; }
+.comp-head .photo-fallback b { font-size: .72rem; }
+.comp-head .photo-fallback img { width: 26px; height: 26px; }
+@media (max-width: 760px) {
+  .comp-head .product-photo { width: 96px; flex-basis: 96px; }
+}

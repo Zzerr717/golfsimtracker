@@ -39,7 +39,7 @@
 
   const products = [
     {
-      slug: "skytrak-st-max", name: "SkyTrak ST MAX", brand: "SkyTrak", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
+      slug: "skytrak-st-max", name: "SkyTrak ST MAX", brand: "SkyTrak", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/STMAX-launch-monitor_2_09152892-40a0-48d7-8c53-8d222d4d1399.jpg?v=1768414888", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
       summary: "SkyTrak's current launch monitor and the successor PlayBetter points SkyTrak+ shoppers to. At $1,695 it is $1,300 below the $2,995 regular price at four retailers.",
       notes: [
         "Rain or Shine lists the $1,695 price as the \"lowest price ever on ST Max\" and says it runs through December 31.",
@@ -55,7 +55,7 @@
       ]
     },
     {
-      slug: "skytrak-plus", name: "SkyTrak Plus (ST+)", brand: "SkyTrak", lanes: ["sim"], category: "launch-monitor", detail: false,
+      slug: "skytrak-plus", name: "SkyTrak Plus (ST+)", brand: "SkyTrak", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/rain-or-shine-golf-skytrak-launch-monitor-golf-simulator-portable-launch-monitor-30433532870729-199745.png?v=1751976648", lanes: ["sim"], category: "launch-monitor", detail: false,
       summary: "The previous SkyTrak generation. Still in stock at Rain or Shine for $1,995; PlayBetter lists it as out of stock.",
       notes: [
         "Rain or Shine: \"In stock. Ships from Charlotte, NC.\" Dual-tracking (radar plus photometric cameras), indoor and outdoor use.",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      slug: "uneekor-eye-mini", name: "Uneekor EYE MINI", brand: "Uneekor", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
+      slug: "uneekor-eye-mini", name: "Uneekor EYE MINI", brand: "Uneekor", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/eye_mini_outdoors.jpg?v=1754647803", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
       summary: "Uneekor's portable launch monitor. Rain or Shine has it at $2,499 against a $4,500 regular price, while PlayBetter lists it at $4,500.",
       notes: [
         "Rain or Shine describes the EYE MINI as portable, with Wi-Fi, indoor and outdoor use, and full putting analysis.",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      slug: "uneekor-eye-mini-lite", name: "Uneekor EYE MINI LITE", brand: "Uneekor", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
+      slug: "uneekor-eye-mini-lite", name: "Uneekor EYE MINI LITE", brand: "Uneekor", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Eye-Mini-Lite-1.jpg?v=1756663271", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
       summary: "Uneekor's indoor launch monitor at $1,999 across four retailers. PlayBetter shows $751 off its $2,750 regular price.",
       notes: [
         "Indoor only; connects to a Windows PC over Ethernet (no Wi-Fi). 19 data points and Dimple Optix (Rain or Shine).",
@@ -94,7 +94,7 @@
       ]
     },
     {
-      slug: "uneekor-eye-mini-core", name: "Uneekor EYE MINI CORE", brand: "Uneekor", lanes: ["sim"], category: "launch-monitor", detail: false,
+      slug: "uneekor-eye-mini-core", name: "Uneekor EYE MINI CORE", brand: "Uneekor", image: "https://shop.carlofet.com/media/catalog/product/u/n/uneekor-eye-mini-core-hero.jpg", lanes: ["sim"], category: "launch-monitor", detail: false,
       summary: "Uneekor's lower-priced EYE MINI model: $999 at Carl's Place.",
       notes: ["Amazon listing: dual infrared cameras, 15 ball data points, indoor, PC required."],
       offers: [
@@ -103,7 +103,7 @@
       ]
     },
     {
-      slug: "garmin-approach-r50", name: "Garmin Approach R50", brand: "Garmin", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
+      slug: "garmin-approach-r50", name: "Garmin Approach R50", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/Garmin_r50.webp?v=1747681347", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
       summary: "Garmin's all-in-one launch monitor and simulator. $4,499.99 at four retailers, $500 below the $4,999.99 regular price.",
       notes: [
         "Rain or Shine: \"Holiday savings: $500 off the Garmin Approach R50. On its own or in any R50 simulator package, for a limited time.\"",
@@ -118,7 +118,7 @@
       ]
     },
     {
-      slug: "bushnell-launch-pro", name: "Bushnell Launch Pro (Circle B Edition)", brand: "Bushnell", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
+      slug: "bushnell-launch-pro", name: "Bushnell Launch Pro (Circle B Edition)", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/bushnell-launch-pro-circle-b.jpg?v=1765206921", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
       summary: "Bushnell's three-camera launch monitor, indoor and outdoor. $2,495 at Bushnell and PlayBetter, down from $2,999.99.",
       notes: [
         "Bushnell describes the Circle B Edition Launch Pro as indoor/outdoor with club and ball data from 3 cameras.",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      slug: "foresight-gc3", name: "Foresight Sports GC3", brand: "Foresight Sports", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
+      slug: "foresight-gc3", name: "Foresight Sports GC3", brand: "Foresight Sports", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Foresight-GC3-10.jpg?v=1765242448", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
       summary: "Foresight's portable photometric launch monitor. $3,999 at four retailers, $3,000 below the $6,999 regular price.",
       notes: [
         "Shop Indoor Golf: \"Holiday Sale Save $3,000 on the GC3\", with a limited-time offer of 1 year of Foresight+ Silver + Course Pass.",
@@ -149,7 +149,7 @@
       ]
     },
     {
-      slug: "flightscope-mevo-gen2", name: "FlightScope Mevo Gen2", brand: "FlightScope", lanes: ["sim", "range"], category: "launch-monitor", detail: true, flagship: true,
+      slug: "flightscope-mevo-gen2", name: "FlightScope Mevo Gen2", brand: "FlightScope", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/mevo2-2.jpg?v=1753815548", lanes: ["sim", "range"], category: "launch-monitor", detail: true, flagship: true,
       summary: "FlightScope's current Mevo launch monitor, $1,149 (was $1,299) at Rain or Shine, Shop Indoor Golf and Carl's Place.",
       notes: [
         "Shop Indoor Golf: Fusion Tracking combines 3D Doppler radar with image processing; rechargeable battery.",
@@ -163,7 +163,7 @@
       ]
     },
     {
-      slug: "flightscope-mevo-plus", name: "FlightScope Mevo+", brand: "FlightScope", lanes: ["sim", "range"], category: "launch-monitor", detail: false,
+      slug: "flightscope-mevo-plus", name: "FlightScope Mevo+", brand: "FlightScope", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/mevo-plus-angled.jpg?v=1761238994", lanes: ["sim", "range"], category: "launch-monitor", detail: false,
       summary: "The previous Mevo generation, still listed by Shop Indoor Golf at $1,099.",
       notes: ["Shop Indoor Golf: Doppler-based, ships in 1-3 business days; includes an E6 special license (12 courses)."],
       offers: [
@@ -171,7 +171,7 @@
       ]
     },
     {
-      slug: "garmin-approach-r10", name: "Garmin Approach R10", brand: "Garmin", lanes: ["sim", "range"], category: "portable-lm", detail: false,
+      slug: "garmin-approach-r10", name: "Garmin Approach R10", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/R10bluebackground.jpg?v=1774616190", lanes: ["sim", "range"], category: "portable-lm", detail: false,
       summary: "Garmin's portable radar launch monitor, $499.99 at Rain or Shine, PlayBetter, Shop Indoor Golf and Carl's Place.",
       notes: ["Amazon listing: up to 10 hours battery life; indoor or driving range use."],
       offers: [
@@ -183,7 +183,7 @@
       ]
     },
     {
-      slug: "rapsodo-mlm2pro", name: "Rapsodo MLM2PRO", brand: "Rapsodo", lanes: ["sim", "range"], category: "portable-lm", detail: true, flagship: true,
+      slug: "rapsodo-mlm2pro", name: "Rapsodo MLM2PRO", brand: "Rapsodo", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/mlm2pro-launch-monitor-2.jpg?v=1773672696", lanes: ["sim", "range"], category: "portable-lm", detail: true, flagship: true,
       summary: "Rapsodo's mobile launch monitor and simulator, $549.99 at four retailers.",
       notes: [
         "PlayBetter lists a Premium Membership at $199.99 annually after a free 21-day trial, for simulated rounds and third-party software compatibility (E6 Connect, Awesome Golf).",
@@ -198,7 +198,7 @@
       ]
     },
     {
-      slug: "rapsodo-mlm2xpro", name: "Rapsodo MLM2XPRO (2026 Model)", brand: "Rapsodo", lanes: ["sim", "range"], category: "portable-lm", detail: false,
+      slug: "rapsodo-mlm2xpro", name: "Rapsodo MLM2XPRO (2026 Model)", brand: "Rapsodo", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/mlm2xpro-front-view.jpg?v=1792003993", lanes: ["sim", "range"], category: "portable-lm", detail: false,
       summary: "Rapsodo's 2026 model, $899.99 at PlayBetter, Shop Indoor Golf and Carl's Place.",
       notes: ["Shop Indoor Golf lists it as a hybrid (Doppler and photometric) unit that sits behind the golfer."],
       offers: [
@@ -208,55 +208,55 @@
       ]
     },
     {
-      slug: "garmin-r50-sig-diy-studio-package", name: "Garmin Approach R50 SIG DIY Golf Simulator Studio Package", brand: "Garmin", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "garmin-r50-sig-diy-studio-package", name: "Garmin Approach R50 SIG DIY Golf Simulator Studio Package", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/15.4x9.10wR50.jpg?v=1748458383", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Shop Indoor Golf's DIY studio package built around the R50.",
       notes: ["Shop Indoor Golf: \"Holiday Sale Save $1,000 on R50 packages\". Hitting mat is optional, from $549.99."],
       offers: [o("sig", 4974.99, 6559.97, "https://shopindoorgolf.com/products/garmin-approach-r50-sig-diy-golf-simulator-studio-package")]
     },
     {
-      slug: "garmin-r50-playbetter-simstudio-essentials", name: "Garmin Approach R50 PlayBetter SimStudio Essentials Package", brand: "Garmin", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "garmin-r50-playbetter-simstudio-essentials", name: "Garmin Approach R50 PlayBetter SimStudio Essentials Package", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/approach-r50-essentials-studio10.jpg?v=1795812205", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "PlayBetter studio package with impact screen, enclosure, hitting mat and projector.",
       notes: [],
       offers: [o("pb", 6494.99, 8494.99, "https://www.playbetter.com/products/garmin-approach-r50-home-golf-simulator-essentials-studio-package")]
     },
     {
-      slug: "garmin-r50-swingbay", name: "Garmin Approach R50 SwingBay", brand: "Garmin", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "garmin-r50-swingbay", name: "Garmin Approach R50 SwingBay", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/SwingBay_Garmin_R50_Ceiling_Projector_2.webp?v=1756215622", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Rain or Shine's SwingBay simulator package with the R50.",
       notes: [],
       offers: [o("ros", 7998.99, 10525, "https://rainorshinegolf.com/collections/golf-simulator-packages", { from: true, source: "listing" })]
     },
     {
-      slug: "garmin-r10-sig-diy-studio-package", name: "Garmin Approach R10 SIG DIY Golf Simulator Studio Package", brand: "Garmin", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "garmin-r10-sig-diy-studio-package", name: "Garmin Approach R10 SIG DIY Golf Simulator Studio Package", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/15.4x9.10wR10.jpg?v=1748458406", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Shop Indoor Golf's DIY studio package built around the R10.",
       notes: [],
       offers: [o("sig", 1449.98, 3299.97, "https://shopindoorgolf.com/products/garmin-approach-r10-sig-diy-golf-simulator-studio-package", { source: "listing" })]
     },
     {
-      slug: "rapsodo-mlm2pro-sig-diy-studio-package", name: "Rapsodo MLM2PRO SIG DIY Golf Simulator Studio Package", brand: "Rapsodo", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "rapsodo-mlm2pro-sig-diy-studio-package", name: "Rapsodo MLM2PRO SIG DIY Golf Simulator Studio Package", brand: "Rapsodo", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/10.10x8.4wMLM.jpg?v=1748458269", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Shop Indoor Golf's DIY studio package built around the MLM2PRO.",
       notes: [],
       offers: [o("sig", 1499.98, 3349.97, "https://shopindoorgolf.com/products/rapsodo-mlm2pro-sig-diy-golf-simulator-studio-package", { source: "listing" })]
     },
     {
-      slug: "bushnell-launch-pro-sig-diy-studio-package", name: "Bushnell Launch Pro SIG DIY Golf Simulator Studio Package", brand: "Bushnell", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "bushnell-launch-pro-sig-diy-studio-package", name: "Bushnell Launch Pro SIG DIY Golf Simulator Studio Package", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/14.2x8.4wFSX-EDIT_ca0e7c53-f91b-4f6b-8e64-1d698391bdea.jpg?v=1748458328", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Shop Indoor Golf's DIY studio package built around the Bushnell Launch Pro.",
       notes: [],
       offers: [o("sig", 3049.98, 5799.97, "https://shopindoorgolf.com/products/bushnell-launch-pro-sig-diy-golf-simulator-studio-package", { source: "listing" })]
     },
     {
-      slug: "eye-mini-lite-home-package-carls", name: "EYE MINI Lite Home Golf Simulator Package", brand: "Uneekor", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "eye-mini-lite-home-package-carls", name: "EYE MINI Lite Home Golf Simulator Package", brand: "Uneekor", image: "https://shop.carlofet.com/media/catalog/product/e/y/eye-mini-lite-bundle-crop.jpg", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Carl's Place home simulator package built around the EYE MINI LITE.",
       notes: [],
       offers: [o("carls", 6855.90, null, "https://shop.carlofet.com/eye-mini-lite-golf-simulator-package", { from: true, source: "listing" })]
     },
     {
-      slug: "skytrak-st-max-swingbay", name: "SkyTrak ST Max SwingBay", brand: "SkyTrak", lanes: ["sim"], category: "studio-package", detail: false,
+      slug: "skytrak-st-max-swingbay", name: "SkyTrak ST Max SwingBay", brand: "SkyTrak", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/ST_Max_Swingbay.jpg?v=1768412107", lanes: ["sim"], category: "studio-package", detail: false,
       summary: "Rain or Shine's SwingBay simulator package with the ST Max.",
       notes: [],
       offers: [o("ros", 5349, null, "https://rainorshinegolf.com/collections/skytrak", { from: true, source: "listing" })]
     },
     {
-      slug: "carls-diy-enclosure-kit", name: "Carl's DIY Golf Enclosure Kit with Impact Screen", brand: "Carl's Place", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "carls-diy-enclosure-kit", name: "Carl's DIY Golf Enclosure Kit with Impact Screen", brand: "Carl's Place", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/DIYgarage.jpg?v=1749850118", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Carl's Place DIY enclosure kit with impact screen, from $999.95.",
       notes: [],
       offers: [
@@ -265,7 +265,7 @@
       ]
     },
     {
-      slug: "carls-pro-enclosure-kit", name: "Carl's Pro Golf Simulator Enclosure Kit with Impact Screen", brand: "Carl's Place", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "carls-pro-enclosure-kit", name: "Carl's Pro Golf Simulator Enclosure Kit with Impact Screen", brand: "Carl's Place", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/PROInUse.jpg?v=1749850121", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Carl's Place Pro enclosure kit with impact screen, from $3,409.95.",
       notes: [],
       offers: [
@@ -274,37 +274,37 @@
       ]
     },
     {
-      slug: "sig10-enclosure", name: "SIG10 Golf Simulator Enclosure", brand: "SIGPRO", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "sig10-enclosure", name: "SIG10 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/products/SIG10-Enclosure.jpg?v=1763148679", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Shop Indoor Golf's SIG10 enclosure, $1,499.99 (was $1,999.99).",
       notes: [],
       offers: [o("sig", 1499.99, 1999.99, "https://shopindoorgolf.com/products/sig10-golf-simulator-enclosure")]
     },
     {
-      slug: "sig8-enclosure", name: "SIG8 Golf Simulator Enclosure", brand: "SIGPRO", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "sig8-enclosure", name: "SIG8 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/products/sig8-enclosure.jpg?v=1701292330", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Shop Indoor Golf's SIG8 enclosure, $1,349.99 (was $1,799.99).",
       notes: [],
       offers: [o("sig", 1349.99, 1799.99, "https://shopindoorgolf.com/products/sig8-golf-simulator-enclosure", { source: "listing" })]
     },
     {
-      slug: "sig12-enclosure", name: "SIG12 Golf Simulator Enclosure", brand: "SIGPRO", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "sig12-enclosure", name: "SIG12 Golf Simulator Enclosure", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/products/sig12-enclosure.jpg?v=1701293702", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Shop Indoor Golf's SIG12 enclosure, $1,874.99 (was $2,499.99).",
       notes: [],
       offers: [o("sig", 1874.99, 2499.99, "https://shopindoorgolf.com/products/sig12-golf-simulator-enclosure", { source: "listing" })]
     },
     {
-      slug: "sigpro-premium-impact-screen", name: "SIGPRO Premium Golf Simulator Impact Screen", brand: "SIGPRO", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "sigpro-premium-impact-screen", name: "SIGPRO Premium Golf Simulator Impact Screen", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/products/premium-screen-material_1.jpg?v=1763149403", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Shop Indoor Golf impact screen, $419.99 (compare-at $979.99).",
       notes: [],
       offers: [o("sig", 419.99, 979.99, "https://shopindoorgolf.com/products/golf-simulator-screen-premium", { source: "listing" })]
     },
     {
-      slug: "carls-premium-impact-screen", name: "Carl's Place Premium Sim Screen", brand: "Carl's Place", lanes: ["sim"], category: "enclosure", detail: false,
+      slug: "carls-premium-impact-screen", name: "Carl's Place Premium Sim Screen", brand: "Carl's Place", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/PremiumScreen2_b91ae1a2-8d8e-4405-9fef-4cb275d8da56.jpg?v=1749850132", lanes: ["sim"], category: "enclosure", detail: false,
       summary: "Carl's Place Premium impact screen, $439.95 at Rain or Shine.",
       notes: [],
       offers: [o("ros", 439.95, null, "https://rainorshinegolf.com/products/carls-place-premium-golf-simulator-impact-screen", { source: "listing" })]
     },
     {
-      slug: "carls-hotshot-mat-system", name: "Carl's HotShot Golf Mat System", brand: "Carl's Place", lanes: ["sim"], category: "mat", detail: false,
+      slug: "carls-hotshot-mat-system", name: "Carl's HotShot Golf Mat System", brand: "Carl's Place", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Carl_s-HotShot-Golf-Mat-4x9.jpg?v=1740989040", lanes: ["sim"], category: "mat", detail: false,
       summary: "Carl's Place HotShot hitting mat system, from $499.95.",
       notes: [],
       offers: [
@@ -313,25 +313,25 @@
       ]
     },
     {
-      slug: "sigpro-3d-5x5-mat", name: "SIGPRO 3D 5'x5' Golf Mat", brand: "SIGPRO", lanes: ["sim"], category: "mat", detail: false,
+      slug: "sigpro-3d-5x5-mat", name: "SIGPRO 3D 5'x5' Golf Mat", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/1_4c6a96e4-5b30-4d16-9556-7cc60022bff6.jpg?v=1728332199", lanes: ["sim"], category: "mat", detail: false,
       summary: "Shop Indoor Golf 5'x5' hitting mat, $529.99.",
       notes: [],
       offers: [o("sig", 529.99, null, "https://shopindoorgolf.com/products/sig-3d-golf-mat", { source: "listing" })]
     },
     {
-      slug: "sigpro-softy-4x7-mat", name: "SIGPRO Softy 4' x 7' Golf Mat", brand: "SIGPRO", lanes: ["sim"], category: "mat", detail: false,
+      slug: "sigpro-softy-4x7-mat", name: "SIGPRO Softy 4' x 7' Golf Mat", brand: "SIGPRO", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/softy-4x7_1.jpg?v=1793194805", lanes: ["sim"], category: "mat", detail: false,
       summary: "Shop Indoor Golf Softy hitting mat, $999.99.",
       notes: [],
       offers: [o("sig", 999.99, null, "https://shopindoorgolf.com/products/sigpro-4-x-7-golf-mat", { source: "listing" })]
     },
     {
-      slug: "playbetter-simstudio-5x5-mat", name: "PlayBetter SimStudio 5x5 Golf Hitting Mat", brand: "PlayBetter", lanes: ["sim"], category: "mat", detail: false,
+      slug: "playbetter-simstudio-5x5-mat", name: "PlayBetter SimStudio 5x5 Golf Hitting Mat", brand: "PlayBetter", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/PlayBetter-SimStudio-Return-Net-1.jpg?v=1695234314", lanes: ["sim"], category: "mat", detail: false,
       summary: "PlayBetter's own 5x5 hitting mat, $599.99.",
       notes: [],
       offers: [o("pb", 599.99, null, "https://www.playbetter.com/products/playbetter-simstudio-golf-hitting-mat", { source: "listing" })]
     },
     {
-      slug: "benq-ak700st", name: "BenQ AK700ST 4K Short Throw Laser Projector", brand: "BenQ", lanes: ["sim"], category: "projector", detail: false,
+      slug: "benq-ak700st", name: "BenQ AK700ST 4K Short Throw Laser Projector", brand: "BenQ", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/ak700st-gallery1.webp?v=1745332123", lanes: ["sim"], category: "projector", detail: false,
       summary: "BenQ 4K short-throw laser projector for golf simulators. $2,899 at four golf retailers; $2,777.42 on Amazon.",
       notes: ["PlayBetter lists it as a 4000-lumen 4K short throw laser golf simulator projector.", "Amazon page notes the price includes a $58.27 Amazon discount."],
       offers: [
@@ -343,7 +343,7 @@
       ]
     },
     {
-      slug: "benq-tk710sti", name: "BenQ TK710STi 4K Golf Simulator Projector", brand: "BenQ", lanes: ["sim"], category: "projector", detail: false,
+      slug: "benq-tk710sti", name: "BenQ TK710STi 4K Golf Simulator Projector", brand: "BenQ", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/BenQ-TK710STi-Golf-Simulator-Projector-1.jpg?v=1757346804", lanes: ["sim"], category: "projector", detail: false,
       summary: "BenQ 4K short-throw projector, $2,199.",
       notes: [],
       offers: [
@@ -352,13 +352,13 @@
       ]
     },
     {
-      slug: "benq-ah700st", name: "BenQ AH700ST Golf Simulator Projector", brand: "BenQ", lanes: ["sim"], category: "projector", detail: false,
+      slug: "benq-ah700st", name: "BenQ AH700ST Golf Simulator Projector", brand: "BenQ", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/ah700st-3.webp?v=1745332148", lanes: ["sim"], category: "projector", detail: false,
       summary: "BenQ projector listed by Rain or Shine at $2,299 (was $2,499).",
       notes: ["Shop Indoor Golf lists the AH700ST as 1080p, 4,000 lumens."],
       offers: [o("ros", 2299, 2499, "https://rainorshinegolf.com/collections/projectors", { source: "listing" })]
     },
     {
-      slug: "bushnell-pro-x3-plus-link", name: "Bushnell Pro X3+ LINK", brand: "Bushnell", lanes: ["range"], category: "rangefinder", detail: true, flagship: true,
+      slug: "bushnell-pro-x3-plus-link", name: "Bushnell Pro X3+ LINK", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Bushnell-Pro-X3_-Link-1.jpg?v=1737694416", lanes: ["range"], category: "rangefinder", detail: true, flagship: true,
       summary: "Bushnell's flagship laser rangefinder, $499.99 (was $599.99) at Bushnell, PlayBetter and Shop Indoor Golf.",
       notes: ["Shop Indoor Golf lists: locking Slope-Switch, PinSeeker with Visual JOLT, LINK launch monitor pairing, wind speed and direction, temperature and altitude."],
       offers: [
@@ -368,13 +368,13 @@
       ]
     },
     {
-      slug: "bushnell-tour-v7-shift", name: "Bushnell Tour V7 Shift", brand: "Bushnell", lanes: ["range"], category: "rangefinder", detail: false,
+      slug: "bushnell-tour-v7-shift", name: "Bushnell Tour V7 Shift", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/bushnell-tour-v7-shift-laser-rangefinder-1.jpg?v=1772037203", lanes: ["range"], category: "rangefinder", detail: false,
       summary: "Bushnell Tour Series rangefinder with slope, $324.99 (was $399.99) at PlayBetter.",
       notes: ["PlayBetter describes slope compensation, PinSeeker Visual JOLT, magnetic mount and LINK-enabled club recommendations."],
       offers: [o("pb", 324.99, 399.99, "https://www.playbetter.com/products/bushnell-tour-v7-shift-golf-laser-rangefinder")]
     },
     {
-      slug: "bushnell-tour-v6-shift", name: "Bushnell Tour V6 Shift", brand: "Bushnell", lanes: ["range"], category: "rangefinder", detail: false,
+      slug: "bushnell-tour-v6-shift", name: "Bushnell Tour V6 Shift", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/Bushnell-tour-v6-shift.jpg?v=1701294425", lanes: ["range"], category: "rangefinder", detail: false,
       summary: "Previous Tour Series model. Bushnell marks it discontinued; Amazon still lists it.",
       notes: ["Bushnell's product page says \"This product is discontinued.\"", "Amazon shows $399.99 with only 1 left, and also shows \"$299.00 with 25 percent savings\"."],
       offers: [
@@ -383,7 +383,7 @@
       ]
     },
     {
-      slug: "garmin-approach-z30", name: "Garmin Approach Z30", brand: "Garmin", lanes: ["range"], category: "rangefinder", detail: false,
+      slug: "garmin-approach-z30", name: "Garmin Approach Z30", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Approach-Z30-1.jpg?v=1719406976", lanes: ["range"], category: "rangefinder", detail: false,
       summary: "Garmin laser rangefinder, $399.99 (was $449.99) at PlayBetter and Amazon.",
       notes: [],
       offers: [
@@ -392,13 +392,13 @@
       ]
     },
     {
-      slug: "garmin-approach-z82", name: "Garmin Approach Z82", brand: "Garmin", lanes: ["range"], category: "rangefinder", detail: false,
+      slug: "garmin-approach-z82", name: "Garmin Approach Z82", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/products/approach-z82-rangefinder-2.jpg?v=1622701926", lanes: ["range"], category: "rangefinder", detail: false,
       summary: "Garmin GPS laser rangefinder, $499.99 (compare-at $609.99) at PlayBetter.",
       notes: [],
       offers: [o("pb", 499.99, 609.99, "https://www.playbetter.com/products/garmin-approach-z82-golf-gps-laser-rangefinder", { source: "listing" })]
     },
     {
-      slug: "garmin-approach-s70", name: "Garmin Approach S70", brand: "Garmin", lanes: ["range"], category: "wearable", detail: true, flagship: true,
+      slug: "garmin-approach-s70", name: "Garmin Approach S70", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Black-1_2de26bed-2267-42ed-bb39-8bbc3d5ab72b.jpg?v=1772515127", lanes: ["range"], category: "wearable", detail: true, flagship: true,
       summary: "Garmin's AMOLED golf GPS smartwatch. The 42mm models are $549.99 (was $649.99) at PlayBetter and Shop Indoor Golf; the 47mm is $599.99 (was $699.99).",
       notes: [
         "Shop Indoor Golf lists: AMOLED touchscreen, PlaysLike distances, automatic shot detection, 43,000+ CourseView maps.",
@@ -411,7 +411,7 @@
       ]
     },
     {
-      slug: "bushnell-ion-elite", name: "Bushnell iON Elite Golf GPS Watch", brand: "Bushnell", lanes: ["range"], category: "wearable", detail: false,
+      slug: "bushnell-ion-elite", name: "Bushnell iON Elite Golf GPS Watch", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/products/Bushnell-iON-Elite-Golf-Watch-1.jpg?v=1661499328", lanes: ["range"], category: "wearable", detail: false,
       summary: "Bushnell color-touchscreen GPS watch with slope-compensated distances, $149.99 (compare-at $219.99) at PlayBetter and Shop Indoor Golf.",
       notes: [],
       offers: [
@@ -420,19 +420,19 @@
       ]
     },
     {
-      slug: "bushnell-phantom-3", name: "Bushnell Phantom 3 Handheld Golf GPS", brand: "Bushnell", lanes: ["range"], category: "gps", detail: false,
+      slug: "bushnell-phantom-3", name: "Bushnell Phantom 3 Handheld Golf GPS", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Orange-1_19e1c7ad-5d46-49e1-b09c-d4b534268f6b.jpg?v=1718201666", lanes: ["range"], category: "gps", detail: false,
       summary: "Bushnell handheld GPS, $139.99 (compare-at $199.99) at PlayBetter.",
       notes: [],
       offers: [o("pb", 139.99, 199.99, "https://www.playbetter.com/products/bushnell-phantom-3-handheld-golf-gps", { source: "listing" })]
     },
     {
-      slug: "garmin-approach-g82", name: "Garmin Approach G82", brand: "Garmin", lanes: ["range"], category: "gps", detail: false,
+      slug: "garmin-approach-g82", name: "Garmin Approach G82", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/Approach-G82-launch-monitor-in-grass.jpg?v=1794435367", lanes: ["range"], category: "gps", detail: false,
       summary: "Garmin handheld golf GPS and launch monitor, $499.99 (compare-at $599.99) at Shop Indoor Golf.",
       notes: [],
       offers: [o("sig", 499.99, 599.99, "https://shopindoorgolf.com/products/garmin-approach-g82-golf-gps-launch-monitor", { source: "listing" })]
     },
     {
-      slug: "garmin-approach-s12", name: "Garmin Approach S12", brand: "Garmin", lanes: ["range"], category: "wearable", detail: false,
+      slug: "garmin-approach-s12", name: "Garmin Approach S12", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/rain-or-shine-golf-garmin-approach-s12-gps-golf-watch-black-s12-010-02472-00-golf-watch-30478030405705-259721.png?v=1745332233", lanes: ["range"], category: "wearable", detail: false,
       summary: "Garmin's value-tier golf GPS watch with 42,000+ preloaded courses. $149.98 on Amazon (list $199.99) and $149.99 (was $199.99) at Rain or Shine Golf.",
       notes: [
         "Amazon listing: up to 30 hours of battery life in GPS mode; front, back and middle of green distances plus hazards and doglegs; scorekeeping on the watch.",
@@ -445,7 +445,7 @@
       ]
     },
     {
-      slug: "garmin-approach-s44", name: "Garmin Approach S44", brand: "Garmin", lanes: ["range"], category: "wearable", detail: false,
+      slug: "garmin-approach-s44", name: "Garmin Approach S44", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Approach-S44-Black-1.jpg?v=1737431946", lanes: ["range"], category: "wearable", detail: false,
       summary: "Garmin AMOLED golf GPS smartwatch, $249.99 (was $299.99) at PlayBetter and on Amazon.",
       notes: [
         "PlayBetter: up to 10 days in smartwatch mode and up to 15 hours in GPS mode; 1.2-inch AMOLED touchscreen; 5 ATM water rating.",
@@ -458,7 +458,7 @@
       ]
     },
     {
-      slug: "garmin-approach-s50", name: "Garmin Approach S50", brand: "Garmin", lanes: ["range"], category: "wearable", detail: false,
+      slug: "garmin-approach-s50", name: "Garmin Approach S50", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Approach-S50-Black-1.jpg?v=1737434563", lanes: ["range"], category: "wearable", detail: false,
       summary: "Garmin AMOLED golf GPS smartwatch with PlaysLike distances, $349.99 (was $399.99) at PlayBetter and on Amazon.",
       notes: [
         "Amazon listing: 1.2-inch color AMOLED, 43,000+ preloaded courses, PlaysLike Distance adjusted for elevation, hazard view.",
@@ -471,7 +471,7 @@
       ]
     },
     {
-      slug: "garmin-approach-s72", name: "Garmin Approach S72", brand: "Garmin", lanes: ["range"], category: "wearable", detail: false,
+      slug: "garmin-approach-s72", name: "Garmin Approach S72", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/garmin-approach-s72-43mm-gray-1.jpg?v=1791288964", lanes: ["range"], category: "wearable", detail: false,
       summary: "Garmin's titanium golf smartwatch with swing and putting metrics, $799.99 at PlayBetter and on Amazon.",
       notes: [
         "PlayBetter calls the S72 \"Garmin's most advanced golf watch ever\" and lists GPS for 43,000+ courses, swing and putting metrics, golf biometric tracking and Virtual Caddie.",
@@ -484,7 +484,7 @@
       ]
     },
     {
-      slug: "shot-scope-v5", name: "Shot Scope V5 Golf GPS Watch", brand: "Shot Scope", lanes: ["range"], category: "wearable", detail: false,
+      slug: "shot-scope-v5", name: "Shot Scope V5 Golf GPS Watch", brand: "Shot Scope", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Shot-Scope-V5-1.jpg?v=1710935321", lanes: ["range"], category: "wearable", detail: false,
       summary: "Shot Scope GPS watch with automatic shot tracking and 16 included tracking tags, $209.99 (was $249.99) at PlayBetter.",
       notes: [
         "PlayBetter: no subscription fees, ever; 36,000+ preloaded courses; simple 4-button navigation with hazards, layups and hole maps.",
@@ -497,7 +497,7 @@
       ]
     },
     {
-      slug: "arccos-gen-4-smart-sensors", name: "Arccos Gen 4 Smart Sensors", brand: "Arccos", lanes: ["range"], category: "wearable", detail: false,
+      slug: "arccos-gen-4-smart-sensors", name: "Arccos Gen 4 Smart Sensors", brand: "Arccos", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Arccos-Gen-4-Smart-Sensors-11.jpg?v=1741148051", lanes: ["range"], category: "wearable", detail: false,
       summary: "Arccos automatic shot-tracking sensors (15 sensors + 1 putter sensor) with a free first year of the Arccos app, $174.99 (compare-at $249.99) at PlayBetter and on Amazon.",
       notes: [
         "PlayBetter: includes 15 smart sensors, a smart putter sensor, and a free 1-year app membership (new members only).",
@@ -511,7 +511,7 @@
       ]
     },
     {
-      slug: "skycaddie-lx5", name: "SkyCaddie LX5 Golf GPS Watch", brand: "SkyCaddie", lanes: ["range"], category: "wearable", detail: false,
+      slug: "skycaddie-lx5", name: "SkyCaddie LX5 Golf GPS Watch", brand: "SkyCaddie", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/products/SkyCaddie-LX5-GPS-Watch-2.jpg?v=1622520656", lanes: ["range"], category: "wearable", detail: false,
       summary: "SkyCaddie AMOLED touchscreen golf GPS watch with a 3-year prepaid course map membership, $199.95 on Amazon.",
       notes: [
         "Amazon listing: includes a 3 Year Prepaid Worldwide Membership to over 35,000 ground verified course maps.",
@@ -523,7 +523,7 @@
       ]
     },
     {
-      slug: "voice-caddie-a2", name: "Voice Caddie A2 Hybrid Golf GPS Watch", brand: "Voice Caddie", lanes: ["range"], category: "wearable", detail: false,
+      slug: "voice-caddie-a2", name: "Voice Caddie A2 Hybrid Golf GPS Watch", brand: "Voice Caddie", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/1_7353ff20-b86b-4f1b-8d18-d92ca37830c6.jpg?v=1728333281", lanes: ["range"], category: "wearable", detail: false,
       summary: "Voice Caddie color touchscreen golf GPS watch with green undulation data, $249.99 (was $299.99) at Shop Indoor Golf.",
       notes: [
         "Shop Indoor Golf: Voice Caddie rates the A2 at 10 hours in golf mode and 9 to 10 days in watch mode.",
@@ -535,13 +535,13 @@
       ]
     },
     {
-      slug: "rapsodo-mlm2pro-net-bundle", name: "Rapsodo MLM2PRO Golf Net Practice Bundle", brand: "Rapsodo", lanes: ["range"], category: "practice", detail: false,
+      slug: "rapsodo-mlm2pro-net-bundle", name: "Rapsodo MLM2PRO Golf Net Practice Bundle", brand: "Rapsodo", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/mlm2pro-golf-practice-net-package-wsigpro-net.jpg?v=1721927183", lanes: ["range"], category: "practice", detail: false,
       summary: "Shop Indoor Golf practice bundle pairing the MLM2PRO with a net, $599.99 (compare-at $949.98).",
       notes: [],
       offers: [o("sig", 599.99, 949.98, "https://shopindoorgolf.com/products/rapsodo-golf-net-practice-bundle", { source: "listing" })]
     },
     {
-      slug: "rapsodo-mlm2pro-practice-bundle", name: "Rapsodo MLM2PRO Practice Bundle", brand: "Rapsodo", lanes: ["range"], category: "practice", detail: false,
+      slug: "rapsodo-mlm2pro-practice-bundle", name: "Rapsodo MLM2PRO Practice Bundle", brand: "Rapsodo", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/mlm2pro_garage_setup_with_net_2.jpg?v=1774632440", lanes: ["range"], category: "practice", detail: false,
       summary: "Rain or Shine practice bundle with the MLM2PRO, from $1,599 (was $2,049).",
       notes: [],
       offers: [o("ros", 1599, 2049, "https://rainorshinegolf.com/collections/golf-simulator-packages", { from: true, source: "listing" })]
