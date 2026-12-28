@@ -150,6 +150,9 @@
     },
     {
       slug: "flightscope-mevo-gen2", name: "FlightScope Mevo Gen2", brand: "FlightScope", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/mevo2-2.jpg?v=1753815548", lanes: ["sim", "range"], category: "launch-monitor", detail: true, flagship: true,
+      // Optional search snippet overrides. Tokens are filled from verified offers at generation time.
+      seoTitle: "FlightScope Mevo Gen 2 Sale: Price & Deals from {bestPrice}",
+      seoDescription: "Mevo Gen 2 sale: compare FlightScope prices at {retailerCount} retailers. Best verified price {bestPrice} at {bestRetailer}, down from {wasPrice}. Checked {checked}.",
       summary: "FlightScope's current Mevo launch monitor, $1,149 (was $1,299) at Rain or Shine, Shop Indoor Golf and Carl's Place.",
       notes: [
         "Shop Indoor Golf: Fusion Tracking combines 3D Doppler radar with image processing; rechargeable battery.",
@@ -375,6 +378,9 @@
     },
     {
       slug: "bushnell-tour-v6-shift", name: "Bushnell Tour V6 Shift", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/Bushnell-tour-v6-shift.jpg?v=1701294425", lanes: ["range"], category: "rangefinder", detail: false,
+      // Optional search snippet overrides. Tokens are filled from verified offers at generation time.
+      seoTitle: "Bushnell Tour V6 Shift Price & Deals | From {bestPrice}",
+      seoDescription: "Bushnell Tour V6 Shift price check: best verified price {bestPrice} at {bestRetailer}. Bushnell lists this rangefinder as discontinued. Checked {checked}.",
       summary: "Previous Tour Series model. Bushnell marks it discontinued; Amazon still lists it.",
       notes: ["Bushnell's product page says \"This product is discontinued.\"", "Amazon shows $399.99 with only 1 left, and also shows \"$299.00 with 25 percent savings\"."],
       offers: [

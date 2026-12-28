@@ -378,6 +378,40 @@ function placeDisclosure(body, prefix) {
   return body.slice(0, m[0].length) + note + body.slice(m[0].length);
 }
 
+
+// Optional SEO overrides (seoTitle / seoDescription) with live offer tokens.
+// Supported tokens: {bestPrice} {bestRetailer} {retailerCount} {wasPrice} {savings} {pct} {checked} {name} {productCount}
+function seoTokenMap(p = null) {
+  const best = p ? bestOffer(p) : null;
+  const was = best && best.was && best.price != null && best.was > best.price ? best.was : null;
+  const retailersSeen = new Set();
+  for (const prod of products) for (const o of prod.offers) retailersSeen.add(o.retailer);
+  return {
+    name: p ? p.name : "",
+    bestPrice: best ? money(best.price) : "",
+    bestRetailer: best ? rname(best.retailer) : "",
+    retailerCount: p ? String(p.offers.length) : String(retailersSeen.size),
+    wasPrice: was != null ? money(was) : "",
+    savings: was != null ? money(was - best.price) : "",
+    pct: was != null ? String(pct(best)) : "",
+    checked: CHECKED,
+    productCount: String(products.length)
+  };
+}
+function fillSeo(template, tokens) {
+  if (!template) return null;
+  let missing = false;
+  const out = String(template).replace(/\{(\w+)\}/g, (_, key) => {
+    const v = tokens[key];
+    if (v == null || v === "") { missing = true; return ""; }
+    return v;
+  });
+  return missing ? null : out;
+}
+function seoText(template, fallback, tokens) {
+  return fillSeo(template, tokens) || fallback;
+}
+
 function layout({ title, description, canonical, prefix, current, body, jsonld = [], ogType = "website", extraFooter = "" }) {
   const nav = NAV.map(([href, label]) => {
     const cur = current === href ? ' aria-current="page"' : "";
@@ -873,8 +907,8 @@ function homePage() {
     </section>`;
 
   write("index.html", layout({
-    title: "Golf Sim Tracker | Home Golf Simulator & Launch Monitor Deals",
-    description: `Verified home golf simulator, launch monitor, and golf tech prices across 6 retailers. Compare ${products.length} products, room fit, 3-year costs, and price history. Checked ${CHECKED}.`,
+    title: "Golf Sim Tracker | Golf Simulator & Launch Monitor Deals",
+    description: seoText("Compare home golf simulator and launch monitor deals across {retailerCount} retailers. Verified prices, room fit and 3-year costs, plus GPS watch and rangefinder deals.", `Verified home golf simulator, launch monitor, and golf tech prices across 6 retailers. Compare ${products.length} products, room fit, 3-year costs, and price history. Checked ${CHECKED}.`, seoTokenMap()),
     canonical: "/", prefix, current: "", body,
     jsonld: [
       { "@context": "https://schema.org", "@type": "WebSite", name: "Golf Sim Tracker", url: SITE + "/", description: "Independent deal tracker for home golf simulators, launch monitors, and golf tech." },
@@ -1065,8 +1099,8 @@ function productPage(p) {
     </section>`;
 
   write(`products/${p.slug}/index.html`, layout({
-    title: `${p.name} Price & Deals (${CHECKED}) | Golf Sim Tracker`,
-    description: `${p.name} prices compared across ${p.offers.length} retailer${p.offers.length === 1 ? "" : "s"}${best ? `. Best verified price ${money(best.price)} at ${rname(best.retailer)}` : ""}. Checked ${CHECKED}.`,
+    title: seoText(p.seoTitle, `${p.name} Price & Deals (${CHECKED}) | Golf Sim Tracker`, seoTokenMap(p)),
+    description: seoText(p.seoDescription, `${p.name} prices compared across ${p.offers.length} retailer${p.offers.length === 1 ? "" : "s"}${best ? `. Best verified price ${money(best.price)} at ${rname(best.retailer)}` : ""}. Checked ${CHECKED}.`, seoTokenMap(p)),
     canonical: `/products/${p.slug}/`, prefix, current: laneDir, body, ogType: "product", extraFooter: mobileBar,
     jsonld: [ld, breadcrumbLd([[laneDir, laneName], [`products/${p.slug}/`, p.name]]), faqLd(productFaqs)]
   }), { canonical: `/products/${p.slug}/` });
