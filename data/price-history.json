@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "cadence": "Twice weekly (Tuesdays & Fridays)",
   "products": {
     "skytrak-st-max": [
@@ -49,6 +49,12 @@
         "price": 4499.99,
         "retailer": "ros",
         "was": 4999.99
+      },
+      {
+        "date": "2026-12-29",
+        "price": 4499.99,
+        "retailer": "sig",
+        "was": 4999.99
       }
     ],
     "bushnell-launch-pro": [
@@ -63,6 +69,12 @@
         "price": 2397.01,
         "retailer": "amazon",
         "was": null
+      },
+      {
+        "date": "2026-12-29",
+        "price": 2495,
+        "retailer": "bushnell",
+        "was": 2999.99
       }
     ],
     "foresight-gc3": [
@@ -303,6 +315,13 @@
         "price": 324.99,
         "retailer": "pb",
         "was": 399.99
+      },
+      {
+        "date": "2026-12-29",
+        "price": 324.99,
+        "retailer": "pb",
+        "was": 399.99,
+        "stock": "out"
       }
     ],
     "bushnell-tour-v6-shift": [
@@ -319,6 +338,12 @@
         "price": 399.99,
         "retailer": "pb",
         "was": 449.99
+      },
+      {
+        "date": "2026-12-29",
+        "price": 449.99,
+        "retailer": "pb",
+        "was": null
       }
     ],
     "garmin-approach-z82": [
@@ -346,6 +371,12 @@
         "date": "2026-12-25",
         "price": 549.99,
         "retailer": "pb",
+        "was": 649.99
+      },
+      {
+        "date": "2026-12-29",
+        "price": 549.99,
+        "retailer": "sig",
         "was": 649.99
       }
     ],

@@ -1,5 +1,5 @@
 /* Golf Sim Tracker — verified product & retailer pricing data.
- * Prices checked Dec 25, 2026 (ET). Every price and URL below was read from the
+ * Prices checked Dec 29, 2026 (ET). Every price and URL below was read from the
  * retailer's own page or store listing during the launch research pass.
  * Fields:
  *   price      current price in USD (for "from" prices, the lowest listed price)
@@ -10,8 +10,8 @@
  *   lanes      which hubs show the product: "sim" (Lane 1) and/or "range" (Lane 2)
  */
 (function (root) {
-  const CHECKED = "2026-12-25";
-  const CHECKED_LABEL = "Dec 25, 2026";
+  const CHECKED = "2026-12-29";
+  const CHECKED_LABEL = "Dec 29, 2026";
 
   const retailers = {
     ros: { id: "ros", name: "Rain or Shine Golf", short: "Rain or Shine", home: "https://rainorshinegolf.com/" },
@@ -104,17 +104,17 @@
     },
     {
       slug: "garmin-approach-r50", name: "Garmin Approach R50", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/Garmin_r50.webp?v=1747681347", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
-      summary: "Garmin's all-in-one launch monitor and simulator. $4,499.99 at four retailers, $500 below the $4,999.99 regular price.",
+      summary: "Garmin's all-in-one launch monitor and simulator. Shop Indoor Golf has it at $4,499.99, $500 below the $4,999.99 regular price at Rain or Shine Golf, PlayBetter and Carl's Place.",
       notes: [
-        "Rain or Shine: \"Holiday savings: $500 off the Garmin Approach R50. On its own or in any R50 simulator package, for a limited time.\"",
+        "Rain or Shine lists the standalone Garmin Approach R50 at $4,999.99 with no discount shown.",
         "Rain or Shine: an active Garmin Golf membership ($100/year) is required for Home Tee Hero's 43,000+ courses; practice mode, shot data and impact video work without a subscription.",
         "PlayBetter lists the Garmin Golf Premium subscription at $9.99/month or $99.99/year."
       ],
       offers: [
-        o("ros", 4499.99, 4999.99, "https://rainorshinegolf.com/products/garmin-r50-launch-monitor-and-golf-simulator"),
-        o("pb", 4499.99, 4999.99, "https://www.playbetter.com/products/garmin-approach-r50-golf-launch-monitor-simulator"),
+        o("ros", 4999.99, null, "https://rainorshinegolf.com/products/garmin-r50-launch-monitor-and-golf-simulator"),
+        o("pb", 4999.99, null, "https://www.playbetter.com/products/garmin-approach-r50-golf-launch-monitor-simulator"),
         o("sig", 4499.99, 4999.99, "https://shopindoorgolf.com/products/garmin-approach-r50-launch-monitor-golf-simulator"),
-        o("carls", 4499.99, 4999.99, "https://shop.carlofet.com/garmin-approach-r50")
+        o("carls", 4999.99, null, "https://shop.carlofet.com/garmin-approach-r50")
       ]
     },
     {
@@ -129,7 +129,7 @@
       offers: [
         o("bushnell", 2495, 2999.99, "https://www.bushnellgolf.com/products/launch-pro"),
         o("pb", 2495, 2999.99, "https://www.playbetter.com/products/bushnell-launch-pro-launch-monitor", { stock: "out", note: "Out of stock. PlayBetter: \"$500 off Bushnell Launch Pro\" while promo inventory lasts." }),
-        o("amazon", 2397.01, null, "https://www.amazon.com/dp/B0CL2LM6Z2", { note: "Listing title: Bushnell Golf Launch Pro Ball Data Launch Monitor." }),
+        o("amazon", null, null, "https://www.amazon.com/dp/B0CL2LM6Z2", { note: "No featured offer price shown by Amazon on Dec 29, 2026. Other sellers may have offers. Listing title: Bushnell Golf Launch Pro Ball Data Launch Monitor." }),
         o("ros", 2999, null, "https://rainorshinegolf.com/products/bushnell-launch-pro-launch-monitor"),
         o("sig", 2999.99, 3499.99, "https://shopindoorgolf.com/products/bushnell-launch-pro", { stock: "eol", note: "Out of Stock - End of Life (older version)." })
       ]
@@ -182,7 +182,7 @@
         o("pb", 499.99, null, "https://www.playbetter.com/products/garmin-approach-r10-portable-launch-monitor-simulator"),
         o("sig", 499.99, null, "https://shopindoorgolf.com/products/garmin-r10-launch-monitor", { source: "listing" }),
         o("carls", 499.99, null, "https://shop.carlofet.com/garmin-approach-r10", { source: "listing" }),
-        o("amazon", 499.99, null, "https://www.amazon.com/dp/B095QX1FSR", { note: "Featured offer sold by Frontrow Tech LLC. A second offer on the page is $429.00, sold by Esquared Trading." })
+        o("amazon", 499.99, null, "https://www.amazon.com/dp/B095QX1FSR", { note: "Featured offer sold by Amazon.com. A second offer on the page is $429.00, sold by Esquared Trading." })
       ]
     },
     {
@@ -197,7 +197,7 @@
         o("sig", 549.99, 699.99, "https://shopindoorgolf.com/products/rapsodo-mlm2pro-mobile-launch-monitor-golf-simulator", { source: "listing" }),
         o("ros", 549.99, 599.99, "https://rainorshinegolf.com/products/rapsodo-mlm2pro-launch-monitor-simulator"),
         o("carls", 549.99, null, "https://shop.carlofet.com/rapsodo-mlm2pro-launch-monitor"),
-        o("amazon", 549.98, null, "https://www.amazon.com/dp/B0HHP8RVJJ", { note: "Listing includes 3 premium RPT balls." })
+        o("amazon", 549.98, 699.99, "https://www.amazon.com/dp/B0HHP8RVJJ", { note: "Listing includes 3 premium RPT balls." })
       ]
     },
     {
@@ -372,9 +372,9 @@
     },
     {
       slug: "bushnell-tour-v7-shift", name: "Bushnell Tour V7 Shift", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/bushnell-tour-v7-shift-laser-rangefinder-1.jpg?v=1772037203", lanes: ["range"], category: "rangefinder", detail: false,
-      summary: "Bushnell Tour Series rangefinder with slope, $324.99 (was $399.99) at PlayBetter.",
+      summary: "Bushnell Tour Series rangefinder with slope, listed at $324.99 (was $399.99) at PlayBetter but currently out of stock.",
       notes: ["PlayBetter describes slope compensation, PinSeeker Visual JOLT, magnetic mount and LINK-enabled club recommendations."],
-      offers: [o("pb", 324.99, 399.99, "https://www.playbetter.com/products/bushnell-tour-v7-shift-golf-laser-rangefinder")]
+      offers: [o("pb", 324.99, 399.99, "https://www.playbetter.com/products/bushnell-tour-v7-shift-golf-laser-rangefinder", { stock: "out", note: "Out of stock." })]
     },
     {
       slug: "bushnell-tour-v6-shift", name: "Bushnell Tour V6 Shift", brand: "Bushnell", image: "https://cdn.shopify.com/s/files/1/2031/8247/files/Bushnell-tour-v6-shift.jpg?v=1701294425", lanes: ["range"], category: "rangefinder", detail: false,
@@ -390,11 +390,11 @@
     },
     {
       slug: "garmin-approach-z30", name: "Garmin Approach Z30", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Approach-Z30-1.jpg?v=1719406976", lanes: ["range"], category: "rangefinder", detail: false,
-      summary: "Garmin laser rangefinder, $399.99 (was $449.99) at PlayBetter and Amazon.",
+      summary: "Garmin laser rangefinder, $449.99 at PlayBetter and Amazon.",
       notes: [],
       offers: [
-        o("pb", 399.99, 449.99, "https://www.playbetter.com/products/garmin-approach-z30-golf-laser-rangefinder"),
-        o("amazon", 399.99, 449.99, "https://www.amazon.com/dp/B0D79MK21G")
+        o("pb", 449.99, null, "https://www.playbetter.com/products/garmin-approach-z30-golf-laser-rangefinder"),
+        o("amazon", 449.99, null, "https://www.amazon.com/dp/B0D79MK21G")
       ]
     },
     {
@@ -405,15 +405,15 @@
     },
     {
       slug: "garmin-approach-s70", name: "Garmin Approach S70", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Black-1_2de26bed-2267-42ed-bb39-8bbc3d5ab72b.jpg?v=1772515127", lanes: ["range"], category: "wearable", detail: true, flagship: true,
-      summary: "Garmin's AMOLED golf GPS smartwatch. The 42mm models are $549.99 (was $649.99) at PlayBetter and Shop Indoor Golf; the 47mm is $599.99 (was $699.99).",
+      summary: "Garmin's AMOLED golf GPS smartwatch. The 42mm models are $549.99 (was $649.99) at Shop Indoor Golf; the 42mm White is $649.99 at PlayBetter. The 47mm Black is $584.75 (was $699.99) on Amazon and $599.99 (was $699.99) at Shop Indoor Golf.",
       notes: [
         "Shop Indoor Golf lists: AMOLED touchscreen, PlaysLike distances, automatic shot detection, 43,000+ CourseView maps.",
         "Green Contour Data requires a Garmin Golf membership, listed from $9.99 per month (Shop Indoor Golf)."
       ],
       offers: [
-        o("pb", 549.99, 649.99, "https://www.playbetter.com/products/garmin-approach-s70-gps-golf-smartwatch", { note: "42mm White, in stock. The 47mm Black is $599.99 (was $699.99)." }),
+        o("pb", 649.99, null, "https://www.playbetter.com/products/garmin-approach-s70-gps-golf-smartwatch", { note: "42mm White, in stock. The 47mm Black is $699.99 and out of stock." }),
         o("sig", 549.99, 649.99, "https://shopindoorgolf.com/products/garmin-approach-s70-golf-watch", { note: "42mm Grey or White, in stock. The 47mm Black is $599.99 (was $699.99)." }),
-        o("amazon", 594.84, 699.99, "https://www.amazon.com/dp/B0BYFBRMWP", { note: "47mm Black, in stock, ships from Amazon, sold by SJ TIME INC." })
+        o("amazon", 584.75, 699.99, "https://www.amazon.com/dp/B0BYFBRMWP", { note: "47mm Black, in stock, ships from Amazon, sold by SJ TIME INC." })
       ]
     },
     {
