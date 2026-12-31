@@ -347,6 +347,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* 2-column Hero + Live Spotlight Card */
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, .85fr); gap: 28px; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.disclosure-note + .trust-bar { margin-top: 22px; border-top: 1px solid var(--line); }
 .hero-quick { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .hero-quick a { font-size: .82rem; font-weight: 600; color: #E2EFE8; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; text-decoration: none; transition: background .15s, border-color .15s; }
 .hero-quick a:hover { background: rgba(255,255,255,.16); border-color: rgba(227,179,65,.55); color: #fff; text-decoration: none; }
@@ -397,8 +399,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hero { padding: 20px 0 20px; }
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .hero-actions .btn { text-align: center; padding: 11px 12px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-  .hero-quick { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
-  .hero-quick a { white-space: nowrap; flex: 0 0 auto; min-height: 36px; display: inline-flex; align-items: center; }
+  .hero-quick { flex-wrap: wrap; gap: 6px; }
+  .hero-quick a { font-size: .78rem; padding: 6px 10px; min-height: 36px; display: inline-flex; align-items: center; }
   .trust-items { justify-content: flex-start; gap: 8px 14px; font-size: .78rem; }
   .chip, .lane-btn { min-height: 40px; }
 }
