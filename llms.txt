@@ -12,7 +12,17 @@
 - [Deal Tracker](https://golfsimtracker.com/): All 54 tracked products with filters and Top 3 Verified Drops
 - [Home Simulators & Launch Monitors](https://golfsimtracker.com/simulators/): Launch monitors, studio packages, enclosures, mats, and projectors
 - [Range & Golf Tech](https://golfsimtracker.com/range-golf-tech/): Portable launch monitors, rangefinders, GPS watches, and practice bundles
-- [Head-to-Head Comparisons](https://golfsimtracker.com/compare/): 5 flagship launch monitor & rangefinder matchups
+- [Head-to-Head Comparisons](https://golfsimtracker.com/compare/): 10 launch monitor, GPS watch & rangefinder matchups
+  - [SkyTrak ST MAX vs. Uneekor EYE MINI LITE](https://golfsimtracker.com/compare/skytrak-st-max-vs-uneekor-eye-mini-lite/)
+  - [Garmin Approach R50 vs. Foresight Sports GC3](https://golfsimtracker.com/compare/garmin-approach-r50-vs-foresight-gc3/)
+  - [Rapsodo MLM2PRO vs. Garmin Approach R10](https://golfsimtracker.com/compare/rapsodo-mlm2pro-vs-garmin-approach-r10/)
+  - [Uneekor EYE MINI vs. Bushnell Launch Pro](https://golfsimtracker.com/compare/uneekor-eye-mini-vs-bushnell-launch-pro/)
+  - [Bushnell Pro X3+ LINK vs. Garmin Approach Z30](https://golfsimtracker.com/compare/bushnell-pro-x3-plus-link-vs-garmin-approach-z30/)
+  - [FlightScope Mevo Gen2 vs. Rapsodo MLM2PRO](https://golfsimtracker.com/compare/flightscope-mevo-gen2-vs-rapsodo-mlm2pro/)
+  - [Garmin Approach S70 vs. Bushnell iON Elite](https://golfsimtracker.com/compare/garmin-approach-s70-vs-bushnell-ion-elite/)
+  - [SkyTrak ST MAX vs. Bushnell Launch Pro](https://golfsimtracker.com/compare/skytrak-st-max-vs-bushnell-launch-pro/)
+  - [Garmin Approach R50 vs. Uneekor EYE MINI](https://golfsimtracker.com/compare/garmin-approach-r50-vs-uneekor-eye-mini/)
+  - [Garmin Approach Z30 vs. Bushnell Tour V6 Shift](https://golfsimtracker.com/compare/garmin-approach-z30-vs-bushnell-tour-v6-shift/)
 - [Room Size & Space Fit Calculator](https://golfsimtracker.com/tools/room-size-calculator/): Interactive garage/basement dimension matcher
 - [True 3-Year Cost Calculator](https://golfsimtracker.com/tools/total-cost-calculator/): Hardware + software subscription estimator
 

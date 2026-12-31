@@ -366,6 +366,151 @@ const COMPARISONS = [
       { q: "Does the Garmin Approach Z30 work without a Garmin watch?", a: "Yes, it works as a standalone laser rangefinder and pairs with the Garmin Golf smartphone app, though its standout Range Relay feature shines most with a compatible Garmin watch." },
       { q: "Are both legal for tournament play?", a: "Yes—both include a way to disable slope/PlaysLike compensation for tournament-legal rounds." }
     ]
+  },
+  {
+    slug: "flightscope-mevo-gen2-vs-rapsodo-mlm2pro",
+    a: "flightscope-mevo-gen2",
+    b: "rapsodo-mlm2pro",
+    title: "FlightScope Mevo Gen2 vs. Rapsodo MLM2PRO",
+    verdict: "Choose the FlightScope Mevo Gen2 if you want FlightScope's Fusion Tracking (3D Doppler radar + camera imaging) with 18+ data points and no mandatory annual subscription for core data. Choose the Rapsodo MLM2PRO if you want the lowest upfront cost around $550–$700 and built-in dual-angle Impact Vision swing video.",
+    bestForA: [
+      "Want core launch data and the free FS Golf app without a mandatory recurring annual fee",
+      "Prefer optional one-time add-ons (Pro Package / Face Impact Location) instead of yearly subscriptions",
+      "Looking for the successor to the Mevo+ with rechargeable battery and Fusion Tracking"
+    ],
+    bestForB: [
+      "Want the lowest upfront hardware cost among dual-camera + radar portable monitors",
+      "Value built-in Impact Vision swing video replay and measured indoor spin with RPT balls",
+      "Comfortable factoring in the $199.99/yr Rapsodo Premium Membership for full sim play"
+    ],
+    rows: [
+      ["Tracking Technology", "Fusion Tracking (3D Doppler Radar + Camera Imaging)", "Dual Optical Cameras + Doppler Radar"],
+      ["Placement & Indoor Depth", "Behind ball (~16–20 ft indoor depth)", "Behind ball (~16–20 ft indoor depth)"],
+      ["Indoor / Outdoor Use", "Indoor & Outdoor (rechargeable battery)", "Indoor & Outdoor (rechargeable battery)"],
+      ["Core Data & App", "18+ data parameters; free FS Golf app", "13+ metrics + Impact Vision swing video"],
+      ["Software & Subscriptions", "No required subscription; optional one-time Pro Package ($699) & Face Impact ($350)", "Premium Membership $199.99/yr after 21-day trial for sim & 3rd-party apps (E6, Awesome Golf)"]
+    ],
+    faqs: [
+      { q: "Does the FlightScope Mevo Gen2 require an annual subscription?", a: "No. Core shot data and the FS Golf app are included without a mandatory yearly fee. Optional upgrades like the Pro Package and Face Impact Location are sold as one-time add-ons." },
+      { q: "Which costs less over 3 years: Mevo Gen2 or MLM2PRO?", a: "The MLM2PRO has a much lower upfront price, but adding 3 years of Rapsodo's $199.99/yr Premium Membership narrows the gap significantly. Use our True 3-Year Cost Calculator to compare exact totals." },
+      { q: "How much indoor room depth do both launch monitors need?", a: "Both sit behind the golfer using radar, so plan for roughly 16–20 ft of total indoor room depth (about 8 ft behind the ball plus 8–10 ft of ball flight to the net or screen)." }
+    ]
+  },
+  {
+    slug: "garmin-approach-s70-vs-bushnell-ion-elite",
+    a: "garmin-approach-s70",
+    b: "bushnell-ion-elite",
+    title: "Garmin Approach S70 vs. Bushnell iON Elite",
+    verdict: "Choose the Garmin Approach S70 if you want a flagship AMOLED touchscreen golf smartwatch with PlaysLike distances, automatic shot detection, and 43,000+ CourseView maps. Choose the Bushnell iON Elite if you want Bushnell's patented Slope distances and 38,000+ preloaded courses at roughly a quarter of the price with zero subscriptions.",
+    bestForA: [
+      "Want a bright AMOLED display with full-color CourseView maps and everyday smartwatch features",
+      "Already use Garmin Golf rangefinders, sensors, or launch monitors",
+      "Want automatic shot detection and optional Green Contour Data via Garmin Golf membership"
+    ],
+    bestForB: [
+      "Want a dedicated golf GPS watch under $200 with Bushnell's patented Slope technology",
+      "Prefer simple front/center/back yardages, HoleView, and Shot Planning out of the box",
+      "Want zero recurring membership fees for slope-compensated distances"
+    ],
+    rows: [
+      ["Display", "AMOLED color touchscreen (42mm or 47mm)", "Color touchscreen"],
+      ["Preloaded Courses", "43,000+ worldwide CourseView maps", "38,000+ worldwide courses"],
+      ["Slope / Elevation", "PlaysLike Distance (elevation & conditions)", "Bushnell patented Slope-compensated distances"],
+      ["Key Golf Features", "Automatic shot detection, Virtual Caddie, smartwatch apps", "Front/center/back yardages, HoleView & Shot Planning"],
+      ["Optional Subscription", "Green Contour Data via Garmin Golf ($9.99/mo+)", "None required for core GPS & Slope"]
+    ],
+    faqs: [
+      { q: "Does the Bushnell iON Elite require a monthly subscription?", a: "No. Front/center/back yardages, HoleView, Shot Planning, and Bushnell's patented Slope distances work out of the box with no recurring fee." },
+      { q: "Is the Garmin Approach S70 worth the price jump over the iON Elite?", a: "If you want an AMOLED screen, full-color hole maps, automatic shot tracking, and an everyday fitness/smartwatch, the S70 justifies its higher price. If you strictly want fast, accurate GPS yardages with slope on the course, the iON Elite delivers tremendous value." },
+      { q: "What sizes does the Garmin Approach S70 come in?", a: "The Approach S70 is offered in 42mm and 47mm case sizes, and retailer pricing can vary by size and colorway." }
+    ]
+  },
+  {
+    slug: "skytrak-st-max-vs-bushnell-launch-pro",
+    a: "skytrak-st-max",
+    b: "bushnell-launch-pro",
+    title: "SkyTrak ST MAX vs. Bushnell Launch Pro",
+    verdict: "Choose the SkyTrak ST MAX if you want a lower upfront hardware price and lower annual membership tiers starting around $99.99/yr. Choose the Bushnell Launch Pro (Circle B Edition) if you want Foresight's 3-camera photometric engine, a built-in daylight display for range work, and access to the FSX/GSPro ecosystem.",
+    bestForA: [
+      "Want a lower verified hardware price plus promotional 1-year Foresight Course Play bundles",
+      "Prefer lower-cost annual software memberships (from ~$99.99/yr)",
+      "Want dual Doppler radar + photometric tracking in a side-mounted indoor/outdoor unit"
+    ],
+    bestForB: [
+      "Want Foresight's 3-camera photometric ball and club data with instant shot registration",
+      "Value a built-in daylight-readable display for range sessions without a tablet or phone",
+      "Plan to run Foresight FSX or GSPro (via Gold tier) in a dedicated home simulator"
+    ],
+    rows: [
+      ["Tracking Technology", "Dual Doppler Radar + Photometric Cameras", "3-Camera Photometric (Foresight engine)"],
+      ["Built-in Display", "No (connects to PC / tablet)", "Yes (compact daylight-readable data screen)"],
+      ["Indoor / Outdoor Use", "Indoor & Outdoor", "Indoor & Outdoor (battery powered)"],
+      ["Min. Indoor Room Depth", "~12–14 ft (side-mounted)", "~12–14 ft (side-mounted)"],
+      ["Software Subscriptions", "SkyTrak memberships from ~$99.99/yr (promos often include 1 yr Course Play)", "Foresight+ Free, Silver ($199/yr), Gold ($599/yr; required for GSPro at $250/yr)"]
+    ],
+    faqs: [
+      { q: "Which has lower ongoing software costs: SkyTrak ST MAX or Bushnell Launch Pro?", a: "SkyTrak ST MAX is significantly cheaper to run year to year, with memberships starting around $99.99/yr. Bushnell Launch Pro requires the $599/yr Gold subscription to unlock GSPro ($250/yr) and full third-party sim play." },
+      { q: "Do both fit in a standard garage or basement?", a: "Yes. Both sit beside the golf ball rather than behind it, so ~12–14 ft of depth is usually enough instead of the 16–20 ft needed by rear radar units." },
+      { q: "Does the Bushnell Launch Pro measure club data?", a: "Yes. Bushnell describes the Circle B Edition Launch Pro as capturing both ball and club data using its 3-camera photometric system (note: older ball-data-only listings exist on some marketplaces—always verify the exact edition before buying)." }
+    ]
+  },
+  {
+    slug: "garmin-approach-r50-vs-uneekor-eye-mini",
+    a: "garmin-approach-r50",
+    b: "uneekor-eye-mini",
+    title: "Garmin Approach R50 vs. Uneekor EYE MINI",
+    verdict: "Choose the Garmin Approach R50 if you want a standalone all-in-one simulator with a built-in 10-inch touchscreen and direct HDMI output—no gaming PC required. Choose the Uneekor EYE MINI if you already have (or plan to buy) a simulator PC and want Uneekor's portable photometric accuracy at a major verified discount.",
+    bestForA: [
+      "Want plug-and-play Home Tee Hero simulator play on a projector or TV with zero external PC",
+      "Love having a built-in 10-inch color touchscreen right beside the hitting mat",
+      "Want simple $99.99/yr Garmin Golf membership for 43,000+ courses (practice works without a sub)"
+    ],
+    bestForB: [
+      "Want to save roughly $2,000 upfront during verified EYE MINI discounts",
+      "Already own a Windows gaming PC and want Uneekor View, putting analysis, and GSPro access",
+      "Prefer a compact built-in display for outdoor range sessions with Wi-Fi + battery portability"
+    ],
+    rows: [
+      ["Tracking Technology", "3-Camera High-Speed Photometric", "Dual High-Speed Photometric Cameras"],
+      ["Built-in Screen", "10-inch color touchscreen (runs sim standalone)", "Compact built-in data display"],
+      ["PC Required for Sim?", "No (built-in Home Tee Hero + HDMI out)", "Yes (PC or iPad for simulator play)"],
+      ["Indoor / Outdoor Use", "Indoor & Outdoor (battery powered)", "Indoor & Outdoor (Wi-Fi + battery powered)"],
+      ["Software & Subscriptions", "Practice & impact video free; Garmin Golf $9.99/mo or $99.99/yr for Home Tee Hero", "Uneekor View included; Pro/Champion tier for GSPro & 3rd-party sim software"]
+    ],
+    faqs: [
+      { q: "Can I use the Garmin Approach R50 without a subscription?", a: "Yes. Practice mode, shot data, and impact video work without a subscription. A Garmin Golf membership ($9.99/mo or $99.99/yr) is only required for Home Tee Hero's 43,000+ virtual courses." },
+      { q: "Does the Uneekor EYE MINI work outdoors on the driving range?", a: "Yes. Unlike the indoor-only EYE MINI LITE, the standard Uneekor EYE MINI is battery powered with Wi-Fi and a compact built-in screen for outdoor range use." },
+      { q: "Which requires a gaming PC?", a: "The Uneekor EYE MINI needs a PC for full simulator software like GSPro, whereas the Garmin Approach R50 can run Home Tee Hero directly on the unit and output to a projector or TV via HDMI." }
+    ]
+  },
+  {
+    slug: "garmin-approach-z30-vs-bushnell-tour-v6-shift",
+    a: "garmin-approach-z30",
+    b: "bushnell-tour-v6-shift",
+    title: "Garmin Approach Z30 vs. Bushnell Tour V6 Shift",
+    verdict: "Choose the Garmin Approach Z30 if you wear a Garmin golf watch or use the Garmin Golf app and want Range Relay to beam ranged pin distances straight to your wrist. Choose the Bushnell Tour V6 Shift if you prefer Bushnell's physical Slope-Switch, PinSeeker with Visual JOLT, and can catch remaining stock before it sells out.",
+    bestForA: [
+      "Already wear a Garmin Approach watch and want Range Relay integration",
+      "Want 6x magnification, up to 400-yard flag ranging, and PlaysLike Distance in a current model",
+      "Prefer full ongoing manufacturer availability and warranty support"
+    ],
+    bestForB: [
+      "Prefer Bushnell's Tour-trusted Slope formula with a tactile physical Slope-Switch for tournaments",
+      "Love PinSeeker with Visual JOLT and the built-in BITE magnetic cart mount",
+      "Spot a verified discount on remaining retail inventory (Bushnell now lists V6 Shift as discontinued)"
+    ],
+    rows: [
+      ["Magnification", "6x", "6x"],
+      ["Slope Technology", "PlaysLike Distance (tournament mode supported)", "Patented Slope with physical Slope-Switch (USGA legal when off)"],
+      ["Standout Feature", "Range Relay (syncs ranged distance to Garmin watch/app)", "PinSeeker with Visual JOLT"],
+      ["Cart Mount", "Built-in magnetic cart mount", "BITE magnetic cart mount"],
+      ["Availability Note", "Current model across authorized retailers", "Listed as discontinued on Bushnell.com; limited remaining retail stock"]
+    ],
+    faqs: [
+      { q: "Is the Bushnell Tour V6 Shift discontinued?", a: "Yes. Bushnell's official product page lists the Tour V6 Shift as discontinued (replaced by the Tour V7 Shift), though limited retail inventory still appears at retailers like Amazon." },
+      { q: "Does the Garmin Approach Z30 work without a Garmin watch?", a: "Yes. It works as a standalone 6x laser rangefinder with PlaysLike Distance and magnetic cart mount, and pairs with the Garmin Golf app even if you do not wear a Garmin watch." },
+      { q: "Are both rangefinders legal for tournament play?", a: "Yes. Both allow disabling slope/PlaysLike compensation so the unit conforms to USGA rules for tournament rounds." }
+    ]
   }
 ];
 
@@ -933,11 +1078,35 @@ function homePage() {
       </div>
     </section>
 
+    <section class="section section-tight" id="price-alerts" aria-labelledby="home-alert-h">
+      <div class="wrap">
+        <div class="alert-box" style="margin-top:0">
+          <h2 id="home-alert-h">Free Price-Drop Email Alerts</h2>
+          <p class="alert-sub">Pick any tracked launch monitor, simulator package, or golf tech item and we'll email you if its verified best price drops on a Tuesday or Friday check.</p>
+          <form class="alert-form" data-alert-form method="post" action="/api/alerts/subscribe">
+            <label class="sr-only" for="home-alert-prod">Choose a product</label>
+            <select id="home-alert-prod" name="product_slug" required>
+              ${sorted.map((p) => { const b = bestOffer(p); return `<option value="${esc(p.slug)}" data-name="${esc(p.name)}" data-price="${b ? b.price : ""}">${esc(p.name)}${b ? " (" + money(b.price) + ")" : ""}</option>`; }).join("")}
+            </select>
+            <label class="sr-only" for="home-alert-email">Email address</label>
+            <input id="home-alert-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+            <div class="alert-hp" aria-hidden="true">
+              <label for="home-alert-hp">Website</label>
+              <input id="home-alert-hp" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button type="submit">Notify Me on Drops</button>
+          </form>
+          <p class="alert-msg" role="status" aria-live="polite"></p>
+          <p class="alert-fine">Double opt-in &middot; Zero spam &middot; One-click unsubscribe &middot; <a href="privacy/">Privacy Policy</a></p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="compare-h">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="kicker">Head-to-Head Matchups</p><h2 id="compare-h">Popular Launch Monitor &amp; Rangefinder Comparisons</h2></div>
-          <p><a href="compare/">View all 5 comparisons &rarr;</a></p>
+          <div><p class="kicker">Head-to-Head Matchups</p><h2 id="compare-h">Popular Launch Monitor, Watch &amp; Rangefinder Comparisons</h2></div>
+          <p><a href="compare/">View all ${COMPARISONS.length} comparisons &rarr;</a></p>
         </div>
         <div class="guide-cards">
           ${COMPARISONS.map((c) => {
@@ -1014,6 +1183,29 @@ ${sections}`;
     title, description, canonical: `/${dir}/`, prefix, current: `${dir}/`, body,
     jsonld: [breadcrumbLd([[`${dir}/`, h1]]), itemListLd(h1, list, `/${dir}/`)]
   }), { canonical: `/${dir}/` });
+}
+
+
+function productAlertBox(p, best) {
+  const priceText = best ? `drops below ${money(best.price)}` : "drops in price or comes back in stock";
+  return `          <section class="alert-box" aria-labelledby="alert-h-${esc(p.slug)}">
+            <h2 id="alert-h-${esc(p.slug)}">Notify me when this drops</h2>
+            <p class="alert-sub">Get a free email if <strong>${esc(p.name)}</strong> ${priceText} during our Tuesday &amp; Friday price checks.</p>
+            <form class="alert-form" data-alert-form method="post" action="/api/alerts/subscribe">
+              <label class="sr-only" for="alert-email-${esc(p.slug)}">Email address</label>
+              <input id="alert-email-${esc(p.slug)}" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+              <input type="hidden" name="product_slug" value="${esc(p.slug)}">
+              <input type="hidden" name="product_name" value="${esc(p.name)}">
+              <input type="hidden" name="baseline_price" value="${best ? best.price : ""}">
+              <div class="alert-hp" aria-hidden="true">
+                <label for="alert-hp-${esc(p.slug)}">Website</label>
+                <input id="alert-hp-${esc(p.slug)}" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <button type="submit">Notify Me</button>
+            </form>
+            <p class="alert-msg" role="status" aria-live="polite"></p>
+            <p class="alert-fine">Double opt-in &middot; One-click unsubscribe anytime &middot; <a href="../../privacy/">Privacy Policy</a></p>
+          </section>`;
 }
 
 function productPage(p) {
@@ -1122,6 +1314,8 @@ function productPage(p) {
             <p>Sorted lowest verified price first &middot; <a href="${prefix}about/#methodology">How we verify prices</a></p>
           </div>
           ${retailerCards(p)}
+
+          ${productAlertBox(p, best)}
 
           ${priceHistoryCard(p)}
 
@@ -1842,7 +2036,10 @@ function staticPages() {
     <h2>Cookies &amp; Outbound Links</h2>
     <p>When you click an outbound link to a retailer (such as Amazon, Rain or Shine Golf, PlayBetter, Carl's Place, Shop Indoor Golf, or Bushnell Golf), that retailer's own privacy policy and cookie practices apply. Affiliate networks may set a cookie on the retailer's site to attribute qualifying purchases.</p>
     <h2>Server &amp; Edge Logs</h2>
-    <p>Cloudflare Pages may process standard HTTP request metadata (such as IP address, user agent, and requested URL) for security, DDoS protection, and delivery performance.</p>`
+    <p>Cloudflare Pages may process standard HTTP request metadata (such as IP address, user agent, and requested URL) for security, DDoS protection, and delivery performance.</p>
+    <h2>Price-Drop Email Alerts</h2>
+    <p>If you voluntarily sign up for a "Notify me when this drops" alert, we collect only your <strong>email address</strong> and the <strong>product(s) you choose to track</strong>, along with the verified baseline price at sign-up. Subscriptions are stored in a Cloudflare D1 database solely to send double opt-in confirmation emails and verified price-drop alerts. We also store a temporary one-way cryptographic hash of your IP address for 15 minutes strictly for abuse and rate-limit protection.</p>
+    <p>We never sell, rent, or share subscriber email addresses with third parties or retailers. Every email includes a one-click unsubscribe link and <code>List-Unsubscribe</code> header so you can opt out immediately at any time.</p>`
   });
 
   // 404.html
@@ -1910,7 +2107,8 @@ ${products.map((p) => { const d = bestDrop(p); return d ? { p, d, sav: savings(d
 - [Deal Tracker](${SITE}/): All ${products.length} tracked products with filters and Top 3 Verified Drops
 - [Home Simulators & Launch Monitors](${SITE}/simulators/): Launch monitors, studio packages, enclosures, mats, and projectors
 - [Range & Golf Tech](${SITE}/range-golf-tech/): Portable launch monitors, rangefinders, GPS watches, and practice bundles
-- [Head-to-Head Comparisons](${SITE}/compare/): 5 flagship launch monitor & rangefinder matchups
+- [Head-to-Head Comparisons](${SITE}/compare/): ${COMPARISONS.length} launch monitor, GPS watch & rangefinder matchups
+${COMPARISONS.map((c) => `  - [${c.title}](${SITE}/compare/${c.slug}/)`).join("\n")}
 - [Room Size & Space Fit Calculator](${SITE}/tools/room-size-calculator/): Interactive garage/basement dimension matcher
 - [True 3-Year Cost Calculator](${SITE}/tools/total-cost-calculator/): Hardware + software subscription estimator
 

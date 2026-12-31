@@ -404,3 +404,79 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .trust-items { justify-content: flex-start; gap: 8px 14px; font-size: .78rem; }
   .chip, .lane-btn { min-height: 40px; }
 }
+
+
+/* Price-drop email alerts */
+.alert-box {
+  background: var(--green-soft, #eef5f0);
+  border: 1px solid #c9dcd0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+.alert-box h2, .alert-box h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: var(--green-3, #0d3b26);
+}
+.alert-box p.alert-sub {
+  margin: 0 0 12px;
+  font-size: .88rem;
+  color: var(--muted, #465950);
+}
+.alert-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+.alert-form input[type="email"],
+.alert-form select {
+  flex: 1 1 200px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #bfd1c6;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink, #14231c);
+  font-size: .95rem;
+}
+.alert-form button[type="submit"] {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green, #0d3b26);
+  color: #fff;
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.alert-form button[type="submit"]:hover { opacity: .92; }
+.alert-form button[type="submit"]:disabled { opacity: .6; cursor: wait; }
+.alert-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.alert-msg {
+  margin: 8px 0 0;
+  min-height: 1.2em;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--green-3, #0d3b26);
+}
+.alert-msg.is-err { color: #a4262c; }
+.alert-fine {
+  margin: 6px 0 0;
+  font-size: .76rem;
+  color: var(--muted, #4f6358);
+}
+@media (max-width: 600px) {
+  .alert-form button[type="submit"] { width: 100%; }
+}

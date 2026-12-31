@@ -486,4 +486,72 @@
     });
     updateCost();
   }
+
+  // ---------- Price-drop email alert forms ----------
+  var alertForms = document.querySelectorAll("form[data-alert-form]");
+  alertForms.forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var msg = form.parentElement ? form.parentElement.querySelector(".alert-msg") : null;
+      var emailEl = form.querySelector('input[name="email"]');
+      var hpEl = form.querySelector('input[name="website"]');
+      var slugEl = form.querySelector('[name="product_slug"]');
+      var nameEl = form.querySelector('[name="product_name"]');
+      var priceEl = form.querySelector('[name="baseline_price"]');
+
+      var email = emailEl ? emailEl.value.trim() : "";
+      var slug = slugEl ? slugEl.value.trim() : "";
+      var pname = nameEl ? nameEl.value.trim() : "";
+      var bprice = priceEl ? priceEl.value.trim() : "";
+
+      if (slugEl && slugEl.tagName === "SELECT") {
+        var opt = slugEl.options[slugEl.selectedIndex];
+        if (opt) {
+          pname = opt.getAttribute("data-name") || opt.textContent.trim();
+          bprice = opt.getAttribute("data-price") || "";
+        }
+      }
+
+      if (!email || email.indexOf("@") < 1) {
+        if (msg) { msg.textContent = "Please enter a valid email address."; msg.className = "alert-msg is-err"; }
+        return;
+      }
+      if (!slug) {
+        if (msg) { msg.textContent = "Please pick a product to track."; msg.className = "alert-msg is-err"; }
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.dataset.orig = btn.textContent; btn.textContent = "Saving…"; }
+      if (msg) { msg.textContent = ""; msg.className = "alert-msg"; }
+
+      fetch("/api/alerts/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          product_slug: slug,
+          product_name: pname,
+          baseline_price: bprice ? Number(bprice) : null,
+          website: hpEl ? hpEl.value : ""
+        })
+      })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.data && res.data.ok) {
+          if (msg) { msg.textContent = res.data.message || "You're on the list!"; msg.className = "alert-msg"; }
+          if (emailEl) emailEl.value = "";
+        } else {
+          if (msg) { msg.textContent = (res.data && res.data.error) || "Could not save alert. Please try again."; msg.className = "alert-msg is-err"; }
+        }
+      })
+      .catch(function () {
+        if (msg) { msg.textContent = "Network error. Please try again in a moment."; msg.className = "alert-msg is-err"; }
+      })
+      .finally(function () {
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.orig || "Notify Me"; }
+      });
+    });
+  });
+
 })();
