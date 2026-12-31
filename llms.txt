@@ -1,6 +1,13 @@
 # Golf Sim Tracker
 > Verified home golf simulator, launch monitor, and golf tech deal tracker across 6 retailers. Prices checked Dec 29, 2026 EST.
 
+## Biggest Verified Price Drops Right Now
+- [Foresight Sports GC3](https://golfsimtracker.com/products/foresight-gc3/): $3,999 (was $6,999, save $3,000 / 43% off) at PlayBetter
+- [Bushnell Launch Pro SIG DIY Golf Simulator Studio Package](https://golfsimtracker.com/products/bushnell-launch-pro-sig-diy-studio-package/): $3,049.98 (was $5,799.97, save $2,749.99 / 47% off) at Shop Indoor Golf
+- [Garmin Approach R50 SwingBay](https://golfsimtracker.com/products/garmin-r50-swingbay/): from $7,998.99 (was $10,525, save $2,526.01 / 24% off) at Rain or Shine Golf
+- [Uneekor EYE MINI](https://golfsimtracker.com/products/uneekor-eye-mini/): $2,499 (was $4,500, save $2,001 / 44% off) at Rain or Shine Golf
+- [Garmin Approach R50 PlayBetter SimStudio Essentials Package](https://golfsimtracker.com/products/garmin-r50-playbetter-simstudio-essentials/): $6,494.99 (was $8,494.99, save $2,000 / 24% off) at PlayBetter
+
 ## Main Hubs & Tools
 - [Deal Tracker](https://golfsimtracker.com/): All 54 tracked products with filters and Top 3 Verified Drops
 - [Home Simulators & Launch Monitors](https://golfsimtracker.com/simulators/): Launch monitors, studio packages, enclosures, mats, and projectors

@@ -56,7 +56,7 @@
   var grid = document.getElementById("deal-grid");
   if (grid) {
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".deal"));
-    var state = { lane: "all", q: "", cat: "", retailer: "", budget: "", setupSpace: "", sort: "pct" };
+    var state = { lane: "all", q: "", cat: "", retailer: "", budget: "", setupSpace: "", dropsOnly: false, sort: "pct" };
     var countEl = document.getElementById("result-count");
     var noRes = document.getElementById("no-results");
     var setupCountEl = document.getElementById("setup-match-count");
@@ -102,6 +102,7 @@
         if (ok && state.retailer && elRets.indexOf(state.retailer) === -1) ok = false;
         if (ok && !matchesBudget(price, state.budget)) ok = false;
         if (ok && !matchesSetupSpace(el, state.setupSpace)) ok = false;
+        if (ok && state.dropsOnly && !(parseFloat(el.getAttribute("data-pct")) > 0)) ok = false;
         if (ok && term && search.indexOf(term) === -1) ok = false;
 
         el.hidden = !ok;
@@ -189,7 +190,8 @@
     var setupReset = document.getElementById("setup-reset");
     if (setupReset) {
       setupReset.addEventListener("click", function () {
-        state = { lane: "all", q: "", cat: "", retailer: "", budget: "", setupSpace: "", sort: "pct" };
+        state = { lane: "all", q: "", cat: "", retailer: "", budget: "", setupSpace: "", dropsOnly: false, sort: "pct" };
+      var dbEl = document.getElementById("f-drops-only"); if (dbEl) dbEl.setAttribute("aria-pressed", "false");
         if (q) q.value = "";
         if (cat) cat.value = "";
         if (ret) ret.value = "";
@@ -205,9 +207,24 @@
     if (ret) ret.addEventListener("change", function () { state.retailer = ret.value; apply(); });
     if (sort) sort.addEventListener("change", function () { state.sort = sort.value; apply(); });
 
+    var dropsBtn = document.getElementById("f-drops-only");
+    if (dropsBtn) {
+      dropsBtn.addEventListener("click", function () {
+        state.dropsOnly = !state.dropsOnly;
+        dropsBtn.setAttribute("aria-pressed", state.dropsOnly ? "true" : "false");
+        apply();
+      });
+    }
+    var urlQ = new URLSearchParams(window.location.search).get("q");
+    if (urlQ) {
+      var qInput = document.getElementById("f-search");
+      state.q = urlQ;
+      if (qInput) qInput.value = urlQ;
+    }
     var reset = document.getElementById("f-reset");
     if (reset) reset.addEventListener("click", function () {
-      state = { lane: "all", q: "", cat: "", retailer: "", budget: "", setupSpace: "", sort: "pct" };
+      state = { lane: "all", q: "", cat: "", retailer: "", budget: "", setupSpace: "", dropsOnly: false, sort: "pct" };
+      var dbEl = document.getElementById("f-drops-only"); if (dbEl) dbEl.setAttribute("aria-pressed", "false");
       if (q) q.value = ""; if (cat) cat.value = ""; if (ret) ret.value = ""; if (sort) sort.value = "pct";
       document.querySelectorAll(".lane-btn").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-lane") === "all" ? "true" : "false"); });
       document.querySelectorAll(".chip[data-budget], .setup-pill").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });

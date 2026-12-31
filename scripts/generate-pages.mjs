@@ -35,6 +35,8 @@ const A = loadData("data/affiliates.js").GST_AFFILIATES;
 const { products, retailers, categories } = D;
 const CHECKED = D.checkedLabel;
 const CHECKED_ISO = D.checked;
+const SITE_UPDATED_ISO = "2026-12-30";
+const LASTMOD_ISO = SITE_UPDATED_ISO > CHECKED_ISO ? SITE_UPDATED_ISO : CHECKED_ISO;
 
 const historyPath = path.join(ROOT, "data/price-history.json");
 const HISTORY = fs.existsSync(historyPath)
@@ -60,8 +62,17 @@ const productHref = (p, prefix) => `${prefix}products/${p.slug}/`;
 const AMAZON_IMG = /amazon\.|media-amazon|ssl-images-amazon|images-amazon/i;
 const productImage = (p) => (p && p.image && /^https:\/\//.test(p.image) && !AMAZON_IMG.test(p.image)) ? p.image : null;
 const IMG_FALLBACK = "this.onerror=null;this.parentNode.classList.add('is-fallback');this.remove();";
+function optimizeImgUrl(url, width) {
+  if (!url) return url;
+  if (url.includes("cdn.shopify.com/s/files/") && !/[?&]width=/.test(url)) {
+    return url + (url.includes("?") ? "&" : "?") + "width=" + width;
+  }
+  return url;
+}
+
 function productPhoto(p, prefix, { hero = false, eager = false } = {}) {
-  const img = productImage(p);
+  const rawImg = productImage(p);
+  const img = optimizeImgUrl(rawImg, hero ? 800 : 600);
   const cls = hero ? "product-photo product-photo-hero" : "product-photo";
   if (!img) {
     return `<div class="${cls} is-fallback" role="img" aria-label="${esc(p.name)}"><span class="photo-fallback"><img src="${prefix}assets/logo.svg" alt="" width="40" height="40" loading="lazy"><b>${esc(p.brand || "Golf Sim Tracker")}</b><small>${esc(categories[p.category] || "")}</small></span></div>`;
@@ -472,7 +483,7 @@ ${placeDisclosure(body, prefix)}
             <li><a href="${prefix}simulators/">Home Simulators &amp; Launch Monitors</a></li>
             <li><a href="${prefix}range-golf-tech/">Range &amp; Golf Tech</a></li>
             <li><a href="${prefix}compare/">Head-to-Head Comparisons</a></li>
-            <li><a href="${prefix}guides/best-home-golf-simulators-2026/">Best Home Golf Simulators 2026</a></li>
+            <li><a href="${prefix}guides/best-home-golf-simulators-2026/">Best Home Golf Simulators (2026–2027)</a></li>
             <li><a href="${prefix}guides/launch-monitor-deals-comparison/">Launch Monitor Deals Comparison</a></li>
             <li><a href="${prefix}guides/best-garage-golf-simulator-setups-2027/">Garage Simulator Setups by Budget</a></li>
             <li><a href="${prefix}guides/best-basement-golf-simulator-low-ceilings/">Basement &amp; Low-Ceiling Simulators</a></li>
@@ -501,7 +512,7 @@ ${placeDisclosure(body, prefix)}
       <div class="footer-disclosure">
         <p><strong>Affiliate transparency:</strong> ${esc(A.disclosureShort)} Amazon links on this site use our Amazon Associates tracking ID. Non-Amazon retailer links route through clean site redirects and remain direct until each program approves the site. Our prices and rankings are never influenced by commissions. See the <a href="${prefix}affiliate-disclosure/">affiliate disclosure</a>.</p>
         <p>As an Amazon Associate I earn from qualifying purchases.</p>
-        <p>&copy; 2026 Golf Sim Tracker &middot; golfsimtracker.com &middot; Prices checked ${CHECKED} EST</p>
+        <p>&copy; 2026–2027 Golf Sim Tracker &middot; golfsimtracker.com &middot; Prices checked ${CHECKED} EST</p>
       </div>
     </div>
   </footer>
@@ -641,7 +652,7 @@ function retailerCards(p) {
           ${stockLabel(o)}
         </div>
         ${o.note ? `<p class="note-small" style="margin:0 0 6px">${esc(o.note)}</p>` : ""}
-        <div class="rc-chips">${chips.map((c) => `<span class="rc-chip">${esc(c)}</span>`).join("")}</div>
+        <div class="rc-meta">${chips.map((c) => `<span${c.includes("Priority") ? ' class="rc-priority"' : ""}>${esc(c)}</span>`).join(" &middot; ")}</div>
       </div>
       <div class="rc-right">
         <div class="price-row">
@@ -742,6 +753,7 @@ function homePage() {
         <span class="badge badge-drop">Save ${money(sav)} (${dp}% off)</span>
         <span class="note-small">${esc(rshort(d.retailer))}</span>
       </div>
+      <div class="top-drop-thumb">${productPhoto(p, prefix)}</div>
       <a class="top-drop-title" href="${productHref(p, prefix)}">${esc(p.name)}</a>
       <div class="top-drop-price">
         <span class="price">${d.from ? "From " : ""}${money(d.price)}</span>
@@ -753,29 +765,67 @@ function homePage() {
       </div>
     </article>`).join("");
 
+  const spot = top3[0];
+  const spotlightHtml = spot ? `<aside class="hero-spotlight" aria-label="Biggest verified price drop today">
+          <div class="hero-spotlight-top">
+            <span class="hero-spotlight-kicker">Biggest Verified Drop</span>
+            <span class="badge badge-drop">Save ${money(spot.sav)} (${spot.pct}% off)</span>
+          </div>
+          ${productPhoto(spot.p, prefix, { eager: true })}
+          <a class="hero-spotlight-title" href="${productHref(spot.p, prefix)}">${esc(spot.p.name)}</a>
+          <div class="hero-spotlight-price">
+            <span class="price">${spot.d.from ? "From " : ""}${money(spot.d.price)}</span>
+            <span class="was">${money(spot.d.was)}</span>
+            <span class="note-small">at ${esc(rshort(spot.d.retailer))}</span>
+          </div>
+          <div class="hero-spotlight-actions">
+            <a class="btn btn-cta btn-sm" href="${productHref(spot.p, prefix)}">See Verified Deal &rarr;</a>
+            <a class="btn btn-outline btn-sm" href="#top-drops-h">Top 3 Drops</a>
+          </div>
+        </aside>` : "";
+
   const catOptions = Object.entries(categories).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   const retOptions = Object.values(retailers).map((r) => `<option value="${r.id}">${esc(r.name)}</option>`).join("");
 
   const body = `    <section class="hero">
       <div class="wrap">
-        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Prices Verified ${CHECKED} EST &middot; Updated Twice Weekly</span>
-        <h1>Home Golf Simulator &amp; Launch Monitor Deal Tracker</h1>
-        <p class="lede">Side-by-side verified prices across 6 golf simulator and golf tech retailers. Compare launch monitors, turnkey studio packages, enclosures, mats, projectors, and range tech—with zero fluff and transparent price history.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#tracker">Browse All ${products.length} Deals</a>
-          <a class="btn btn-ghost" href="tools/room-size-calculator/">Room Size Fit Calculator</a>
-          <a class="btn btn-ghost" href="tools/total-cost-calculator/">3-Year Cost Calculator</a>
-          <a class="btn btn-ghost" href="compare/">Head-to-Head Comparisons</a>
-          <a class="btn btn-ghost" href="range-golf-tech/#cat-wearable">Wearable Golf Tech</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><b>${products.length}</b><span>Dedicated product pages</span></div>
-          <div class="stat"><b>${offerCount}</b><span>Verified retailer prices</span></div>
-          <div class="stat"><b>${dropCount}</b><span>Active verified price drops</span></div>
-          <div class="stat"><b>6</b><span>Retailers tracked side by side</span></div>
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Prices Verified ${CHECKED} EST &middot; Checked Every Tue &amp; Fri</span>
+            <h1>Home Golf Simulator &amp; Launch Monitor Deal Tracker</h1>
+            <p class="lede">Side-by-side verified prices across 6 golf simulator and golf tech retailers. Compare launch monitors, turnkey studio packages, enclosures, mats, projectors, and wearable golf tech—with transparent price history.</p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#tracker">Browse All ${products.length} Deals</a>
+              <a class="btn btn-ghost" href="#setup-h">Find My Setup</a>
+            </div>
+            <div class="hero-quick" aria-label="Quick tools and categories">
+              <a href="tools/room-size-calculator/">Room Size Calculator</a>
+              <a href="tools/total-cost-calculator/">3-Year Cost Calculator</a>
+              <a href="compare/">Head-to-Head Comparisons</a>
+              <a href="range-golf-tech/#cat-wearable">Wearable Golf Tech</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat"><b>${products.length}</b><span>Tracked products</span></div>
+              <div class="stat"><b>${offerCount}</b><span>Verified prices</span></div>
+              <div class="stat"><b>${dropCount}</b><span>Active price drops</span></div>
+              <div class="stat"><b>6</b><span>Retailers compared</span></div>
+            </div>
+          </div>
+          ${spotlightHtml}
         </div>
       </div>
     </section>
+
+    <div class="trust-bar" aria-label="Verification standards">
+      <div class="wrap">
+        <ul class="trust-items">
+          <li><span class="trust-dot" aria-hidden="true"></span>Prices verified every Tuesday &amp; Friday</li>
+          <li><span class="trust-dot" aria-hidden="true"></span>6 specialty &amp; major retailers compared</li>
+          <li><span class="trust-dot" aria-hidden="true"></span>100% independent, non-sponsored rankings</li>
+          <li><span class="trust-dot" aria-hidden="true"></span>Direct checkout on official retailer sites</li>
+        </ul>
+      </div>
+    </div>
 
     <section class="top-drops-strip" aria-labelledby="top-drops-h">
       <div class="wrap">
@@ -837,6 +887,16 @@ function homePage() {
           <p>Every product has its own comparison page and price history.</p>
         </div>
 
+        <div class="cat-jump" aria-label="Quick category links">
+          <a href="simulators/#cat-launch-monitor">Launch Monitors</a>
+          <a href="simulators/#cat-studio-package">Studio Packages</a>
+          <a href="simulators/#cat-enclosure">Enclosures &amp; Screens</a>
+          <a href="simulators/#cat-mat">Hitting Mats</a>
+          <a href="simulators/#cat-projector">Sim Projectors</a>
+          <a href="range-golf-tech/#cat-wearable">GPS Watches &amp; Wearables</a>
+          <a href="range-golf-tech/#cat-rangefinder">Laser Rangefinders</a>
+        </div>
+
         <div class="lane-switch" role="group" aria-label="Filter by lane">
           <button type="button" class="lane-btn" data-lane="all" aria-pressed="true">All (${products.length})</button>
           <button type="button" class="lane-btn" data-lane="sim" aria-pressed="false">Home Simulators (${products.filter((p) => p.lanes.includes("sim")).length})</button>
@@ -857,7 +917,8 @@ function homePage() {
           <button type="button" id="f-reset" class="btn btn-outline">Reset</button>
         </div>
 
-        <div class="budget-chips" role="group" aria-label="Budget filter">
+        <div class="budget-chips" role="group" aria-label="Quick filters">
+          <button type="button" class="chip chip-sale" id="f-drops-only" aria-pressed="false">Active Drops Only (${dropCount})</button>
           <button type="button" class="chip" data-budget="u1000" aria-pressed="false">Under $1,000</button>
           <button type="button" class="chip" data-budget="1k-3k" aria-pressed="false">$1,000–$3,000</button>
           <button type="button" class="chip" data-budget="3k-7k" aria-pressed="false">$3,000–$7,000</button>
@@ -984,6 +1045,7 @@ function productPage(p) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
+    sku: p.slug,
     brand: { "@type": "Brand", name: p.brand },
     category: categories[p.category],
     description: p.summary,
@@ -1004,6 +1066,7 @@ function productPage(p) {
         priceCurrency: "USD",
         url: affiliateUrl(o.retailer, o.url),
         availability: "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
         seller: { "@type": "Organization", name: rname(o.retailer) }
       }))
     };
@@ -1015,6 +1078,18 @@ function productPage(p) {
     .slice(0, 4);
 
   const relatedComparisons = COMPARISONS.filter((c) => c.a === p.slug || c.b === p.slug);
+  const matchedGuides = [];
+  if (p.category === "wearable" || p.category === "gps" || p.category === "rangefinder") {
+    matchedGuides.push(["guides/best-golf-gps-watches-wearable-tech-2027/", "Best Golf GPS Watches & Wearable Tech (2027)", "Compare Garmin, Bushnell, Voice Caddie & Arccos"]);
+  }
+  if (p.lanes.includes("sim")) {
+    matchedGuides.push(["guides/best-home-golf-simulators-2026/", "Best Home Golf Simulators (2026–2027)", "Complete buying guide by budget & tier"]);
+    matchedGuides.push(["guides/best-garage-golf-simulator-setups-2027/", "Best Garage Simulator Setups (2027)", "Full builds from $2,500 to $10,000+"]);
+    if (p.category === "launch-monitor" || p.category === "portable-lm" || p.category === "studio-package") {
+      matchedGuides.push(["guides/best-basement-golf-simulator-low-ceilings/", "Basement & Low-Ceiling Simulators (8ft–9ft)", "Photometric vs. radar picks for tight rooms"]);
+    }
+  }
+  matchedGuides.push(["guides/launch-monitor-deals-comparison/", "Launch Monitor Deals & Discount Ranking", "Live ranked savings across all 6 retailers"]);
 
   const mobileBar = best ? `<div class="mobile-deal-bar" id="mobile-deal-bar" role="region" aria-label="Best deal shortcut">
     <div>
@@ -1096,10 +1171,17 @@ function productPage(p) {
           return `<a class="guide-card" href="${prefix}products/${q.slug}/"><b>${esc(q.name)}</b><br><span>${b ? "Best verified price " + (b.from ? "from " : "") + money(b.price) + " at " + esc(rshort(b.retailer)) : "Compare retailer offers"}</span></a>`;
         }).join("")}</div>
       </div>
+    </section>
+
+    <section class="section section-tight" aria-labelledby="rel-guides-h">
+      <div class="wrap">
+        <div class="section-head"><h2 id="rel-guides-h">Related Buying Guides &amp; Tools</h2><p><a href="${prefix}guides/">View all guides &rarr;</a></p></div>
+        <div class="guide-cards">${matchedGuides.slice(0, 4).map(([href, t, sub]) => `<a class="guide-card" href="${prefix}${href}"><b>${esc(t)}</b><br><span>${esc(sub)}</span></a>`).join("")}</div>
+      </div>
     </section>`;
 
   write(`products/${p.slug}/index.html`, layout({
-    title: seoText(p.seoTitle, `${p.name} Price & Deals (${CHECKED}) | Golf Sim Tracker`, seoTokenMap(p)),
+    title: seoText(p.seoTitle, drop && best ? `${p.name} Sale: From ${money(best.price)} (Save ${money(savings(drop))}) | Golf Sim Tracker` : `${p.name} Price & Deals | ${best ? "From " + money(best.price) : "Compare Retailers"} | Golf Sim Tracker`, seoTokenMap(p)),
     description: seoText(p.seoDescription, `${p.name} prices compared across ${p.offers.length} retailer${p.offers.length === 1 ? "" : "s"}${best ? `. Best verified price ${money(best.price)} at ${rname(best.retailer)}` : ""}. Checked ${CHECKED}.`, seoTokenMap(p)),
     canonical: `/products/${p.slug}/`, prefix, current: laneDir, body, ogType: "product", extraFooter: mobileBar,
     jsonld: [ld, breadcrumbLd([[laneDir, laneName], [`products/${p.slug}/`, p.name]]), faqLd(productFaqs)]
@@ -1215,6 +1297,14 @@ function comparePage(c) {
           ${faqBlock(c.faqs)}
           <p class="note-small" style="margin-top:16px">Want to check if both units fit your garage or estimate 3-year subscription costs? Try the <a href="${prefix}tools/room-size-calculator/">Room Size Calculator</a> or <a href="${prefix}tools/total-cost-calculator/">True 3-Year Cost Calculator</a>, or read <a href="${prefix}about/#methodology">how we verify prices</a>.</p>
         </section>
+
+        <section class="section section-tight" aria-labelledby="more-comp-h">
+          <div class="section-head"><h2 id="more-comp-h">More Head-to-Head Comparisons</h2><p><a href="${prefix}compare/">All comparisons &rarr;</a></p></div>
+          <div class="guide-cards">${COMPARISONS.filter((x) => x.slug !== c.slug).map((x) => {
+            const xa = bestOffer(bySlug[x.a]), xb = bestOffer(bySlug[x.b]);
+            return `<a class="guide-card" href="${prefix}compare/${x.slug}/"><b>${esc(x.title)}</b><br><span>${money(xa?.price)} vs. ${money(xb?.price)} &middot; Specs, room fit &amp; verified deals</span></a>`;
+          }).join("")}</div>
+        </section>
       </div>
     </section>`;
 
@@ -1229,7 +1319,7 @@ function comparePage(c) {
   };
 
   write(`compare/${c.slug}/index.html`, layout({
-    title: `${c.title} (${CHECKED}) | Golf Sim Tracker`,
+    title: `${c.title} (2027): ${money(ba?.price)} vs ${money(bb?.price)} | Golf Sim Tracker`,
     description: `${c.title}: verified prices (${money(ba?.price)} vs ${money(bb?.price)}), specs, room fit, and software comparison. Checked ${CHECKED}.`,
     canonical: `/compare/${c.slug}/`, prefix, current: "compare/", body, ogType: "article",
     jsonld: [articleLd, breadcrumbLd([["compare/", "Compare"], [`compare/${c.slug}/`, c.title]]), faqLd(c.faqs)]
@@ -1522,10 +1612,10 @@ function guideBest() {
       <h2>Frequently asked questions</h2>
       ${faqBlock(faqs)}
     </div></section>`;
-  const articleLd = { "@context": "https://schema.org", "@type": "Article", headline: "Best Home Golf Simulators 2026: Prices & Buying Guide", dateModified: CHECKED_ISO, author: { "@type": "Organization", name: "Golf Sim Tracker" } };
+  const articleLd = { "@context": "https://schema.org", "@type": "Article", headline: "Best Home Golf Simulators (2026–2027): Prices & Buying Guide", dateModified: CHECKED_ISO, author: { "@type": "Organization", name: "Golf Sim Tracker" } };
   write("guides/best-home-golf-simulators-2026/index.html", layout({
-    title: "Best Home Golf Simulators 2026: Prices & Buying Guide | Golf Sim Tracker",
-    description: `Compare 2026 home golf simulator and launch monitor prices, from budget portable units to premium studio packages. Prices checked ${CHECKED}.`,
+    title: "Best Home Golf Simulators (2026–2027): Prices & Buying Guide | Golf Sim Tracker",
+    description: `Compare 2026–2027 home golf simulator and launch monitor prices, from budget portable units to premium studio packages. Prices checked ${CHECKED}.`,
     canonical: "/guides/best-home-golf-simulators-2026/", prefix, current: "guides/best-home-golf-simulators-2026/", body, ogType: "article",
     jsonld: [articleLd, itemListLd("Best home golf simulators 2026", picks, "/simulators/"), faqLd(faqs), breadcrumbLd([["guides/best-home-golf-simulators-2026/", "Best Home Golf Simulators 2026"]])]
   }), { canonical: "/guides/best-home-golf-simulators-2026/" });
@@ -1782,10 +1872,10 @@ function seoFiles() {
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /assets/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=31536000, immutable
 
 /data/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
@@ -1803,7 +1893,7 @@ Sitemap: ${SITE}/sitemap.xml
   const uniqueUrls = [...new Set(indexableUrls)];
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${uniqueUrls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${CHECKED_ISO}</lastmod></url>`).join("\n")}
+${uniqueUrls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${LASTMOD_ISO}</lastmod></url>`).join("\n")}
 </urlset>
 `;
   write("sitemap.xml", sitemapXml, { indexable: false });
@@ -1811,6 +1901,9 @@ ${uniqueUrls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${CHECKED_ISO}</l
   // llms.txt
   write("llms.txt", `# Golf Sim Tracker
 > Verified home golf simulator, launch monitor, and golf tech deal tracker across 6 retailers. Prices checked ${CHECKED} EST.
+
+## Biggest Verified Price Drops Right Now
+${products.map((p) => { const d = bestDrop(p); return d ? { p, d, sav: savings(d), pct: pct(d) } : null; }).filter(Boolean).sort((a, b) => b.sav - a.sav).slice(0, 5).map(({ p, d, sav, pct: dp }) => `- [${p.name}](${SITE}/products/${p.slug}/): ${d.from ? "from " : ""}${money(d.price)} (was ${money(d.was)}, save ${money(sav)} / ${dp}% off) at ${rname(d.retailer)}`).join("\n")}
 
 ## Main Hubs & Tools
 - [Deal Tracker](${SITE}/): All ${products.length} tracked products with filters and Top 3 Verified Drops
