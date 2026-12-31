@@ -972,7 +972,8 @@ function homePage() {
     description: seoText("Compare home golf simulator and launch monitor deals across {retailerCount} retailers. Verified prices, room fit and 3-year costs, plus GPS watch and rangefinder deals.", `Verified home golf simulator, launch monitor, and golf tech prices across 6 retailers. Compare ${products.length} products, room fit, 3-year costs, and price history. Checked ${CHECKED}.`, seoTokenMap()),
     canonical: "/", prefix, current: "", body,
     jsonld: [
-      { "@context": "https://schema.org", "@type": "WebSite", name: "Golf Sim Tracker", url: SITE + "/", description: "Independent deal tracker for home golf simulators, launch monitors, and golf tech." },
+      { "@context": "https://schema.org", "@type": "Organization", name: "Golf Sim Tracker", url: SITE + "/", logo: SITE + "/assets/logo.svg", description: "Independent twice-weekly price tracker for home golf simulators, launch monitors, and golf tech." },
+      { "@context": "https://schema.org", "@type": "WebSite", name: "Golf Sim Tracker", url: SITE + "/", description: "Independent deal tracker for home golf simulators, launch monitors, and golf tech.", potentialAction: { "@type": "SearchAction", target: SITE + "/?q={search_term_string}#tracker", "query-input": "required name=search_term_string" } },
       itemListLd("Tracked golf simulator and golf tech deals", sorted, "/")
     ]
   }), { canonical: "/" });
