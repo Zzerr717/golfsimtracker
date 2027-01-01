@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "cadence": "Twice weekly (Tuesdays & Fridays)",
   "products": {
     "skytrak-st-max": [
@@ -8,6 +8,12 @@
         "date": "2026-12-24",
         "price": 1695,
         "retailer": "ros",
+        "was": 2995
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1595,
+        "retailer": "sig",
         "was": 2995
       }
     ],
@@ -25,6 +31,12 @@
         "price": 2499,
         "retailer": "ros",
         "was": 4500
+      },
+      {
+        "date": "2027-01-01",
+        "price": 2499,
+        "retailer": "ros",
+        "was": 4500
       }
     ],
     "uneekor-eye-mini-lite": [
@@ -33,6 +45,12 @@
         "price": 1999,
         "retailer": "pb",
         "was": 2750
+      },
+      {
+        "date": "2027-01-01",
+        "price": 1999,
+        "retailer": "ros",
+        "was": 2749
       }
     ],
     "uneekor-eye-mini-core": [
@@ -55,6 +73,12 @@
         "price": 4499.99,
         "retailer": "sig",
         "was": 4999.99
+      },
+      {
+        "date": "2027-01-01",
+        "price": 4999.99,
+        "retailer": "ros",
+        "was": null
       }
     ],
     "bushnell-launch-pro": [
@@ -378,6 +402,12 @@
         "price": 549.99,
         "retailer": "sig",
         "was": 649.99
+      },
+      {
+        "date": "2027-01-01",
+        "price": 643.94,
+        "retailer": "amazon",
+        "was": 699.99
       }
     ],
     "bushnell-ion-elite": [

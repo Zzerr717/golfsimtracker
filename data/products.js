@@ -1,5 +1,5 @@
 /* Golf Sim Tracker — verified product & retailer pricing data.
- * Prices checked Dec 29, 2026 (ET). Every price and URL below was read from the
+ * Prices checked Jan 1, 2027 (ET). Every price and URL below was read from the
  * retailer's own page or store listing during the launch research pass.
  * Fields:
  *   price      current price in USD (for "from" prices, the lowest listed price)
@@ -10,8 +10,8 @@
  *   lanes      which hubs show the product: "sim" (Lane 1) and/or "range" (Lane 2)
  */
 (function (root) {
-  const CHECKED = "2026-12-29";
-  const CHECKED_LABEL = "Dec 29, 2026";
+  const CHECKED = "2027-01-01";
+  const CHECKED_LABEL = "Jan 1, 2027";
 
   const retailers = {
     ros: { id: "ros", name: "Rain or Shine Golf", short: "Rain or Shine", home: "https://rainorshinegolf.com/" },
@@ -40,18 +40,18 @@
   const products = [
     {
       slug: "skytrak-st-max", name: "SkyTrak ST MAX", brand: "SkyTrak", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/STMAX-launch-monitor_2_09152892-40a0-48d7-8c53-8d222d4d1399.jpg?v=1768414888", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
-      summary: "SkyTrak's current launch monitor and the successor PlayBetter points SkyTrak+ shoppers to. At $1,695 it is $1,300 below the $2,995 regular price at four retailers.",
+      summary: "SkyTrak's current launch monitor and the successor PlayBetter points SkyTrak+ shoppers to. Shop Indoor Golf has it at $1,595, $1,400 below its $2,995 regular price; Rain or Shine and PlayBetter list it at $1,695, and Carl's Place at $1,995.",
       notes: [
-        "Rain or Shine lists the $1,695 price as the \"lowest price ever on ST Max\" and says it runs through December 31.",
+        "Shop Indoor Golf lists a New Year's SkyTrak Sale at $1,595. Rain or Shine and PlayBetter list the ST MAX at $1,695 (was $2,995).",
         "Rain or Shine lists a free 1 year of Foresight Course Play with the ST Max (listed as a $300+ value).",
         "Shop Indoor Golf lists SkyTrak memberships from $99.99/yr for practice and courses.",
-        "Carl's Place listing shows a $1,995 regular price; Rain or Shine, PlayBetter and Shop Indoor Golf show $2,995."
+        "Carl's Place lists the ST MAX at $1,995 with no discount shown."
       ],
       offers: [
         o("ros", 1695, 2995, "https://rainorshinegolf.com/products/skytrak-stmax-golf-launch-monitor"),
         o("pb", 1695, 2995, "https://www.playbetter.com/products/skytrak-st-max-golf-launch-monitor-simulator"),
-        o("sig", 1695, 2995, "https://shopindoorgolf.com/products/skytrak-plus-launch-monitor", { note: "Listed at this address under the heading \"SkyTrak ST MAX Launch Monitor\"." }),
-        o("carls", 1695, 1995, "https://shop.carlofet.com/skytrak-max-launch-monitor-and-golf-simulator", { source: "listing" })
+        o("sig", 1595, 2995, "https://shopindoorgolf.com/products/skytrak-plus-launch-monitor", { note: "Listed at this address under the heading \"SkyTrak ST MAX Launch Monitor\"." }),
+        o("carls", 1995, null, "https://shop.carlofet.com/skytrak-max-launch-monitor-and-golf-simulator", { source: "listing" })
       ]
     },
     {
@@ -68,26 +68,26 @@
     },
     {
       slug: "uneekor-eye-mini", name: "Uneekor EYE MINI", brand: "Uneekor", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/eye_mini_outdoors.jpg?v=1754647803", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
-      summary: "Uneekor's portable launch monitor. Rain or Shine has it at $2,499 against a $4,500 regular price, while PlayBetter lists it at $4,500.",
+      summary: "Uneekor's portable launch monitor. Rain or Shine has it at $2,499 against a $4,500 regular price, while PlayBetter lists it at $4,500 and out of stock.",
       notes: [
         "Rain or Shine describes the EYE MINI as portable, with Wi-Fi, indoor and outdoor use, and full putting analysis.",
-        "PlayBetter lists the EYE MINI at $4,500 with no discount shown."
+        "PlayBetter lists the EYE MINI at $4,500 with no discount shown, and it is out of stock."
       ],
       offers: [
         o("ros", 2499, 4500, "https://rainorshinegolf.com/products/uneekor-eye-mini-launch-monitor"),
-        o("pb", 4500, null, "https://www.playbetter.com/products/uneekor-eye-mini-launch-monitor")
+        o("pb", 4500, null, "https://www.playbetter.com/products/uneekor-eye-mini-launch-monitor", { stock: "out", note: "Out of stock." })
       ]
     },
     {
       slug: "uneekor-eye-mini-lite", name: "Uneekor EYE MINI LITE", brand: "Uneekor", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Eye-Mini-Lite-1.jpg?v=1756663271", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
-      summary: "Uneekor's indoor launch monitor at $1,999 across four retailers. PlayBetter shows $751 off its $2,750 regular price.",
+      summary: "Uneekor's indoor launch monitor at $1,999 at Rain or Shine, Shop Indoor Golf and Carl's Place. PlayBetter lists it at its $2,750 regular price.",
       notes: [
         "Indoor only; connects to a Windows PC over Ethernet (no Wi-Fi). 19 data points and Dimple Optix (Rain or Shine).",
         "The included Player package covers all 19 data points at no ongoing cost; third-party software such as GSPro, E6 or TGC 2019 needs a Pro membership or above (Rain or Shine).",
         "PlayBetter lists Uneekor subscriptions: Player $0 (included), Pro $199/yr, Champion $399/yr, Ultimate $599/yr."
       ],
       offers: [
-        o("pb", 1999, 2750, "https://www.playbetter.com/products/uneekor-eye-mini-lite-golf-launch-monitor"),
+        o("pb", 2750, null, "https://www.playbetter.com/products/uneekor-eye-mini-lite-golf-launch-monitor"),
         o("ros", 1999, 2749, "https://rainorshinegolf.com/products/uneekor-eye-mini-lite"),
         o("sig", 1999, null, "https://shopindoorgolf.com/products/uneekor-eye-mini-lite-launch-monitor"),
         o("carls", 1999, null, "https://shop.carlofet.com/uneekor-eye-mini-lite", { source: "listing" })
@@ -104,7 +104,7 @@
     },
     {
       slug: "garmin-approach-r50", name: "Garmin Approach R50", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/1422/0784/files/Garmin_r50.webp?v=1747681347", lanes: ["sim"], category: "launch-monitor", detail: true, flagship: true,
-      summary: "Garmin's all-in-one launch monitor and simulator. Shop Indoor Golf has it at $4,499.99, $500 below the $4,999.99 regular price at Rain or Shine Golf, PlayBetter and Carl's Place.",
+      summary: "Garmin's all-in-one launch monitor and simulator. $4,999.99 at Rain or Shine Golf, PlayBetter, Shop Indoor Golf and Carl's Place, with no discount shown.",
       notes: [
         "Rain or Shine lists the standalone Garmin Approach R50 at $4,999.99 with no discount shown.",
         "Rain or Shine: an active Garmin Golf membership ($100/year) is required for Home Tee Hero's 43,000+ courses; practice mode, shot data and impact video work without a subscription.",
@@ -113,7 +113,7 @@
       offers: [
         o("ros", 4999.99, null, "https://rainorshinegolf.com/products/garmin-r50-launch-monitor-and-golf-simulator"),
         o("pb", 4999.99, null, "https://www.playbetter.com/products/garmin-approach-r50-golf-launch-monitor-simulator"),
-        o("sig", 4499.99, 4999.99, "https://shopindoorgolf.com/products/garmin-approach-r50-launch-monitor-golf-simulator"),
+        o("sig", 4999.99, null, "https://shopindoorgolf.com/products/garmin-approach-r50-launch-monitor-golf-simulator"),
         o("carls", 4999.99, null, "https://shop.carlofet.com/garmin-approach-r50")
       ]
     },
@@ -405,15 +405,15 @@
     },
     {
       slug: "garmin-approach-s70", name: "Garmin Approach S70", brand: "Garmin", image: "https://cdn.shopify.com/s/files/1/0245/2363/6832/files/Black-1_2de26bed-2267-42ed-bb39-8bbc3d5ab72b.jpg?v=1772515127", lanes: ["range"], category: "wearable", detail: true, flagship: true,
-      summary: "Garmin's AMOLED golf GPS smartwatch. The 42mm models are $549.99 (was $649.99) at Shop Indoor Golf; the 42mm White is $649.99 at PlayBetter. The 47mm Black is $584.75 (was $699.99) on Amazon and $599.99 (was $699.99) at Shop Indoor Golf.",
+      summary: "Garmin's AMOLED golf GPS smartwatch. The 42mm is $649.99 at Shop Indoor Golf and PlayBetter (42mm White). The 47mm Black is $643.94 (was $699.99) on Amazon and $699.99 at Shop Indoor Golf.",
       notes: [
         "Shop Indoor Golf lists: AMOLED touchscreen, PlaysLike distances, automatic shot detection, 43,000+ CourseView maps.",
         "Green Contour Data requires a Garmin Golf membership, listed from $9.99 per month (Shop Indoor Golf)."
       ],
       offers: [
         o("pb", 649.99, null, "https://www.playbetter.com/products/garmin-approach-s70-gps-golf-smartwatch", { note: "42mm White, in stock. The 47mm Black is $699.99 and out of stock." }),
-        o("sig", 549.99, 649.99, "https://shopindoorgolf.com/products/garmin-approach-s70-golf-watch", { note: "42mm Grey or White, in stock. The 47mm Black is $599.99 (was $699.99)." }),
-        o("amazon", 584.75, 699.99, "https://www.amazon.com/dp/B0BYFBRMWP", { note: "47mm Black, in stock, ships from Amazon, sold by SJ TIME INC." })
+        o("sig", 649.99, null, "https://shopindoorgolf.com/products/garmin-approach-s70-golf-watch", { note: "42mm Grey or White, in stock. The 47mm Black is $699.99." }),
+        o("amazon", 643.94, 699.99, "https://www.amazon.com/dp/B0BYFBRMWP", { note: "47mm Black, in stock, ships from Amazon, sold by SJ TIME INC." })
       ]
     },
     {
